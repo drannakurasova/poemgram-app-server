@@ -18,6 +18,12 @@ require("./config")(app);
 const indexRoutes = require("./routes/index.routes");
 app.use("/api", indexRoutes);
 
+// Public social-share preview pages (/p/:slug). Mounted at the root rather
+// than under /api because these are URLs people share / crawlers fetch
+// directly — they serve Open Graph HTML, not JSON.
+const shareRoutes = require("./routes/share.routes");
+app.use("/", shareRoutes);
+
 // ❗ To handle errors. Routes that don't exist or errors that you handle in specific routes
 require("./error-handling")(app);
 

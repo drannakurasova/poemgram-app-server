@@ -1,4 +1,4 @@
-const { Schema, model, default: mongoose } = require("mongoose");
+const { Schema, model } = require("mongoose");
 
 const poetSchema = new Schema(
   {
@@ -19,11 +19,6 @@ const poetSchema = new Schema(
     },
 
     bornIn: Number,
-
-    createdBy: {
-      type: mongoose.Types.ObjectId,
-      ref: "User",
-    },
   },
   {
     timestamps: true,

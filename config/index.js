@@ -35,4 +35,8 @@ module.exports = (app) => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
   app.use(cookieParser());
+
+  // Serve static assets from /public (e.g. og-default.png, the fallback
+  // Open Graph image used by the /p/:slug share previews).
+  app.use(express.static("public"));
 };

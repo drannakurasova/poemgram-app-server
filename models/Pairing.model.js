@@ -1,0 +1,66 @@
+const { Schema, model, default: mongoose } = require("mongoose");
+
+// A persisted snapshot of one news article matched to one poem. Created
+// (upserted) whenever the matching pipeline finds a good pairing — see
+// utils/poemMatching.js — so that each pairing has a stable, shareable
+// permalink (/pairing/:slug on the client, /p/:slug for OG previews).
+//
+// These are intentionally NEVER expired: a link someone shared should keep
+// working forever. Dedupe is on `articleId`, so re-fetching the same article
+// from NewsData.io updates the existing record instead of duplicating it.
+const pairingSchema = new Schema(
+  {
+    // Stable id for the source article (NewsData.io `article_id`, falling
+    // back to `link`). Unique so the upsert in poemMatching.js dedupes.
+    articleId: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true,
+    },
+
+    // Human/SEO-friendly URL segment, e.g. "london-by-william-blake-a1b2c3".
+    // Deterministic from the poem + articleId so it's stable across re-runs.
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true,
+    },
+
+    // Snapshot of the article fields we render / build previews from.
+    title: String,
+    description: String,
+    content: String,
+    link: String,
+    imageUrl: String,
+    source: String,
+    pubDate: String,
+
+    // The matched poem (kept as a ref — poems are permanent, so the text we
+    // show stays correct) plus the score at the time of matching.
+    poem: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Poem",
+    },
+    matchScore: Number,
+
+    // Short, human-readable "why this match" line — see utils/matchExplain.js.
+    // Generated once at match time (no LLM call), so it's free and stable.
+    whyMatch: String,
+
+    // Lightweight 👍/👎 reader feedback. Counters only — no auth, no per-user
+    // tracking server-side (the client uses localStorage to stop a single
+    // browser from voting twice, which is a UX nicety, not a security control).
+    feedback: {
+      up: { type: Number, default: 0 },
+      down: { type: Number, default: 0 },
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const Pairing = model("Pairing", pairingSchema);
+module.exports = Pairing;

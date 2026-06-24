@@ -11,6 +11,15 @@ const poemSchema = new Schema(
     },
 
     apiId: String,
+
+    // Cached semantic-embedding vector for `title` + `text`, used to match
+    // this poem against news articles by meaning rather than keyword overlap.
+    // Hidden from normal queries (select: false) since it's a 384-number
+    // array — callers that need it for matching must `.select("+embedding")`.
+    embedding: {
+      type: [Number],
+      select: false,
+    },
   },
   {
     timestamps: true,
