@@ -19,6 +19,14 @@ const poetSchema = new Schema(
     },
 
     bornIn: Number,
+
+    bio: {
+      type: String,
+    },
+
+    bioSource: {
+      type: String,
+    },
   },
   {
     timestamps: true,

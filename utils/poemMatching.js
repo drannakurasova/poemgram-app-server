@@ -30,13 +30,13 @@ const DIVERSITY_PENALTY = 1.5;
 // prefer the one that yields the most interesting pairing for this article
 // (see pairingInterest in matchExplain), minus a penalty for poems already
 // used in this batch. `scored` must be sorted by score descending; `usage`
-// maps poemId -> times already chosen. Returns { poem, score }.
+// maps poemId -> times already chosen. Returns { poem, excerpt, score }.
 function pickBestCandidate(articleText, section, scored, usage) {
   const articleThemes = analyzeThemes(articleText);
   const leaderScore = scored[0].score;
 
   const interestOf = (cand) =>
-    pairingInterest(articleThemes, section, buildPoemText(cand.poem)) -
+    pairingInterest(articleThemes, section, buildExcerptText(cand.poem, cand.excerpt)) -
     DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 
   let chosen = scored[0];
@@ -65,6 +65,145 @@ const RELATED_POEM_THRESHOLD = 0.17;
 
 function buildPoemText(poem) {
   return [poem.title, poem.text].filter(Boolean).join(". ");
+}
+
+function buildExcerptText(poem, excerpt) {
+  return [poem.title, excerpt.text].filter(Boolean).join(". ");
+}
+
+// --- Excerpt windowing -----------------------------------------------------
+//
+// Splits a poem into candidate excerpts so matching can find the single most
+// resonant slice instead of averaging relevance across the whole poem. A
+// short poem is kept whole (nothing to gain from fragmenting it); a longer
+// one is split into its natural stanzas (blank-line-separated blocks), with
+// tiny consecutive stanzas merged forward so no excerpt is too thin to embed
+// meaningfully, and any block that's still too long swept with a sliding
+// line-window rather than left as one oversized, diluted excerpt.
+
+// A poem at or under this many lines is used whole — fragmenting it further
+// wouldn't sharpen the match, just add embedding overhead.
+const WHOLE_POEM_LINE_THRESHOLD = 12;
+// Stanzas/blocks are merged forward until they reach this many lines, so an
+// excerpt always has enough text for the embedding model to represent well.
+const MIN_EXCERPT_LINES = 4;
+// A merged block longer than this gets swept with a sliding window instead
+// of being embedded as one (still-diluted) chunk.
+const MAX_BLOCK_LINES = 12;
+const WINDOW_SIZE = 8;
+const WINDOW_STRIDE = 4;
+// Caps excerpts per poem so a long, choppy-stanza poem can't rack up many
+// independent "chances" against an article and out-score better-fitting
+// poems purely by having more excerpts to take the max over.
+const MAX_EXCERPTS_PER_POEM = 12;
+
+// Groups line indices into stanzas: maximal runs of non-blank lines,
+// separated by one or more blank lines. Returns [{ startLine, endLine }],
+// both inclusive, 0-indexed into `lines`.
+function splitIntoStanzas(lines) {
+  const stanzas = [];
+  let start = null;
+  for (let i = 0; i < lines.length; i++) {
+    const isBlank = lines[i].trim() === "";
+    if (!isBlank) {
+      if (start === null) start = i;
+    } else if (start !== null) {
+      stanzas.push({ startLine: start, endLine: i - 1 });
+      start = null;
+    }
+  }
+  if (start !== null) stanzas.push({ startLine: start, endLine: lines.length - 1 });
+  return stanzas;
+}
+
+// Merges consecutive stanzas forward until each block reaches
+// MIN_EXCERPT_LINES. Any trailing block still under that size gets folded
+// into the previous one rather than left as a too-thin final excerpt.
+function mergeStanzas(stanzas, minLines) {
+  const blocks = [];
+  let current = null;
+  for (const stanza of stanzas) {
+    current = current
+      ? { startLine: current.startLine, endLine: stanza.endLine }
+      : { startLine: stanza.startLine, endLine: stanza.endLine };
+    if (current.endLine - current.startLine + 1 >= minLines) {
+      blocks.push(current);
+      current = null;
+    }
+  }
+  if (current) {
+    if (blocks.length > 0) {
+      blocks[blocks.length - 1].endLine = current.endLine;
+    } else {
+      blocks.push(current);
+    }
+  }
+  return blocks;
+}
+
+// Sweeps a block with a sliding line-window when it's longer than
+// MAX_BLOCK_LINES, pulling the final window back to end exactly at the
+// block's last line instead of leaving a dangling short remainder.
+function windowBlock(block) {
+  const blockLines = block.endLine - block.startLine + 1;
+  if (blockLines <= MAX_BLOCK_LINES) return [block];
+
+  const windows = [];
+  let start = block.startLine;
+  while (start <= block.endLine) {
+    let end = Math.min(start + WINDOW_SIZE - 1, block.endLine);
+    const remainder = block.endLine - end;
+    if (remainder > 0 && remainder < MIN_EXCERPT_LINES) {
+      end = block.endLine;
+    }
+    windows.push({ startLine: start, endLine: end });
+    if (end >= block.endLine) break;
+    start += WINDOW_STRIDE;
+  }
+  return windows;
+}
+
+// Returns [{ startLine, endLine, text }] candidate excerpts for a poem, per
+// the windowing strategy described above. Pure/no embedding calls, so it's
+// independently testable and loggable.
+function buildPoemExcerpts(poem) {
+  const normalized = String(poem.text || "").replace(/\r\n/g, "\n");
+  const lines = normalized.split("\n");
+  const nonBlankCount = lines.filter((line) => line.trim() !== "").length;
+
+  if (nonBlankCount === 0) return [];
+
+  if (nonBlankCount <= WHOLE_POEM_LINE_THRESHOLD) {
+    return [
+      {
+        startLine: 0,
+        endLine: lines.length - 1,
+        text: normalized.trim(),
+      },
+    ];
+  }
+
+  const stanzas = splitIntoStanzas(lines);
+  const blocks = mergeStanzas(stanzas, MIN_EXCERPT_LINES);
+  let windows = blocks.flatMap(windowBlock);
+
+  // Cap by sampling evenly across the poem rather than truncating from the
+  // front — a plain slice would silently drop the entire back half of a
+  // very long poem (e.g. a 160-line poem produces 30+ windows) from ever
+  // being matchable.
+  if (windows.length > MAX_EXCERPTS_PER_POEM) {
+    const step = (windows.length - 1) / (MAX_EXCERPTS_PER_POEM - 1);
+    const indices = new Set(
+      Array.from({ length: MAX_EXCERPTS_PER_POEM }, (_, i) => Math.round(i * step))
+    );
+    windows = windows.filter((_, i) => indices.has(i));
+  }
+
+  return windows.map(({ startLine, endLine }) => ({
+    startLine,
+    endLine,
+    text: lines.slice(startLine, endLine + 1).join("\n").trim(),
+  }));
 }
 
 function buildArticleText(article) {
@@ -107,7 +246,7 @@ function buildSlug(poem, articleId) {
 // Upserts the matched article<->poem pairing so it gets a permanent, shareable
 // permalink. Deduped on articleId; best-effort (a persistence failure must not
 // break the news response). Returns the saved Pairing, or null on failure.
-async function savePairing(article, poem, score, whyMatch) {
+async function savePairing(article, poem, excerpt, score, whyMatch) {
   const articleId = article.article_id || article.link;
   if (!articleId) {
     return null; // nothing stable to key/dedupe on — skip persistence
@@ -135,6 +274,11 @@ async function savePairing(article, poem, score, whyMatch) {
         source: article.source_id || article.source_name,
         pubDate: article.pubDate,
         poem: poem._id,
+        excerpt: {
+          text: excerpt.text,
+          startLine: excerpt.startLine,
+          endLine: excerpt.endLine,
+        },
         matchScore: score,
         whyMatch,
       },
@@ -146,46 +290,72 @@ async function savePairing(article, poem, score, whyMatch) {
   }
 }
 
-// Loads every poem (with its cached embedding), generating and persisting an
-// embedding for any poem that doesn't have one yet — e.g. poems created
-// before this feature existed, or ones whose embedding generation failed at
-// creation time. This makes the feature self-healing without a migration
-// script: the first request after deploy "warms up" the cache.
-async function getPoemsWithEmbeddings() {
+// Loads every poem with its cached excerpts (each with its own embedding),
+// generating and persisting excerpts for any poem that doesn't have them yet
+// — e.g. poems created before this feature existed, or ones whose embedding
+// generation failed at creation time. This makes the feature self-healing
+// without a migration script: the first request after deploy "warms up" the
+// cache. One embed() call per excerpt, sequential — fine at this corpus
+// scale, and only ever run once per poem.
+async function getPoemsWithExcerpts() {
   const poems = await Poem.find()
-    .select("+embedding")
+    .select("+excerpts")
     .populate("poet", "firstName lastName");
 
   for (const poem of poems) {
-    if (!Array.isArray(poem.embedding) || poem.embedding.length === 0) {
-      try {
-        poem.embedding = await embed(buildPoemText(poem));
-        await poem.save();
-      } catch (error) {
-        console.error(
-          `Could not generate embedding for poem ${poem._id}:`,
-          error.message
-        );
+    if (!Array.isArray(poem.excerpts) || poem.excerpts.length === 0) {
+      const candidates = buildPoemExcerpts(poem);
+      const embedded = [];
+      for (const excerpt of candidates) {
+        try {
+          embedded.push({
+            ...excerpt,
+            embedding: await embed(buildExcerptText(poem, excerpt)),
+          });
+        } catch (error) {
+          console.error(
+            `Could not generate embedding for an excerpt of poem ${poem._id}:`,
+            error.message
+          );
+        }
+      }
+      if (embedded.length > 0) {
+        poem.excerpts = embedded;
+        try {
+          await poem.save();
+        } catch (error) {
+          console.error(`Could not save excerpts for poem ${poem._id}:`, error.message);
+        }
       }
     }
   }
 
-  // Skip any poem we still couldn't embed (e.g. model failed to load) rather
-  // than letting it silently match everything via cosineSimilarity's 0-guard.
-  return poems.filter(
-    (poem) => Array.isArray(poem.embedding) && poem.embedding.length > 0
-  );
+  // Keep only poems with at least one successfully-embedded excerpt, and
+  // within each, only the excerpts that actually got a vector — rather than
+  // letting a partial failure silently match everything via
+  // cosineSimilarity's 0-guard.
+  return poems
+    .map((poem) => {
+      poem.excerpts = (poem.excerpts || []).filter(
+        (excerpt) => Array.isArray(excerpt.embedding) && excerpt.embedding.length > 0
+      );
+      return poem;
+    })
+    .filter((poem) => poem.excerpts.length > 0);
 }
 
 // Mutates `articles` in place, attaching:
-//   - relatedPoem: { _id, title, text, poet } of the best match, or null
+//   - relatedPoem: { _id, title, text, excerpt, poet } of the best match, or
+//                  null. `text` is the full poem (kept for a "read full
+//                  poem" link); `excerpt` is the { text, startLine, endLine }
+//                  slice that actually won the match.
 //   - matchScore:  the cosine-similarity score behind that match, or null
 //   - slug / pairingId: identifiers of the persisted Pairing (so the client
 //                  can build permalink + share URLs), or null if nothing
 //                  matched / persistence was skipped
 // Returns the same array for convenience.
 async function attachRelatedPoems(articles) {
-  const poems = await getPoemsWithEmbeddings();
+  const poems = await getPoemsWithExcerpts();
   const poemsById = new Map(poems.map((p) => [String(p._id), p]));
 
   // Tracks how many times each poem has been chosen in THIS batch, so the
@@ -194,11 +364,14 @@ async function attachRelatedPoems(articles) {
   const bump = (id) => usage.set(String(id), (usage.get(String(id)) || 0) + 1);
 
   // Attach a poem we already have loaded to an article and record the usage.
-  const attach = (article, poem, score, whyMatch, slug, pairingId) => {
+  // `excerpt` may be null for a legacy pairing persisted before excerpt-level
+  // matching existed — the client falls back to showing the full poem then.
+  const attach = (article, poem, excerpt, score, whyMatch, slug, pairingId) => {
     article.relatedPoem = {
       _id: poem._id,
       title: poem.title,
       text: poem.text,
+      excerpt: excerpt || null,
       poet: poem.poet,
     };
     article.matchScore = score;
@@ -207,6 +380,8 @@ async function attachRelatedPoems(articles) {
     article.pairingId = pairingId;
     bump(poem._id);
   };
+
+  let batchIndex = 0;
 
   for (const article of articles) {
     article.relatedPoem = null;
@@ -225,7 +400,7 @@ async function attachRelatedPoems(articles) {
       let existing = null;
       try {
         existing = await Pairing.findOne({ articleId }).select(
-          "poem slug whyMatch matchScore"
+          "poem excerpt slug whyMatch matchScore"
         );
       } catch (error) {
         console.error("Could not look up pairing:", error.message);
@@ -235,11 +410,13 @@ async function attachRelatedPoems(articles) {
         attach(
           article,
           storedPoem,
+          existing.excerpt?.text ? existing.excerpt : null,
           existing.matchScore ?? null,
           existing.whyMatch || null,
           existing.slug,
           existing._id
         );
+        batchIndex++;
         continue;
       }
     }
@@ -257,13 +434,19 @@ async function attachRelatedPoems(articles) {
       continue;
     }
 
-    // Rank every poem by semantic similarity, keep the candidates that clear
-    // the threshold, then let the interest pass pick the best among the top few.
+    // Rank every poem by its BEST-matching excerpt (not the whole poem), so
+    // one resonant stanza can win even if the rest of the poem is unrelated.
+    // Keep the candidates that clear the threshold, then let the interest
+    // pass pick the best among the top few.
     const scored = poems
-      .map((poem) => ({
-        poem,
-        score: cosineSimilarity(articleEmbedding, poem.embedding),
-      }))
+      .map((poem) => {
+        let best = null;
+        for (const excerpt of poem.excerpts) {
+          const score = cosineSimilarity(articleEmbedding, excerpt.embedding);
+          if (!best || score > best.score) best = { excerpt, score };
+        }
+        return { poem, excerpt: best.excerpt, score: best.score };
+      })
       .filter((s) => s.score >= RELATED_POEM_THRESHOLD)
       .sort((a, b) => b.score - a.score)
       .slice(0, RERANK_CANDIDATES);
@@ -271,34 +454,53 @@ async function attachRelatedPoems(articles) {
     if (scored.length > 0) {
       const best = pickBestCandidate(articleText, article.section, scored, usage);
       const bestPoem = best.poem;
+      const bestExcerpt = best.excerpt;
       const score = Number(best.score.toFixed(3));
 
       // Short, snappy "why this match" line — phrased by the kind of pairing
       // this is (parallel / heightened / ironic / …); see matchExplain.js.
+      // Analyzed on the winning excerpt, not the whole poem, so the "why"
+      // reflects exactly the text the reader is shown.
       const poetRef = bestPoem.poet
         ? bestPoem.poet.lastName || bestPoem.poet.firstName || null
         : null;
-      const whyMatch = explainMatch(articleText, buildPoemText(bestPoem), score, {
-        poet: poetRef,
-        poemTitle: bestPoem.title,
-        section: article.section,
-      });
+      const whyMatch = explainMatch(
+        articleText,
+        buildExcerptText(bestPoem, bestExcerpt),
+        score,
+        {
+          poet: poetRef,
+          poemTitle: bestPoem.title,
+          section: article.section,
+          batchIndex,
+        }
+      );
 
       // Persist the pairing so it has a permanent, shareable permalink, and
       // hand the client the slug/id it needs to build links.
-      const pairing = await savePairing(article, bestPoem, score, whyMatch);
+      const pairing = await savePairing(article, bestPoem, bestExcerpt, score, whyMatch);
       attach(
         article,
         bestPoem,
+        bestExcerpt,
         score,
         whyMatch,
         pairing ? pairing.slug : null,
         pairing ? pairing._id : null
       );
     }
+
+    batchIndex++;
   }
 
   return articles;
 }
 
-module.exports = { attachRelatedPoems, buildPoemText, slugify, buildSlug };
+module.exports = {
+  attachRelatedPoems,
+  buildPoemText,
+  buildPoemExcerpts,
+  buildExcerptText,
+  slugify,
+  buildSlug,
+};

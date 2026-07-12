@@ -12,13 +12,23 @@ const poemSchema = new Schema(
 
     apiId: String,
 
-    // Cached semantic-embedding vector for `title` + `text`, used to match
-    // this poem against news articles by meaning rather than keyword overlap.
-    // Hidden from normal queries (select: false) since it's a 384-number
-    // array — callers that need it for matching must `.select("+embedding")`.
-    embedding: {
-      type: [Number],
+    // Cached excerpts (natural stanzas, or sliding windows for long/loose
+    // ones) with their own semantic-embedding vectors, used to match this
+    // poem against news articles on its most resonant slice rather than
+    // diluting the match across the whole poem. Hidden from normal queries
+    // (select: false) since each embedding is a 384-number array — callers
+    // that need it for matching must `.select("+excerpts")`.
+    excerpts: {
+      type: [
+        {
+          startLine: Number,
+          endLine: Number,
+          text: String,
+          embedding: [Number],
+        },
+      ],
       select: false,
+      default: [],
     },
   },
   {

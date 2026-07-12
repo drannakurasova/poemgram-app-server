@@ -43,7 +43,19 @@ const pairingSchema = new Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Poem",
     },
+    // Score of the winning excerpt (not the whole poem) at match time.
     matchScore: Number,
+
+    // Snapshot of the specific excerpt that won the match (not just a line
+    // range into the live poem) — kept immutable so a shared permalink can't
+    // shift if the poem's text is ever hand-edited later. Absent on pairings
+    // created before excerpt-level matching existed; callers should fall
+    // back to the full poem text in that case.
+    excerpt: {
+      text: String,
+      startLine: Number,
+      endLine: Number,
+    },
 
     // Short, human-readable "why this match" line — see utils/matchExplain.js.
     // Generated once at match time (no LLM call), so it's free and stable.

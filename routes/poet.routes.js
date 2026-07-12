@@ -8,12 +8,9 @@ const Poet = require("../models/Poet.model");
 // GET /poet/all-poets to show all the poets from the DB
 router.get("/all-poets", async (req, res, next) => {
   try {
-    const allPoets = await Poet.find().select({
-      firstName: 1,
-      lastName: 1,
-      image: 1,
-      bornIn: 1,
-    });
+    const allPoets = await Poet.find()
+      .select({ firstName: 1, lastName: 1, image: 1, bornIn: 1 })
+      .sort({ bornIn: 1 });
 
     res.json({ allPoets });
   } catch (error) {

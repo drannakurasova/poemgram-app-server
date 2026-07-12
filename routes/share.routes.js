@@ -1,12 +1,11 @@
 const Pairing = require("../models/Pairing.model");
+const Poem    = require("../models/Poem.model");
+const Poet    = require("../models/Poet.model");
 
 const router = require("express").Router();
 
-// The client (SPA) app where humans should actually land.
 const CLIENT_URL = process.env.ORIGIN || "http://localhost:5173";
 
-// Escape text before interpolating into HTML / attributes, so an article
-// headline containing quotes or < > can't break the markup.
 function escapeHtml(text) {
   return String(text || "")
     .replace(/&/g, "&amp;")
@@ -25,9 +24,58 @@ function poemExcerpt(poem, maxLength = 160) {
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
 }
 
-// GET /p/:slug — a tiny HTML page whose whole job is the social-preview meta.
-// Crawlers (which don't run JS) read the Open Graph tags here; real browsers
-// are redirected straight to the SPA's /pairing/:slug page.
+// GET /sitemap.xml — dynamically generated sitemap so search engines can
+// discover every pairing, poem, and poet page without crawling the SPA.
+router.get("/sitemap.xml", async (req, res, next) => {
+  try {
+    const [pairings, poems, poets] = await Promise.all([
+      Pairing.find({}, "slug updatedAt").lean(),
+      Poem.find({}, "_id updatedAt").lean(),
+      Poet.find({}, "_id updatedAt").lean(),
+    ]);
+
+    const isoDate = (d) =>
+      (d ? new Date(d) : new Date()).toISOString().split("T")[0];
+
+    const staticUrls = [
+      `<url><loc>${CLIENT_URL}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+      `<url><loc>${CLIENT_URL}/news-in-poems</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${CLIENT_URL}/poet/all-poets</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
+      `<url><loc>${CLIENT_URL}/poem/all-poems</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
+    ];
+
+    const pairingUrls = pairings.map(
+      (p) =>
+        `<url><loc>${CLIENT_URL}/pairing/${escapeHtml(p.slug)}</loc><lastmod>${isoDate(p.updatedAt)}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
+    );
+
+    const poemUrls = poems.map(
+      (p) =>
+        `<url><loc>${CLIENT_URL}/poem/${p._id}/details</loc><lastmod>${isoDate(p.updatedAt)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
+    );
+
+    const poetUrls = poets.map(
+      (p) =>
+        `<url><loc>${CLIENT_URL}/poet/${p._id}/details</loc><lastmod>${isoDate(p.updatedAt)}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`
+    );
+
+    const allUrls = [...staticUrls, ...pairingUrls, ...poemUrls, ...poetUrls].join("\n");
+
+    res.set("Content-Type", "application/xml; charset=utf-8");
+    res.send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      allUrls +
+      `\n</urlset>`
+    );
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /p/:slug — server-rendered social-preview page for a single pairing.
+// Crawlers (which don't run JS) read the Open Graph tags AND the body content
+// here. Real browsers are redirected straight to the SPA's /pairing/:slug.
 router.get("/p/:slug", async (req, res, next) => {
   try {
     const pairing = await Pairing.findOne({ slug: req.params.slug }).populate({
@@ -47,16 +95,29 @@ router.get("/p/:slug", async (req, res, next) => {
       );
     }
 
-    const poem = pairing.poem || {};
-    const poet = poem.poet || {};
+    const poem   = pairing.poem  || {};
+    const poet   = poem.poet     || {};
     const poetName = `${poet.firstName || ""} ${poet.lastName || ""}`.trim();
 
-    const clientUrl = `${CLIENT_URL}/pairing/${pairing.slug}`;
-    const ogImage = pairing.imageUrl || `${selfBase}/og-default.png`;
-    const ogTitle = pairing.title || "News in poems";
+    // Pairings created before excerpt-level matching existed have no
+    // `excerpt` — fall back to the whole poem in that case.
+    const hasExcerpt = Boolean(pairing.excerpt && pairing.excerpt.text);
+    const displayText = hasExcerpt ? pairing.excerpt.text : poem.text || "";
+
+    const clientUrl    = `${CLIENT_URL}/pairing/${pairing.slug}`;
+    const ogImage      = pairing.imageUrl || `${selfBase}/og-default.png`;
+    const ogTitle      = pairing.title    || "News in poems";
     const ogDescription = poetName
-      ? `Paired with “${poem.title}” by ${poetName} — ${poemExcerpt(poem)}`
-      : poemExcerpt(poem);
+      ? `Paired with "${poem.title}" by ${poetName} — ${poemExcerpt({ text: displayText })}`
+      : poemExcerpt({ text: displayText });
+
+    // Build a readable poem body for crawlers (line breaks → <br>) — the
+    // matched excerpt when we have one, so this pre-redirect page shows the
+    // same slice a real visitor lands on, not the whole poem.
+    const poemHtml = escapeHtml(displayText)
+      .split("\n")
+      .map((line) => line.trim() ? `<span>${line}</span>` : "")
+      .join("<br />");
 
     const html = `<!doctype html>
 <html lang="en">
@@ -64,6 +125,7 @@ router.get("/p/:slug", async (req, res, next) => {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(ogTitle)} · Poemgram</title>
+  <meta name="description" content="${escapeHtml(ogDescription)}" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Poemgram" />
@@ -79,13 +141,77 @@ router.get("/p/:slug", async (req, res, next) => {
 
   <link rel="canonical" href="${escapeHtml(clientUrl)}" />
 
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "headline": ogTitle,
+        "description": pairing.description || ogDescription,
+        "image": ogImage,
+        "datePublished": pairing.pubDate || undefined,
+        "url": clientUrl,
+        "publisher": {
+          "@type": "Organization",
+          "name": "Poemgram",
+          "url": CLIENT_URL,
+        },
+      },
+      {
+        "@type": "CreativeWork",
+        "name": poem.title || "",
+        "text": hasExcerpt ? displayText : poemExcerpt(poem, 300),
+        ...(poetName && {
+          "author": {
+            "@type": "Person",
+            "name": poetName,
+          },
+        }),
+      },
+    ],
+  }).replace(/<\//g, "<\\/")}</script>
+
   <!-- Humans: go straight to the app. Crawlers already have the meta above. -->
   <meta http-equiv="refresh" content="0; url=${escapeHtml(clientUrl)}" />
   <script>window.location.replace(${JSON.stringify(clientUrl)});</script>
+
+  <style>
+    body { font-family: Georgia, serif; max-width: 680px; margin: 3rem auto; padding: 0 1.5rem; color: #2d1447; background: #f8f4ed; }
+    h1 { font-size: 1.4rem; line-height: 1.45; margin-bottom: 0.5rem; }
+    .source { font-size: 0.75rem; color: #888; margin-bottom: 1.5rem; }
+    .why { font-style: italic; border-left: 3px solid #6b3fa0; padding-left: 0.9rem; margin: 1.5rem 0; color: #4a2280; }
+    .poem-section { background: #150828; color: #f5f0e8; padding: 1.5rem 2rem; border-radius: 8px; margin-top: 1.5rem; }
+    .poem-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #d6b6de; display: block; margin-bottom: 0.5rem; }
+    .poem-title { font-size: 1.4rem; font-style: italic; display: block; margin-bottom: 0.2rem; }
+    .poem-author { font-size: 0.82rem; color: rgba(245,240,232,0.55); display: block; margin-bottom: 1.2rem; }
+    .poem-body { line-height: 2; white-space: pre-line; }
+    a { color: #6b3fa0; }
+  </style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3rem">
-  <p>Taking you to this pairing…</p>
-  <p><a href="${escapeHtml(clientUrl)}">Continue to Poemgram →</a></p>
+<body>
+  <!-- Full content below is indexed by search crawlers. -->
+
+  <h1>${escapeHtml(ogTitle)}</h1>
+  ${pairing.source ? `<p class="source">${escapeHtml(pairing.source)}</p>` : ""}
+  ${pairing.description ? `<p>${escapeHtml(pairing.description)}</p>` : ""}
+  ${pairing.content    ? `<p>${escapeHtml(pairing.content)}</p>`    : ""}
+  ${pairing.link       ? `<p><a href="${escapeHtml(pairing.link)}" rel="noopener">Read original article →</a></p>` : ""}
+
+  ${pairing.whyMatch
+    ? `<blockquote class="why">${escapeHtml(pairing.whyMatch)}</blockquote>`
+    : ""}
+
+  <div class="poem-section">
+    <span class="poem-label">${hasExcerpt ? "✦ from" : "✦ suggested poem"}</span>
+    <span class="poem-title">"${escapeHtml(poem.title || "")}"</span>
+    ${poetName ? `<span class="poem-author">by ${escapeHtml(poetName)}</span>` : ""}
+    <div class="poem-body">${poemHtml}</div>
+    ${hasExcerpt && poem._id
+      ? `<p style="margin-top:1rem"><a href="${escapeHtml(CLIENT_URL)}/poem/${poem._id}/details">Read the full poem →</a></p>`
+      : ""}
+  </div>
+
+  <p style="margin-top:2rem"><a href="${escapeHtml(clientUrl)}">Continue to Poemgram →</a></p>
 </body>
 </html>`;
 
