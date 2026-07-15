@@ -353,6 +353,9 @@ async function getPoemsWithExcerpts() {
 //   - slug / pairingId: identifiers of the persisted Pairing (so the client
 //                  can build permalink + share URLs), or null if nothing
 //                  matched / persistence was skipped
+//   - feedback:    { up, down } vote counts from the persisted Pairing (so
+//                  feed cards can show/collect votes without a second
+//                  request), defaulting to { up: 0, down: 0 }
 // Returns the same array for convenience.
 async function attachRelatedPoems(articles) {
   const poems = await getPoemsWithExcerpts();
@@ -366,7 +369,7 @@ async function attachRelatedPoems(articles) {
   // Attach a poem we already have loaded to an article and record the usage.
   // `excerpt` may be null for a legacy pairing persisted before excerpt-level
   // matching existed — the client falls back to showing the full poem then.
-  const attach = (article, poem, excerpt, score, whyMatch, slug, pairingId) => {
+  const attach = (article, poem, excerpt, score, whyMatch, slug, pairingId, feedback) => {
     article.relatedPoem = {
       _id: poem._id,
       title: poem.title,
@@ -378,6 +381,7 @@ async function attachRelatedPoems(articles) {
     article.whyMatch = whyMatch;
     article.slug = slug;
     article.pairingId = pairingId;
+    article.feedback = feedback || { up: 0, down: 0 };
     bump(poem._id);
   };
 
@@ -389,6 +393,7 @@ async function attachRelatedPoems(articles) {
     article.slug = null;
     article.pairingId = null;
     article.whyMatch = null;
+    article.feedback = null;
 
     const articleId = article.article_id || article.link;
 
@@ -400,7 +405,7 @@ async function attachRelatedPoems(articles) {
       let existing = null;
       try {
         existing = await Pairing.findOne({ articleId }).select(
-          "poem excerpt slug whyMatch matchScore"
+          "poem excerpt slug whyMatch matchScore feedback"
         );
       } catch (error) {
         console.error("Could not look up pairing:", error.message);
@@ -414,7 +419,8 @@ async function attachRelatedPoems(articles) {
           existing.matchScore ?? null,
           existing.whyMatch || null,
           existing.slug,
-          existing._id
+          existing._id,
+          existing.feedback
         );
         batchIndex++;
         continue;
@@ -486,7 +492,8 @@ async function attachRelatedPoems(articles) {
         score,
         whyMatch,
         pairing ? pairing.slug : null,
-        pairing ? pairing._id : null
+        pairing ? pairing._id : null,
+        pairing ? pairing.feedback : null
       );
     }
 

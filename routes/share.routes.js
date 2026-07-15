@@ -40,6 +40,7 @@ router.get("/sitemap.xml", async (req, res, next) => {
     const staticUrls = [
       `<url><loc>${CLIENT_URL}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
       `<url><loc>${CLIENT_URL}/news-in-poems</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${CLIENT_URL}/today</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${CLIENT_URL}/poet/all-poets</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
       `<url><loc>${CLIENT_URL}/poem/all-poems</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
     ];

@@ -327,8 +327,27 @@ function explainMatch(articleText, poemText, score, opts = {}) {
   const short       = leadName ? pick(THEME_BY_NAME[leadName].shorts, seed + "_s", offset) : null;
   const blurb       = leadName ? pick(THEME_BY_NAME[leadName].blurbs, seed + "_b", offset) : null;
   const thing       = SECTION_LABEL[section] || "the day's news";
-  const motifs      = lead ? lead.motifs.slice(0, 3) : [];
-  const motifClause = motifs.length ? ` — both reach for ${joinList(motifs)}` : "";
+
+  // Grounding clause built from words that literally appear in BOTH texts.
+  // Motifs are raw words of any part of speech ("young", "leave"), so they're
+  // quoted as words-as-words — "the word “young” surfaces in both" is
+  // grammatical no matter what the word is, where "both reach for young" is
+  // not. Motifs already named by the lead theme's own phrasing pools are
+  // skipped so the clause never parrots the blurb it's meant to ground
+  // ("…what it means to leave and not come back — both reach for leave").
+  const leadPhrasePool = leadName
+    ? [...THEME_BY_NAME[leadName].shorts, ...THEME_BY_NAME[leadName].blurbs]
+        .join(" ")
+        .toLowerCase()
+    : "";
+  const motifs = lead
+    ? lead.motifs.filter((w) => !leadPhrasePool.includes(w)).slice(0, 2)
+    : [];
+  const motifClause = motifs.length
+    ? motifs.length === 1
+      ? ` — the word “${motifs[0]}” surfaces in both`
+      : ` — ${joinList(motifs.map((w) => `“${w}”`))} surface in both`
+    : "";
 
   // 1. IRONY — a light story (sport, lifestyle, …) met by a weighty poem.
   // Checked before HEIGHTEN because light sections lean on grand metaphors
@@ -340,16 +359,16 @@ function explainMatch(articleText, poemText, score, opts = {}) {
     const grand = pick(THEME_BY_NAME[poemGrand].shorts, seed + "_g", offset);
     return pick(
       [
-        `A mock-epic wink: ${thing} set to ${poet}'s ${grand}.`,
+        `A mock-epic wink: ${thing} set to ${grand}.`,
         `Grand verse, small stakes — ${poet} on ${grand}, here applied to ${thing}.`,
         `Oversized poetry for ${thing}: enter ${grand}.`,
         `${Poet} on ${grand}, pressed into service for ${thing}.`,
-        `The poem arrived ready for war. The story brought ${thing}.`,
-        `${short}, sublimated into ${thing}.`,
-        `We didn't ask for ${grand} at ${thing}. ${Poet} provided it anyway.`,
-        `${thing}, conducted in ${poet}'s key of ${grand}.`,
+        `The poem arrived ready for ${grand}. The story brought ${thing}.`,
+        `${capitalize(grand)}, sublimated into ${thing}.`,
+        `We didn't ask for ${grand} in ${thing}. ${Poet} provided it anyway.`,
+        `${capitalize(thing)}, conducted in ${poet}'s key of ${grand}.`,
         `Mismatched on purpose — and it works.`,
-        `It works surprisingly well: ${poet}'s ${grand} as a gloss on ${thing}.`,
+        `It works surprisingly well: ${grand} as a gloss on ${thing}.`,
         `${Poet} wasn't writing about ${thing}. The poem doesn't know that.`,
         `Unlikely pairing. Oddly correct.`,
       ],
@@ -373,14 +392,14 @@ function explainMatch(articleText, poemText, score, opts = {}) {
         `${Poet} sharpens the stakes: ${short}.`,
         `Read beside ${poet}, the report turns elegiac — ${short}.`,
         `The headline in ${poet}'s register: ${short}.`,
-        `${short}. ${Poet} was already there.`,
+        `${capitalize(short)}. ${Poet} was already there.`,
         `What the article reports, the poem mourns.`,
         `Not commentary — an underscore. ${Poet} on ${short}.`,
         `${Poet}'s century, this century. Same subject: ${short}.`,
         `The poem knows what the article is circling.`,
         `Read this, then re-read the news.`,
-        `${Poet} didn't wait for today's news. ${blurb} was always the story.`,
-        `${short} — the poem holds the feeling the article can only name.`,
+        `${Poet} didn't wait for today's news. ${capitalize(blurb)} was always the story.`,
+        `${capitalize(short)} — the poem holds the feeling the article can only name.`,
       ],
       seed,
       offset
@@ -408,7 +427,7 @@ function explainMatch(articleText, poemText, score, opts = {}) {
         `They speak to each other across ${blurbs}.`,
         `The connection isn't metaphor. It's ${short}${motifClause}.`,
         `Different centuries. Identical obsession.`,
-        `${short} — then, now, the poem already knew${motifClause}.`,
+        `${capitalize(short)} — then, now, the poem already knew${motifClause}.`,
         `Both texts are about the same thing. One just arrived earlier.`,
       ],
       seed,
