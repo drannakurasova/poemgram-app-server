@@ -272,6 +272,7 @@ async function savePairing(article, poem, excerpt, score, whyMatch) {
         link: article.link,
         imageUrl,
         source: article.source_id || article.source_name,
+        section: article.section,
         pubDate: article.pubDate,
         poem: poem._id,
         excerpt: {
@@ -342,6 +343,41 @@ async function getPoemsWithExcerpts() {
       return poem;
     })
     .filter((poem) => poem.excerpts.length > 0);
+}
+
+// Ranks every poem against an article embedding by its BEST-matching excerpt
+// (not the whole poem), so one resonant stanza can win even if the rest of
+// the poem is unrelated. Returns threshold-filtered {poem, excerpt, score}
+// triples, strongest first.
+function rankPoemsByExcerpt(articleEmbedding, poems) {
+  return poems
+    .map((poem) => {
+      let best = null;
+      for (const excerpt of poem.excerpts) {
+        const score = cosineSimilarity(articleEmbedding, excerpt.embedding);
+        if (!best || score > best.score) best = { excerpt, score };
+      }
+      return { poem, excerpt: best.excerpt, score: best.score };
+    })
+    .filter((s) => s.score >= RELATED_POEM_THRESHOLD)
+    .sort((a, b) => b.score - a.score);
+}
+
+// The runners-up for an article: the next-best excerpt matches after the poem
+// that actually won. Powers the "show me another poem" reroll — a read-only,
+// on-demand view that never touches the persisted Pairing. `article` only
+// needs {title, content, description}, which a Pairing document's snapshot
+// fields satisfy directly, so this works for pairings of any vintage.
+async function findAlternates(article, excludePoemId, count = 4) {
+  const articleText = buildArticleText(article);
+  if (!articleText) return [];
+
+  const poems = await getPoemsWithExcerpts();
+  const articleEmbedding = await embed(articleText);
+
+  return rankPoemsByExcerpt(articleEmbedding, poems)
+    .filter((s) => String(s.poem._id) !== String(excludePoemId))
+    .slice(0, count);
 }
 
 // Mutates `articles` in place, attaching:
@@ -440,22 +476,12 @@ async function attachRelatedPoems(articles) {
       continue;
     }
 
-    // Rank every poem by its BEST-matching excerpt (not the whole poem), so
-    // one resonant stanza can win even if the rest of the poem is unrelated.
-    // Keep the candidates that clear the threshold, then let the interest
-    // pass pick the best among the top few.
-    const scored = poems
-      .map((poem) => {
-        let best = null;
-        for (const excerpt of poem.excerpts) {
-          const score = cosineSimilarity(articleEmbedding, excerpt.embedding);
-          if (!best || score > best.score) best = { excerpt, score };
-        }
-        return { poem, excerpt: best.excerpt, score: best.score };
-      })
-      .filter((s) => s.score >= RELATED_POEM_THRESHOLD)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, RERANK_CANDIDATES);
+    // Rank every poem, keep the candidates that clear the threshold, then
+    // let the interest pass pick the best among the top few.
+    const scored = rankPoemsByExcerpt(articleEmbedding, poems).slice(
+      0,
+      RERANK_CANDIDATES
+    );
 
     if (scored.length > 0) {
       const best = pickBestCandidate(articleText, article.section, scored, usage);
@@ -505,9 +531,11 @@ async function attachRelatedPoems(articles) {
 
 module.exports = {
   attachRelatedPoems,
+  findAlternates,
   buildPoemText,
   buildPoemExcerpts,
   buildExcerptText,
+  buildArticleText,
   slugify,
   buildSlug,
 };

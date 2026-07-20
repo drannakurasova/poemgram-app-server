@@ -29,12 +29,16 @@ const pairingSchema = new Schema(
     },
 
     // Snapshot of the article fields we render / build previews from.
+    // `section` (e.g. "sport", "culture") feeds matchExplain's section-aware
+    // phrasing when generating whyMatch lines for reroll alternates; absent
+    // on pairings created before it was captured.
     title: String,
     description: String,
     content: String,
     link: String,
     imageUrl: String,
     source: String,
+    section: String,
     pubDate: String,
 
     // The matched poem (kept as a ref — poems are permanent, so the text we

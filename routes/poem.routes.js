@@ -1,4 +1,5 @@
 const Poem = require("../models/Poem.model");
+const Pairing = require("../models/Pairing.model");
 
 const router = require("express").Router();
 
@@ -19,12 +20,22 @@ router.get("/all-poems", async (req, res, next) => {
   }
 });
 
-// GET /poem/:poemId/details to show one poem's info
+// GET /poem/:poemId/details to show one poem's info, plus every headline
+// this poem has been paired with (for the "headlines this poem has
+// answered" list on the poem page).
 router.get("/:poemId/details", async (req, res, next) => {
   try {
     const foundPoem = await Poem.findById(req.params.poemId).populate("poet");
+    if (!foundPoem) {
+      return res.status(404).json({ errorMessage: "Poem not found" });
+    }
 
-    res.json([foundPoem]);
+    const pairings = await Pairing.find({ poem: req.params.poemId })
+      .select("slug title pubDate createdAt")
+      .sort({ createdAt: -1 })
+      .limit(50);
+
+    res.json({ ...foundPoem.toObject(), pairings });
   } catch (error) {
     next(error);
   }

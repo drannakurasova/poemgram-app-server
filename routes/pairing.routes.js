@@ -1,4 +1,10 @@
 const Pairing = require("../models/Pairing.model");
+const {
+  findAlternates,
+  buildExcerptText,
+  buildArticleText,
+} = require("../utils/poemMatching");
+const { explainMatch } = require("../utils/matchExplain");
 
 const router = require("express").Router();
 
@@ -62,6 +68,57 @@ router.get("/today", async (req, res, next) => {
     }
 
     res.json(pairing);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/pairings/:slug/alternates — the runner-up poems for a pairing's
+// article, for the "show me another poem" reroll. Read-only and ephemeral:
+// computed on demand from the pairing's article snapshot, never persisted,
+// so the permanent pairing (slug, poem, votes) is untouched no matter how
+// often readers reroll. Deterministic — the same pairing always returns the
+// same alternates with the same whyMatch lines.
+router.get("/:slug/alternates", async (req, res, next) => {
+  try {
+    const pairing = await Pairing.findOne({ slug: req.params.slug });
+    if (pairing === null) {
+      return res.status(404).json({ errorMessage: "Pairing not found" });
+    }
+
+    const alternates = await findAlternates(pairing, pairing.poem, 4);
+    const articleText = buildArticleText(pairing);
+
+    res.json({
+      alternates: alternates.map(({ poem, excerpt, score }, i) => {
+        const poet = poem.poet || {};
+        const roundedScore = Number(score.toFixed(3));
+        return {
+          poem: {
+            _id: poem._id,
+            title: poem.title,
+            text: poem.text,
+            poet: {
+              _id: poet._id,
+              firstName: poet.firstName,
+              lastName: poet.lastName,
+            },
+          },
+          excerpt: {
+            text: excerpt.text,
+            startLine: excerpt.startLine,
+            endLine: excerpt.endLine,
+          },
+          score: roundedScore,
+          whyMatch: explainMatch(articleText, buildExcerptText(poem, excerpt), roundedScore, {
+            poet: poet.lastName || poet.firstName || null,
+            poemTitle: poem.title,
+            section: pairing.section || null,
+            batchIndex: i,
+          }),
+        };
+      }),
+    });
   } catch (error) {
     next(error);
   }
