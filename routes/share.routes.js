@@ -1,6 +1,8 @@
+const path    = require("path");
 const Pairing = require("../models/Pairing.model");
 const Poem    = require("../models/Poem.model");
 const Poet    = require("../models/Poet.model");
+const { renderOgCard } = require("../utils/ogCard");
 
 const router = require("express").Router();
 
@@ -41,6 +43,7 @@ router.get("/sitemap.xml", async (req, res, next) => {
       `<url><loc>${CLIENT_URL}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
       `<url><loc>${CLIENT_URL}/news-in-poems</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${CLIENT_URL}/today</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${CLIENT_URL}/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
       `<url><loc>${CLIENT_URL}/poet/all-poets</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
       `<url><loc>${CLIENT_URL}/poem/all-poems</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`,
     ];
@@ -70,6 +73,38 @@ router.get("/sitemap.xml", async (req, res, next) => {
       `\n</urlset>`
     );
   } catch (error) {
+    next(error);
+  }
+});
+
+// GET /og/:slug.png — the branded Open Graph share card for a pairing (poem
+// excerpt + headline + Poemgram mark over the dimmed news photo). Referenced
+// by the og:image / twitter:image tags on /p/:slug. Generated on demand and
+// cached in memory (pairings are permanent, so a card never changes); a
+// missing pairing or a render failure falls back to the static default image
+// so a crawler never gets a broken thumbnail.
+router.get("/og/:slug.png", async (req, res, next) => {
+  const sendDefault = () =>
+    res.sendFile(path.join(__dirname, "..", "public", "og-default.png"));
+
+  try {
+    const pairing = await Pairing.findOne({ slug: req.params.slug }).populate({
+      path: "poem",
+      populate: { path: "poet", select: "firstName lastName" },
+    });
+
+    if (pairing === null) {
+      return sendDefault();
+    }
+
+    const png = await renderOgCard(pairing);
+    res.set("Content-Type", "image/png");
+    res.set("Cache-Control", "public, max-age=31536000, immutable");
+    res.send(png);
+  } catch (error) {
+    console.error("Could not render OG card:", error.message);
+    // Never 500 a social crawler — hand back the default image instead.
+    if (!res.headersSent) return sendDefault();
     next(error);
   }
 });
@@ -106,7 +141,9 @@ router.get("/p/:slug", async (req, res, next) => {
     const displayText = hasExcerpt ? pairing.excerpt.text : poem.text || "";
 
     const clientUrl    = `${CLIENT_URL}/pairing/${pairing.slug}`;
-    const ogImage      = pairing.imageUrl || `${selfBase}/og-default.png`;
+    // Branded share card (poem excerpt over the dimmed news photo), not the
+    // raw news agency image — every shared link then advertises Poemgram.
+    const ogImage      = `${selfBase}/og/${pairing.slug}.png`;
     const ogTitle      = pairing.title    || "News in poems";
     const ogDescription = poetName
       ? `Paired with "${poem.title}" by ${poetName} — ${poemExcerpt({ text: displayText })}`

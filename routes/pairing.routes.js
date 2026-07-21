@@ -10,8 +10,13 @@ const router = require("express").Router();
 
 // PUBLIC (no auth): these power the shareable, login-free pairing pages.
 
-// GET /api/pairings — paginated list, newest first.
-// Query params: page (1-based, default 1), limit (default 20, max 100).
+// GET /api/pairings — paginated list, newest first by default.
+// Query params:
+//   page (1-based, default 1), limit (default 20, max 100)
+//   sort=votes — reader favorites: ranked by upvotes (ties broken by
+//     newest first), restricted to pairings with at least one upvote so a
+//     "most loved" view isn't just an arbitrary slice of never-voted-on
+//     pairings — the client shows an empty state instead.
 // Returns { pairings, total, page, totalPages } so the client can render
 // pagination controls without a second request.
 router.get("/", async (req, res, next) => {
@@ -19,17 +24,23 @@ router.get("/", async (req, res, next) => {
     const limit = Math.min(Number(req.query.limit) || 20, 100);
     const page  = Math.max(1, Number(req.query.page)  || 1);
     const skip  = (page - 1) * limit;
+    const byVotes = req.query.sort === "votes";
+
+    const filter = byVotes ? { "feedback.up": { $gt: 0 } } : {};
+    const order  = byVotes
+      ? { "feedback.up": -1, createdAt: -1 }
+      : { createdAt: -1 };
 
     const [pairings, total] = await Promise.all([
-      Pairing.find()
-        .sort({ createdAt: -1 })
+      Pairing.find(filter)
+        .sort(order)
         .skip(skip)
         .limit(limit)
         .populate({
           path: "poem",
           populate: { path: "poet", select: "firstName lastName" },
         }),
-      Pairing.countDocuments(),
+      Pairing.countDocuments(filter),
     ]);
 
     res.json({ pairings, total, page, totalPages: Math.ceil(total / limit) });
