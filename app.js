@@ -18,6 +18,11 @@ require("./config")(app);
 const indexRoutes = require("./routes/index.routes");
 app.use("/api", indexRoutes);
 
+// Reader poem-suggestions (recognise-or-review). Public, additive — never
+// touches the permanent pairings.
+const suggestionRoutes = require("./routes/suggestion.routes");
+app.use("/api/suggestions", suggestionRoutes);
+
 // Public social-share preview pages (/p/:slug). Mounted at the root rather
 // than under /api because these are URLs people share / crawlers fetch
 // directly — they serve Open Graph HTML, not JSON.

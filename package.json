@@ -16,6 +16,7 @@
     "express": "^4.18.2",
     "mongoose": "^7.5.0",
     "morgan": "^1.10.0",
+    "nodemailer": "^9.0.3",
     "satori": "^0.28.1"
   },
   "devDependencies": {

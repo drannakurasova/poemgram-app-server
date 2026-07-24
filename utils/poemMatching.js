@@ -532,6 +532,8 @@ async function attachRelatedPoems(articles) {
 module.exports = {
   attachRelatedPoems,
   findAlternates,
+  getPoemsWithExcerpts,
+  rankPoemsByExcerpt,
   buildPoemText,
   buildPoemExcerpts,
   buildExcerptText,
