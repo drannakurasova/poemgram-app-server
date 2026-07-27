@@ -47,7 +47,11 @@ const pairingSchema = new Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Poem",
     },
-    // Score of the winning excerpt (not the whole poem) at match time.
+    // How strongly this poem matched the article at match time — the cosine
+    // of its best-matching excerpt, not of the whole poem. Note this is a
+    // poem-level figure: the `excerpt` below may be a different, slightly
+    // lower-scoring slice chosen for being more foregrounded (see
+    // rankPoemsByExcerpt in utils/poemMatching.js).
     matchScore: Number,
 
     // Snapshot of the specific excerpt that won the match (not just a line

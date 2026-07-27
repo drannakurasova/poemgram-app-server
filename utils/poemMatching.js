@@ -11,6 +11,8 @@ const Pairing = require("../models/Pairing.model");
 const { embed, cosineSimilarity } = require("./embeddings");
 const { fetchUnsplashImage } = require("./unsplash");
 const { explainMatch, analyzeThemes, pairingInterest } = require("./matchExplain");
+const { annotateForegrounding } = require("./foregrounding");
+const { annotateStance, computeSeverity } = require("./stance");
 
 // How many top semantic candidates to consider for re-ranking, and how close
 // (in cosine score) a candidate must be to the leader to be allowed to win.
@@ -20,6 +22,25 @@ const { explainMatch, analyzeThemes, pairingInterest } = require("./matchExplain
 // overriding a clearly-stronger semantic match.
 const RERANK_CANDIDATES = 5;
 const RERANK_MARGIN = 0.05;
+
+// Bumped by each phase that adds an excerpt-level feature (foregrounding,
+// stance, source domains) computed from text alone. getPoemsWithExcerpts
+// compares this against each poem's stored Poem.featuresVersion to decide
+// whether that poem's excerpts need their features recomputed — a cheap,
+// no-embed pass, independent of the (expensive) embedding-generation check.
+//   1 — foregrounding (see utils/foregrounding.js)
+//   2 — stance / VAD (see utils/stance.js)
+// Bump this after regenerating data/wordStats.json or data/vadNorms.json too:
+// both features are measured against those tables, so a rebuilt baseline
+// invalidates stored scores.
+const FEATURES_VERSION = 2;
+
+// How far below a poem's best-matching excerpt another excerpt of the same
+// poem may score and still be considered for quoting. Within this band the
+// excerpts match the article about equally well, so the tie is broken on
+// foregrounding — which stanza actually reads like poetry — instead of on
+// cosine noise. See rankPoemsByExcerpt.
+const EXCERPT_FOREGROUNDING_BAND = 0.04;
 
 // Penalty subtracted from a candidate's interest for each time the poem has
 // already been used elsewhere in the current batch. Spreads pairings across
@@ -31,13 +52,22 @@ const DIVERSITY_PENALTY = 1.5;
 // (see pairingInterest in matchExplain), minus a penalty for poems already
 // used in this batch. `scored` must be sorted by score descending; `usage`
 // maps poemId -> times already chosen. Returns { poem, excerpt, score }.
-function pickBestCandidate(articleText, section, scored, usage) {
+//
+// `articleSeverity` is the article's share of strongly-negative words. It is
+// deliberately NOT the article's mean valence: measured across 525 stored
+// articles the mean is uselessly compressed (bottom decile 5.01, i.e. neutral),
+// because news prose dilutes its own horror with ordinary vocabulary. Presence
+// of grim words survives that dilution where an average does not — see
+// computeSeverity in utils/stance.js.
+function pickBestCandidate(articleText, section, scored, usage, articleSeverity = 0) {
   const articleThemes = analyzeThemes(articleText);
   const leaderScore = scored[0].score;
 
   const interestOf = (cand) =>
-    pairingInterest(articleThemes, section, buildExcerptText(cand.poem, cand.excerpt)) -
-    DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
+    pairingInterest(articleThemes, section, buildExcerptText(cand.poem, cand.excerpt), {
+      excerptStance: cand.excerpt.stance,
+      articleSeverity,
+    }) - DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 
   let chosen = scored[0];
   let chosenInterest = interestOf(scored[0]);
@@ -163,9 +193,31 @@ function windowBlock(block) {
   return windows;
 }
 
-// Returns [{ startLine, endLine, text }] candidate excerpts for a poem, per
-// the windowing strategy described above. Pure/no embedding calls, so it's
-// independently testable and loggable.
+// Applies every text-derived excerpt feature, in one place.
+//
+// THE single definition of "what features an excerpt carries", deliberately
+// shared by both paths that can produce one: buildPoemExcerpts for a new poem,
+// and the refresh branch in getPoemsWithExcerpts for a poem whose stored
+// features are stale. Those two paths drifting apart is the failure this
+// guards against — a poem would then carry different features depending on
+// which route it happened to take, and matching would be quietly
+// inconsistent across the corpus.
+//
+// Every feature here is a pure function of excerpt text — no embed() call —
+// which is exactly what lets stored excerpts be re-scored in place without
+// regenerating their (expensive) vectors. Keep it that way: anything needing
+// an embedding belongs in the generation path, not here.
+//
+// Foregrounding runs first because it scores each excerpt relative to the
+// others in the same poem, so it needs the whole set; stance is per-excerpt
+// and simply layers on top.
+function annotateFeatures(excerpts) {
+  return annotateStance(annotateForegrounding(excerpts));
+}
+
+// Returns [{ startLine, endLine, text, foregrounding, stance }] candidate
+// excerpts for a poem, per the windowing strategy described above. Pure/no
+// embedding calls, so it's independently testable and loggable.
 function buildPoemExcerpts(poem) {
   const normalized = String(poem.text || "").replace(/\r\n/g, "\n");
   const lines = normalized.split("\n");
@@ -174,13 +226,17 @@ function buildPoemExcerpts(poem) {
   if (nonBlankCount === 0) return [];
 
   if (nonBlankCount <= WHOLE_POEM_LINE_THRESHOLD) {
-    return [
+    // A whole-poem excerpt has nothing to be compared against, so its
+    // foregrounding score is only ever used as a constant — but annotate it
+    // anyway so every excerpt in the DB carries the same shape. (Stance is
+    // unaffected by this: it's absolute, not relative to sibling excerpts.)
+    return annotateFeatures([
       {
         startLine: 0,
         endLine: lines.length - 1,
         text: normalized.trim(),
       },
-    ];
+    ]);
   }
 
   const stanzas = splitIntoStanzas(lines);
@@ -199,11 +255,13 @@ function buildPoemExcerpts(poem) {
     windows = windows.filter((_, i) => indices.has(i));
   }
 
-  return windows.map(({ startLine, endLine }) => ({
-    startLine,
-    endLine,
-    text: lines.slice(startLine, endLine + 1).join("\n").trim(),
-  }));
+  return annotateFeatures(
+    windows.map(({ startLine, endLine }) => ({
+      startLine,
+      endLine,
+      text: lines.slice(startLine, endLine + 1).join("\n").trim(),
+    }))
+  );
 }
 
 function buildArticleText(article) {
@@ -322,11 +380,45 @@ async function getPoemsWithExcerpts() {
       }
       if (embedded.length > 0) {
         poem.excerpts = embedded;
+        poem.featuresVersion = FEATURES_VERSION;
         try {
           await poem.save();
         } catch (error) {
           console.error(`Could not save excerpts for poem ${poem._id}:`, error.message);
         }
+      }
+    } else if ((poem.featuresVersion || 0) < FEATURES_VERSION) {
+      // Excerpts and their embeddings are fine — only the text-derived
+      // features are stale (a new feature landed, or wordStats.json /
+      // vadNorms.json was rebuilt). Recompute those in place and keep the
+      // existing vectors: embedding is the expensive step and none of its
+      // inputs changed.
+      const refreshed = annotateFeatures(
+        poem.excerpts.map((excerpt) => ({
+          startLine: excerpt.startLine,
+          endLine: excerpt.endLine,
+          text: excerpt.text,
+        }))
+      );
+      // Spread the recomputed excerpt wholesale rather than copying named
+      // fields across. The named-field version silently skipped any feature
+      // added later — the exact bug that would leave stance unset on every
+      // pre-existing poem — whereas this picks up whatever annotateFeatures
+      // now returns. `embedding` survives because it's on the stored excerpt
+      // and absent from the recomputed one; startLine/endLine/text are
+      // overwritten with the identical values they were derived from.
+      poem.excerpts = poem.excerpts.map((excerpt, index) => ({
+        ...(typeof excerpt.toObject === "function" ? excerpt.toObject() : excerpt),
+        ...(refreshed[index] || {}),
+      }));
+      poem.featuresVersion = FEATURES_VERSION;
+      try {
+        await poem.save();
+      } catch (error) {
+        console.error(
+          `Could not refresh features for poem ${poem._id}:`,
+          error.message
+        );
       }
     }
   }
@@ -349,15 +441,39 @@ async function getPoemsWithExcerpts() {
 // (not the whole poem), so one resonant stanza can win even if the rest of
 // the poem is unrelated. Returns threshold-filtered {poem, excerpt, score}
 // triples, strongest first.
+//
+// `score` is a POEM-level signal — how strongly this poem resonates with the
+// article — and stays the best excerpt's cosine, so poem ranking is unaffected
+// by anything below. The `excerpt` is chosen separately: among the excerpts
+// that match nearly as well (within EXCERPT_FOREGROUNDING_BAND), the most
+// foregrounded one is quoted. The two answer different questions — which poem
+// belongs here, and which of its stanzas the reader should see.
 function rankPoemsByExcerpt(articleEmbedding, poems) {
   return poems
     .map((poem) => {
-      let best = null;
-      for (const excerpt of poem.excerpts) {
-        const score = cosineSimilarity(articleEmbedding, excerpt.embedding);
-        if (!best || score > best.score) best = { excerpt, score };
+      const scored = poem.excerpts.map((excerpt) => ({
+        excerpt,
+        score: cosineSimilarity(articleEmbedding, excerpt.embedding),
+      }));
+
+      let best = scored[0];
+      for (const candidate of scored) {
+        if (candidate.score > best.score) best = candidate;
       }
-      return { poem, excerpt: best.excerpt, score: best.score };
+
+      // Legacy excerpts predate foregrounding and have no score; treating
+      // those as 0 means the strict > below never displaces the cosine
+      // leader, so a poem whose features haven't been refreshed behaves
+      // exactly as it did before.
+      const foregroundingOf = (candidate) => candidate.excerpt.foregrounding || 0;
+
+      let chosen = best;
+      for (const candidate of scored) {
+        if (candidate.score < best.score - EXCERPT_FOREGROUNDING_BAND) continue;
+        if (foregroundingOf(candidate) > foregroundingOf(chosen)) chosen = candidate;
+      }
+
+      return { poem, excerpt: chosen.excerpt, score: best.score };
     })
     .filter((s) => s.score >= RELATED_POEM_THRESHOLD)
     .sort((a, b) => b.score - a.score);
@@ -484,7 +600,21 @@ async function attachRelatedPoems(articles) {
     );
 
     if (scored.length > 0) {
-      const best = pickBestCandidate(articleText, article.section, scored, usage);
+      // How much of this article's vocabulary is strongly negative. Computed
+      // here — once per article, not once per candidate — and derived fresh at
+      // request time rather than stored: the Pairing already snapshots
+      // title/content/description, so it is recoverable from those, and
+      // persisting it would only be denormalisation that can fall out of sync
+      // with the lexicon.
+      const articleSeverity = computeSeverity(articleText);
+
+      const best = pickBestCandidate(
+        articleText,
+        article.section,
+        scored,
+        usage,
+        articleSeverity
+      );
       const bestPoem = best.poem;
       const bestExcerpt = best.excerpt;
       const score = Number(best.score.toFixed(3));

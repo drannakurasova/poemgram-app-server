@@ -20,16 +20,10 @@
 // grief, or the fall of the powerful is a real resonance worth naming.
 
 // --- Light stemmer ---------------------------------------------------------
-function stem(word) {
-  let w = word.toLowerCase();
-  if (w.length <= 4) return w;
-  w = w.replace(/ies$/, "y").replace(/(ing|edly|edness|ed|ly|es|s)$/, "");
-  return w;
-}
-
-function tokenize(text) {
-  return String(text || "").toLowerCase().match(/[a-z]{3,}/g) || [];
-}
+// Shared with utils/sourceDomains.js via utils/textTokens.js, so theme hits and
+// domain hits are strictly comparable — the literal/figurative test depends on
+// both lexicons having seen exactly the same tokens.
+const { stem, tokenize } = require("./textTokens");
 
 // --- Theme lexicons --------------------------------------------------------
 // Each theme carries pools of phrasings at two registers:
@@ -42,7 +36,15 @@ const THEMES = [
   { name: "war", weight: 1.6,
     shorts: ["the cost of arms","armies and their aftermath","the weight of battle","what conflict leaves behind","the long shadow of war","soldiers and their ghosts","the ruins of the armed"],
     blurbs: ["the violence of war and the fall of armies","what armed conflict does to those who fight it","the long aftermath of battle","the human cost of organised violence","armies, blood, and what survives them"],
-    words: ["war","battle","army","armies","soldier","sword","spear","gun","weapon","fight","siege","troop","enemy","blood","slain","fallen","fall","conquer","invade","defeat","victory","banner","host","cannon","arrow","wound"] },
+    // "fall" and "host" were removed after a corpus audit: "fall" occurs in 11%
+    // of poems — nearly 4x the word "war" itself (3%) — and in verse it is
+    // almost always leaves, night, autumn or falling in love. "host" is
+    // archaic in its army sense but ubiquitous in news ("the host nation").
+    // Between them they made war the dominant theme of texts with no war in
+    // them at all, and war carries the top weight, so those false hits beat
+    // genuine themes scored on real evidence. "fallen" is kept: it stems
+    // separately and does carry the military sense.
+    words: ["war","battle","army","armies","soldier","sword","spear","gun","weapon","fight","siege","troop","enemy","blood","slain","fallen","conquer","invade","defeat","victory","banner","cannon","arrow","wound"] },
   { name: "death", weight: 1.6,
     shorts: ["mortality","the nearness of death","the grave's claim","what dying undoes","dust and ash","the end of things","what the living owe the dead"],
     blurbs: ["mortality and the nearness of death","the fact of dying and what it takes away","the weight of endings","what death claims and what it leaves","the grave's slow gravity"],
@@ -206,6 +208,45 @@ function hasGrave(analysis) {
   return Object.keys(analysis.scores).some((name) => GRAVE.has(name));
 }
 
+// The text's leading theme overall (by weight × how much it's dwelt on) — i.e.
+// what it is ABOUT. Used by the source-domain layer to decide whether a domain
+// is this text's subject (literal) or an image it has borrowed (figurative).
+// Unlike dominantWeighty this is not restricted to the grave themes, because
+// "what is this about" has to be answerable for a recipe as well as a requiem.
+// A theme needs this many distinct matched words before it can be called a
+// text's SUBJECT. Without a floor, weight decides everything at the low end:
+// one stray word in war (weight 1.6) outranks a theme carrying three real
+// words at weight 1.0, which is how a love poem came to be classified as war.
+// Matches WEIGHTY_MIN — the codebase already holds that one word is never
+// enough to establish what a text is about.
+const DOMINANT_MIN = 2;
+
+// Ranks on EVIDENCE first — how many distinct words the text actually spends on
+// the theme — using weight only to break ties. Multiplying score by weight, the
+// way dominantWeighty does, is right for "which grand subject does this poem
+// bring to the table" but wrong for "what is this text about": it let two war
+// words (2 x 1.6 = 3.2) outrank three hope words (3 x 1.0 = 3.0), so the
+// dramatic theme won on drama rather than on evidence. Subject is a question
+// about what a text dwells on, not about what would be most striking if true.
+function dominantTheme(analysis) {
+  let best = null;
+  let bestScore = 0;
+  let bestWeight = 0;
+  for (const name of Object.keys(analysis.scores)) {
+    const score = analysis.scores[name];
+    if (score < DOMINANT_MIN) continue;
+    const weight = THEME_BY_NAME[name].weight;
+    if (score > bestScore || (score === bestScore && weight > bestWeight)) {
+      bestScore = score;
+      bestWeight = weight;
+      best = name;
+    }
+  }
+  // null is a real answer: plenty of texts have no theme they are clearly
+  // about, and guessing one from a single word is what caused the bug above.
+  return best;
+}
+
 // The poem's dominant weighty theme (by weight × how much it's dwelt on) — the
 // "subject" a grand poem brings to a light story. Honours WEIGHTY_MIN.
 function dominantWeighty(analysis) {
@@ -252,10 +293,77 @@ function sharedThemes(a, p) {
     );
 }
 
+// --- Tonal fit -------------------------------------------------------------
+//
+// Excerpt valence bands, read off the corpus itself (scripts/rescoreFeatures.js
+// prints these): p10 4.88, p50 6.00, p90 6.73. They are deliberately
+// percentile-derived rather than absolute, because the poem corpus turns out to
+// be emotionally narrow and to skew positive — nearly a full point above the
+// lexicon's own median. On a raw 1-9 reading almost nothing here is "cheerful",
+// so an absolute threshold like 7.5 would simply never fire. "Cheerful" has to
+// mean cheerful *for this corpus*.
+//
+// Re-derive these if the corpus changes character (many more poems, or a
+// deliberate shift in what gets seeded).
+const EXCERPT_VALENCE_MID = 6.0;
+const EXCERPT_VALENCE_HIGH = 6.73;
+const EXCERPT_VALENCE_LOW = 4.88;
+
+// An excerpt whose stance rests on too few recognised words shouldn't drive a
+// tonal decision at all. Excerpt coverage runs p10 0.57 / p50 0.75, so this
+// excludes very little — mainly genuinely unmeasurable text such as cummings'
+// shattered-typography poems, which is exactly the intent.
+const STANCE_MIN_COVERAGE = 0.5;
+
+// How grim a text's vocabulary has to be before it counts as grave on the
+// strength of severity alone. ~p90 of stored articles; a real atrocity report
+// measures 0.118 and a football report 0.000.
+const GRAVE_SEVERITY = 0.08;
+
+// A cheerful poem on a grave story is the single worst thing this app can do,
+// so the penalty is large relative to the rest of the interest scale (theme
+// overlap is typically 0-5, the dramatic bonus 1.5). It is deliberately NOT
+// infinite: a poem with genuinely strong thematic resonance can still win, and
+// the hard exclusion belongs in a separate safety gate rather than here.
+const STANCE_CLASH_PENALTY = 3.0;
+
+// The mirror image, and much gentler — it stacks on the existing +1.0 theme
+// irony bonus, and over-rewarding it would turn every light story into an
+// excuse for a funeral poem.
+const IRONY_STANCE_BONUS = 0.75;
+
+function clamp01(value) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+// Whether a story is too serious to wink at. Two independent detectors, unioned
+// because each is blind where the other sees:
+//
+//   • the theme lexicon is precise but has gaps — it does not know "killed",
+//     "massacre", "torture", "bombing", "victims", "casualties" or "atrocity",
+//     all of which are obviously grave and all of which were missed on real
+//     articles until severity was added;
+//   • severity is vocabulary-driven and general, but has no notion of subject,
+//     so it can be fooled by a text that is merely harsh in tone.
+//
+// Requiring both would inherit both blind spots; either one firing is the
+// conservative choice for a rule whose job is to avoid a tonal disaster.
+function articleIsGrave(articleThemes, articleSeverity = 0) {
+  return hasGrave(articleThemes) || articleSeverity >= GRAVE_SEVERITY;
+}
+
 // --- Matching signal -------------------------------------------------------
 // How interesting a candidate poem is for an article — used to re-rank the top
 // semantic candidates toward a pairing with a real spark.
-function pairingInterest(articleThemes, section, poemText) {
+//
+// `options.excerptStance` is the winning excerpt's stored VAD stance, and
+// `options.articleSeverity` the article's share of strongly-negative words (see
+// utils/stance.js). Both are optional: with neither supplied this function
+// behaves exactly as it did before tonal scoring existed, which is what keeps
+// legacy excerpts that predate stance scoring working unchanged.
+function pairingInterest(articleThemes, section, poemText, options = {}) {
+  const { excerptStance = null, articleSeverity = 0 } = options;
   const poemThemes = analyzeThemes(poemText);
   let interest = themeOverlap(articleThemes, poemThemes);
 
@@ -266,15 +374,50 @@ function pairingInterest(articleThemes, section, poemText) {
       break;
     }
   }
+
+  const grave = articleIsGrave(articleThemes, articleSeverity);
+
   // A weighty poem over a light story is a delightful mismatch worth surfacing
-  // — but never when the story itself is grave.
-  if (
-    LIGHT_SECTIONS.has(section) &&
-    hasWeighty(poemThemes) &&
-    !hasGrave(articleThemes)
-  ) {
+  // — but never when the story itself is grave. This now consults severity as
+  // well as themes, so a death inside a sport or culture story suppresses the
+  // wink even when the theme lexicon misses the words that make it grave.
+  if (LIGHT_SECTIONS.has(section) && hasWeighty(poemThemes) && !grave) {
     interest += 1.0;
   }
+
+  // The tonal rule. Valence clash is a BONUS inside the irony lane and a
+  // PENALTY outside it — the same signal read in opposite directions depending
+  // on whether the story can take a joke. A blanket penalty would flatten the
+  // best pairings this app makes; a blanket bonus would put a garden ode on a
+  // massacre.
+  const valence =
+    excerptStance &&
+    typeof excerptStance.valence === "number" &&
+    excerptStance.coverage >= STANCE_MIN_COVERAGE
+      ? excerptStance.valence
+      : null;
+
+  if (valence !== null) {
+    if (LIGHT_SECTIONS.has(section) && !grave) {
+      // Light story, sombre poem: the wink. Graded by how far below the
+      // corpus median the excerpt sits, so the darkest excerpts wink hardest.
+      interest +=
+        IRONY_STANCE_BONUS *
+        clamp01(
+          (EXCERPT_VALENCE_MID - valence) / (EXCERPT_VALENCE_MID - EXCERPT_VALENCE_LOW)
+        );
+    } else if (grave) {
+      // Grave story, cheerful poem: the failure case. Graded rather than a
+      // cliff so a marginally-above-median excerpt isn't treated the same as
+      // a garden ode, and so ranking stays continuous under small changes.
+      interest -=
+        STANCE_CLASH_PENALTY *
+        clamp01(
+          (valence - EXCERPT_VALENCE_MID) / (EXCERPT_VALENCE_HIGH - EXCERPT_VALENCE_MID)
+        );
+    }
+  }
+
   return interest;
 }
 
@@ -471,4 +614,11 @@ function explainMatch(articleText, poemText, score, opts = {}) {
   );
 }
 
-module.exports = { explainMatch, analyzeThemes, themeOverlap, pairingInterest };
+module.exports = {
+  explainMatch,
+  analyzeThemes,
+  themeOverlap,
+  pairingInterest,
+  articleIsGrave,
+  dominantTheme,
+};

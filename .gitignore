@@ -21,3 +21,8 @@ ehthumbs.db
 
 # VS Code
 .vscode/*
+
+# Raw source data for the generated tables in data/. Only the trimmed,
+# generated JSON is committed — see scripts/buildStanceLexicon.js for where to
+# re-download the Warriner et al. norms if this folder is empty.
+data/raw/

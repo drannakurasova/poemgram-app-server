@@ -25,10 +25,32 @@ const poemSchema = new Schema(
           endLine: Number,
           text: String,
           embedding: [Number],
+
+          // Text-derived matching-quality signals, computed without an
+          // embed() call — see FEATURES_VERSION in utils/poemMatching.js.
+          // Unset until the phase that computes them lands.
+          foregrounding: Number, // Shklovsky-style deviation score, used to
+          // pick which excerpt of a winning poem gets quoted.
+          stance: {
+            valence: Number,
+            arousal: Number,
+            dominance: Number,
+            coverage: Number, // fraction of tokens with a known VAD score
+          },
+          sourceDomains: [{ name: String, score: Number }],
         },
       ],
       select: false,
       default: [],
+    },
+
+    // Version marker for the excerpt-level features above. Bumped whenever a
+    // feature is added or its computation changes, so getPoemsWithExcerpts
+    // can recompute just the stale features on existing excerpts — WITHOUT
+    // regenerating embeddings, which is the expensive, separately-gated step.
+    featuresVersion: {
+      type: Number,
+      default: 0,
     },
   },
   {
