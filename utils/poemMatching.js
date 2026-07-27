@@ -13,6 +13,7 @@ const { fetchUnsplashImage } = require("./unsplash");
 const { explainMatch, analyzeThemes, pairingInterest } = require("./matchExplain");
 const { annotateForegrounding } = require("./foregrounding");
 const { annotateStance, computeSeverity } = require("./stance");
+const { annotateSourceDomains, analyzeDomains } = require("./sourceDomains");
 
 // How many top semantic candidates to consider for re-ranking, and how close
 // (in cosine score) a candidate must be to the leader to be allowed to win.
@@ -30,10 +31,11 @@ const RERANK_MARGIN = 0.05;
 // no-embed pass, independent of the (expensive) embedding-generation check.
 //   1 — foregrounding (see utils/foregrounding.js)
 //   2 — stance / VAD (see utils/stance.js)
+//   3 — source domains (see utils/sourceDomains.js)
 // Bump this after regenerating data/wordStats.json or data/vadNorms.json too:
 // both features are measured against those tables, so a rebuilt baseline
 // invalidates stored scores.
-const FEATURES_VERSION = 2;
+const FEATURES_VERSION = 3;
 
 // How far below a poem's best-matching excerpt another excerpt of the same
 // poem may score and still be considered for quoting. Within this band the
@@ -53,20 +55,27 @@ const DIVERSITY_PENALTY = 1.5;
 // used in this batch. `scored` must be sorted by score descending; `usage`
 // maps poemId -> times already chosen. Returns { poem, excerpt, score }.
 //
+// Everything derived from the article is computed once up front, since only the
+// candidates vary inside the loop below.
+//
 // `articleSeverity` is the article's share of strongly-negative words. It is
 // deliberately NOT the article's mean valence: measured across 525 stored
 // articles the mean is uselessly compressed (bottom decile 5.01, i.e. neutral),
 // because news prose dilutes its own horror with ordinary vocabulary. Presence
 // of grim words survives that dilution where an average does not — see
 // computeSeverity in utils/stance.js.
-function pickBestCandidate(articleText, section, scored, usage, articleSeverity = 0) {
+function pickBestCandidate(articleText, section, scored, usage) {
   const articleThemes = analyzeThemes(articleText);
+  const articleSeverity = computeSeverity(articleText);
+  const articleDomains = analyzeDomains(articleText);
   const leaderScore = scored[0].score;
 
   const interestOf = (cand) =>
     pairingInterest(articleThemes, section, buildExcerptText(cand.poem, cand.excerpt), {
       excerptStance: cand.excerpt.stance,
+      excerptDomains: cand.excerpt.sourceDomains,
       articleSeverity,
+      articleDomains,
     }) - DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 
   let chosen = scored[0];
@@ -209,10 +218,10 @@ function windowBlock(block) {
 // an embedding belongs in the generation path, not here.
 //
 // Foregrounding runs first because it scores each excerpt relative to the
-// others in the same poem, so it needs the whole set; stance is per-excerpt
-// and simply layers on top.
+// others in the same poem, so it needs the whole set; stance and source
+// domains are per-excerpt and simply layer on top.
 function annotateFeatures(excerpts) {
-  return annotateStance(annotateForegrounding(excerpts));
+  return annotateSourceDomains(annotateStance(annotateForegrounding(excerpts)));
 }
 
 // Returns [{ startLine, endLine, text, foregrounding, stance }] candidate
@@ -600,21 +609,12 @@ async function attachRelatedPoems(articles) {
     );
 
     if (scored.length > 0) {
-      // How much of this article's vocabulary is strongly negative. Computed
-      // here — once per article, not once per candidate — and derived fresh at
-      // request time rather than stored: the Pairing already snapshots
-      // title/content/description, so it is recoverable from those, and
-      // persisting it would only be denormalisation that can fall out of sync
-      // with the lexicon.
-      const articleSeverity = computeSeverity(articleText);
-
-      const best = pickBestCandidate(
-        articleText,
-        article.section,
-        scored,
-        usage,
-        articleSeverity
-      );
+      // Article-side signals (severity, source domains) are derived inside
+      // pickBestCandidate at request time rather than stored: the Pairing
+      // already snapshots title/content/description, so they are recoverable
+      // from those, and persisting them would only be denormalisation that can
+      // fall out of sync with the lexicons.
+      const best = pickBestCandidate(articleText, article.section, scored, usage);
       const bestPoem = best.poem;
       const bestExcerpt = best.excerpt;
       const score = Number(best.score.toFixed(3));

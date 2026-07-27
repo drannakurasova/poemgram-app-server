@@ -23,6 +23,7 @@ async function main() {
   let excerptCount = 0;
   let foregroundedCount = 0;
   let stancedCount = 0;
+  let domainedCount = 0;
   const coverages = [];
   const valences = [];
 
@@ -35,12 +36,15 @@ async function main() {
         coverages.push(excerpt.stance.coverage);
         valences.push(excerpt.stance.valence);
       }
+      if (excerpt.sourceDomains && excerpt.sourceDomains.length > 0) domainedCount++;
     }
   }
 
   console.log(`${poems.length} poems, ${excerptCount} excerpts`);
   console.log(`  foregrounding: ${foregroundedCount}/${excerptCount}`);
   console.log(`  stance:        ${stancedCount}/${excerptCount}`);
+  console.log(`  sourceDomains: ${domainedCount}/${excerptCount} (an excerpt with no`);
+  console.log(`                 governing image is a normal result, not a gap)`);
 
   if (foregroundedCount < excerptCount) {
     console.warn(

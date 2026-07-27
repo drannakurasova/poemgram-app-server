@@ -24,6 +24,10 @@
 // domain hits are strictly comparable — the literal/figurative test depends on
 // both lexicons having seen exactly the same tokens.
 const { stem, tokenize } = require("./textTokens");
+const {
+  dominantLiteralDomain,
+  dominantFigurativeDomain,
+} = require("./sourceDomains");
 
 // --- Theme lexicons --------------------------------------------------------
 // Each theme carries pools of phrasings at two registers:
@@ -332,6 +336,32 @@ const STANCE_CLASH_PENALTY = 3.0;
 // excuse for a funeral poem.
 const IRONY_STANCE_BONUS = 0.75;
 
+// Reward for a poem that reaches the article's own subject through a DIFFERENT
+// register — a poem thinking in harvest imagery about a war, or in tides about
+// capital flight. Topic cosine can never find these, because in embedding space
+// a poem that talks about reaping sits far from an article that talks about
+// casualties; they are only close once you notice both are about the same
+// thing said two ways.
+//
+// Sized level with the irony bonus rather than the clash penalty: this marks a
+// pairing as more interesting, it does not prevent a mistake, so it should not
+// be able to overturn a strong thematic match on its own.
+//
+// FIRING RATE, measured: rarely. Only 23 of 563 stored articles are literally
+// in any domain, so on the current corpus this changed 0 of 150 pairings. That
+// is a property of news, not a bug — the domains here are concrete registers
+// (sea, fire, plant, war) and most reporting is about elections, courts and
+// companies, which are literally none of them. The rule is kept because it is
+// correct when it does apply and costs nothing when it doesn't.
+//
+// A looser version that treated "article has no literal domain" as differing
+// was tried and REJECTED. It fired on 59% of articles but selected worse
+// pairings: poems with dense imagery won everywhere regardless of fit, putting
+// Owen's "Disabled" — a limbless veteran — on Commonwealth Games athletics and
+// on a betting-markets story. Requiring a real literal domain on the article
+// side is what keeps this honest.
+const CROSS_DOMAIN_BONUS = 1.0;
+
 function clamp01(value) {
   if (!Number.isFinite(value)) return 0;
   return Math.min(1, Math.max(0, value));
@@ -357,15 +387,23 @@ function articleIsGrave(articleThemes, articleSeverity = 0) {
 // How interesting a candidate poem is for an article — used to re-rank the top
 // semantic candidates toward a pairing with a real spark.
 //
-// `options.excerptStance` is the winning excerpt's stored VAD stance, and
+// `options.excerptStance` is the winning excerpt's stored VAD stance,
 // `options.articleSeverity` the article's share of strongly-negative words (see
-// utils/stance.js). Both are optional: with neither supplied this function
-// behaves exactly as it did before tonal scoring existed, which is what keeps
-// legacy excerpts that predate stance scoring working unchanged.
+// utils/stance.js), and `options.articleDomains` / `options.excerptDomains` the
+// source-domain analyses (see utils/sourceDomains.js). All are optional: with
+// none supplied this function behaves exactly as it did before tonal and domain
+// scoring existed, which is what keeps legacy excerpts predating those features
+// working unchanged.
 function pairingInterest(articleThemes, section, poemText, options = {}) {
-  const { excerptStance = null, articleSeverity = 0 } = options;
+  const {
+    excerptStance = null,
+    articleSeverity = 0,
+    articleDomains = [],
+    excerptDomains = [],
+  } = options;
   const poemThemes = analyzeThemes(poemText);
-  let interest = themeOverlap(articleThemes, poemThemes);
+  const overlap = themeOverlap(articleThemes, poemThemes);
+  let interest = overlap;
 
   // A shared *dramatic* theme is the strongest kind of resonance.
   for (const name of Object.keys(articleThemes.scores)) {
@@ -416,6 +454,30 @@ function pairingInterest(articleThemes, section, poemText, options = {}) {
           (valence - EXCERPT_VALENCE_MID) / (EXCERPT_VALENCE_HIGH - EXCERPT_VALENCE_MID)
         );
     }
+  }
+
+  // The cross-domain mapping. Rewards a poem that speaks THROUGH one register
+  // about a subject the article reports in another.
+  //
+  // Two guards keep this from degenerating into "reward any mismatch":
+  //
+  //   • the article's side must be a LITERAL domain — what the story is
+  //     actually about, not imagery it happened to borrow. Without this a
+  //     football report full of "battle" would count as a war story and every
+  //     non-war poem would look like a clever mapping onto it.
+  //   • their subjects must still align (themeOverlap > 0). This is what
+  //     separates a genuine reframing from an unrelated poem: without it, a
+  //     poem about tides earns a bonus on every article that isn't about the
+  //     sea, which is nearly all of them.
+  const articleSubject = dominantLiteralDomain(articleDomains);
+  const poemVehicle = dominantFigurativeDomain(excerptDomains);
+  if (
+    overlap > 0 &&
+    articleSubject &&
+    poemVehicle &&
+    poemVehicle.name !== articleSubject.name
+  ) {
+    interest += CROSS_DOMAIN_BONUS;
   }
 
   return interest;
