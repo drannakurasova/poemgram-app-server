@@ -394,22 +394,33 @@ function articleIsGrave(articleThemes, articleSeverity = 0) {
 // none supplied this function behaves exactly as it did before tonal and domain
 // scoring existed, which is what keeps legacy excerpts predating those features
 // working unchanged.
+// `options.without` names components to skip, for ablation against the labelled
+// set (scripts/ablateInterest.js). It exists so the harness can measure what
+// each rule is worth WITHOUT reimplementing this function — a copy would have
+// to duplicate WEIGHTY, LIGHT_SECTIONS and every constant here, and would then
+// quietly stop measuring what production actually does. Empty in normal use.
+const INTEREST_COMPONENTS = ["overlap", "dramatic", "irony", "stance", "crossDomain"];
+
 function pairingInterest(articleThemes, section, poemText, options = {}) {
   const {
     excerptStance = null,
     articleSeverity = 0,
     articleDomains = [],
     excerptDomains = [],
+    without = [],
   } = options;
+  const off = (name) => without.indexOf(name) !== -1;
   const poemThemes = analyzeThemes(poemText);
   const overlap = themeOverlap(articleThemes, poemThemes);
-  let interest = overlap;
+  let interest = off("overlap") ? 0 : overlap;
 
   // A shared *dramatic* theme is the strongest kind of resonance.
-  for (const name of Object.keys(articleThemes.scores)) {
-    if (poemThemes.scores[name] && WEIGHTY.has(name)) {
-      interest += 1.5;
-      break;
+  if (!off("dramatic")) {
+    for (const name of Object.keys(articleThemes.scores)) {
+      if (poemThemes.scores[name] && WEIGHTY.has(name)) {
+        interest += 1.5;
+        break;
+      }
     }
   }
 
@@ -419,7 +430,7 @@ function pairingInterest(articleThemes, section, poemText, options = {}) {
   // — but never when the story itself is grave. This now consults severity as
   // well as themes, so a death inside a sport or culture story suppresses the
   // wink even when the theme lexicon misses the words that make it grave.
-  if (LIGHT_SECTIONS.has(section) && hasWeighty(poemThemes) && !grave) {
+  if (!off("irony") && LIGHT_SECTIONS.has(section) && hasWeighty(poemThemes) && !grave) {
     interest += 1.0;
   }
 
@@ -429,6 +440,7 @@ function pairingInterest(articleThemes, section, poemText, options = {}) {
   // best pairings this app makes; a blanket bonus would put a garden ode on a
   // massacre.
   const valence =
+    !off("stance") &&
     excerptStance &&
     typeof excerptStance.valence === "number" &&
     excerptStance.coverage >= STANCE_MIN_COVERAGE
@@ -469,8 +481,8 @@ function pairingInterest(articleThemes, section, poemText, options = {}) {
   //     separates a genuine reframing from an unrelated poem: without it, a
   //     poem about tides earns a bonus on every article that isn't about the
   //     sea, which is nearly all of them.
-  const articleSubject = dominantLiteralDomain(articleDomains);
-  const poemVehicle = dominantFigurativeDomain(excerptDomains);
+  const articleSubject = off("crossDomain") ? null : dominantLiteralDomain(articleDomains);
+  const poemVehicle = off("crossDomain") ? null : dominantFigurativeDomain(excerptDomains);
   if (
     overlap > 0 &&
     articleSubject &&
@@ -683,4 +695,5 @@ module.exports = {
   pairingInterest,
   articleIsGrave,
   dominantTheme,
+  INTEREST_COMPONENTS,
 };

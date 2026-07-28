@@ -64,7 +64,7 @@ const DIVERSITY_PENALTY = 1.5;
 // because news prose dilutes its own horror with ordinary vocabulary. Presence
 // of grim words survives that dilution where an average does not — see
 // computeSeverity in utils/stance.js.
-function rankCandidatesByInterest(articleText, section, scored, usage = new Map()) {
+function rankCandidatesByInterest(articleText, section, scored, usage = new Map(), without = []) {
   const articleThemes = analyzeThemes(articleText);
   const articleSeverity = computeSeverity(articleText);
   const articleDomains = analyzeDomains(articleText);
@@ -76,6 +76,7 @@ function rankCandidatesByInterest(articleText, section, scored, usage = new Map(
       excerptDomains: cand.excerpt.sourceDomains,
       articleSeverity,
       articleDomains,
+      without,
     }) - DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 
   // Candidates close enough to the leader to be eligible, ordered by how

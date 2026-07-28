@@ -24,7 +24,7 @@
           "endLine": 19,
           "excerpt": "Were burnt for beacons; cities were consumed,\nAnd men were gathered round their blazing homes\nTo look once more into each other's face;\nHappy were those who dwelt within the eye\nOf the volcanos, and their mountain-torch:\nA fearful hope was all the World contained;\nForests were set on fire--but hour by hour\nThey fell and faded--and the crackling trunks",
           "cosine": 0.375,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -64,7 +64,7 @@
           "endLine": 8,
           "excerpt": "In what distant deeps or skies\nBurnt the fire of thine eyes?\nOn what wings dare he aspire?\nWhat the hand dare seize the fire?",
           "cosine": 0.256,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -83,7 +83,7 @@
           "endLine": 11,
           "excerpt": "Surely some envious demon's force,\nVex'd to behold such beauty here,\nImpell'd the bullet's viewless course,\nDiverted from its first career.\nYes! in that nearly fatal hour\nThe ball obey'd some hell-born guide;\nBut Heaven, with interposing power,\nIn pity turn'd the death aside.",
           "cosine": 0.279,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -93,7 +93,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.264,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c78",
@@ -103,7 +103,7 @@
           "endLine": 13,
           "excerpt": "Oft of one wide expanse had I been told\n    That deep-brow'd Homer ruled as his demesne;\n    Yet did I never breathe its pure serene\nTill I heard Chapman speak out loud and bold:\nThen felt I like some watcher of the skies\n    When a new planet swims into his ken;\nOr like stout Cortez when with eagle eyes\n    He star'd at the Pacific--and all his men\nLook'd at each other with a wild surmise--\n    Silent, upon a peak in Darien.",
           "cosine": 0.248,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -113,7 +113,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.225,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edfd49ca99558b9af0f87",
@@ -123,7 +123,7 @@
           "endLine": 18,
           "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
           "cosine": 0.223,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -142,7 +142,7 @@
           "endLine": 4,
           "excerpt": "For those of us who live at the shoreline\nstanding upon the constant edges of decision\nceaselessly risking our lives to the hunger\nof a system rearranging us for its use\nthis might not be a matter of passion.",
           "cosine": 0.267,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -152,7 +152,7 @@
           "endLine": 28,
           "excerpt": "And the widows of Ashur are loud in their wail,\nAnd the idols are broke in the temple of Baal;\nAnd the might of the Gentile, unsmote by the sword,\nHath melted like snow in the glance of the Lord!",
           "cosine": 0.253,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9c98",
@@ -162,7 +162,7 @@
           "endLine": 24,
           "excerpt": "Swift blazing flag of the regiment,\nEagle with crest of red and gold,\nThese men were born to drill and die.\nPoint for them the virtue of slaughter,\nMake plain to them the excellence of killing\nAnd a field where a thousand corpses lie.",
           "cosine": 0.204,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c5b",
@@ -172,7 +172,7 @@
           "endLine": 37,
           "excerpt": "They look up with their pale and sunken faces,\nAnd their looks are sad to see,\nFor the man's hoary anguish draws and presses\nDown the cheeks of infancy;\n\"Your old earth,\" they say, \"is very dreary;\nOur young feet,\" they say, \"are very weak!\nFew paces have we taken, yet are weary—\nOur grave-rest is very far to seek.\nAsk the aged why they weep, and not the children,\nFor the outside earth is cold,\nAnd we young ones stand without, in our bewildering,\nAnd the graves are for the old.\"",
           "cosine": 0.203,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be58609",
@@ -182,7 +182,7 @@
           "endLine": 1,
           "excerpt": "Two homelands have I: Cuba and the night.\nOr would the night not be, also Cuba?",
           "cosine": 0.2,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -201,7 +201,7 @@
           "endLine": 51,
           "excerpt": "My room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,\nThe Quarterly -ah, Sir, if you\nHad but the genius to review!\nA smart critique upon St. Helena,\nOr if you only would but tell in a",
           "cosine": 0.413,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a429de6e6cdf807062cdac7",
@@ -211,7 +211,7 @@
           "endLine": 8,
           "excerpt": "'Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe:\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe.\n\n'Beware the Jabberwock, my son!\nThe jaws that bite, the claws that catch!\nBeware the Jubjub bird, and shun\nThe frumious Bandersnatch!'",
           "cosine": 0.368,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c70",
@@ -221,7 +221,7 @@
           "endLine": 24,
           "excerpt": "II\nWho hath not seen thee oft amid thy store?\n   Sometimes whoever seeks abroad may find\nThee sitting careless on a granary floor,\n   Thy hair soft-lifted by the winnowing wind;\nOr on a half-reap'd furrow sound asleep,\n   Drows'd with the fume of poppies, while thy hook\n       Spares the next swath and all its twined flowers:\nAnd sometimes like a gleaner thou dost keep\n   Steady thy laden head across a brook;\n   Or by a cyder-press, with patient look,\n       Thou watchest the last oozings hours by hours.",
           "cosine": 0.342,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9ce6",
@@ -231,7 +231,7 @@
           "endLine": 13,
           "excerpt": "Seek'st thou the plashy brink\nOf weedy lake, or marge of river wide,\nOr where the rocking billows rise and sing\nOn the chafed ocean side?",
           "cosine": 0.334,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c5b",
@@ -241,7 +241,7 @@
           "endLine": 67,
           "excerpt": "Alas, alas, the children! They are seeking\nDeath in life, as best to have;\nThey are binding up their hearts away from breaking,\nWith a cerement from the grave.\nGo out, children, from the mine and from the city,\nSing out, children, as the little thrushes do;\nPluck your handfuls of the meadow-cowslips pretty,\nLaugh aloud, to feel your fingers let them through!\nBut they answer, \"Are your cowslips of the meadows\nLike our weeds anear the mine?\nLeave us quiet in the dark of the coal-shadows,\nFrom your pleasures fair and fine!",
           "cosine": 0.333,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -260,7 +260,7 @@
           "endLine": 24,
           "excerpt": "Swift blazing flag of the regiment,\nEagle with crest of red and gold,\nThese men were born to drill and die.\nPoint for them the virtue of slaughter,\nMake plain to them the excellence of killing\nAnd a field where a thousand corpses lie.",
           "cosine": 0.289,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -270,7 +270,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.249,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -280,7 +280,7 @@
           "endLine": 37,
           "excerpt": "That's why; and maybe, too, to please his Meg,\nAye, that was it, to please the giddy jilts,\nHe asked to join.  He didn't have to beg;\nSmiling they wrote his lie; aged nineteen years.\nGermans he scarcely thought of; and no fears\nOf Fear came yet.  He thought of jewelled hilts\nFor daggers in plaid socks; of smart salutes;\nAnd care of arms; and leave; and pay arrears;\nEsprit de corps; and hints for young recruits.\nAnd soon, he was drafted out with drums and cheers.",
           "cosine": 0.247,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9c91",
@@ -290,7 +290,7 @@
           "endLine": 7,
           "excerpt": "If I should die, think only this of me:\nThat there's some corner of a foreign field\nThat is for ever England. There shall be\nIn that rich earth a richer dust concealed;\nA dust whom England bore, shaped, made aware,\nGave once her flowers to love, her ways to roam;\nA body of England's, breathing English air,\nWashed by the rivers, blest by suns of home.",
           "cosine": 0.243,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -300,7 +300,7 @@
           "endLine": 39,
           "excerpt": "The life from out young hearts, and choking sighs\nWhich ne'er might be repeated; who would guess\nIf ever more should meet those mutual eyes,\nSince upon night so sweet such awful morn could rise!\nAnd there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;",
           "cosine": 0.196,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -319,7 +319,7 @@
           "endLine": 15,
           "excerpt": "Yes! in that nearly fatal hour\nThe ball obey'd some hell-born guide;\nBut Heaven, with interposing power,\nIn pity turn'd the death aside.\nYet, as perchance one trembling tear\nUpon that thrilling bosom fell;\nWhich I, th' unconscious cause of fear,\nExtracted fromn its glistening cell:",
           "cosine": 0.327,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -329,7 +329,7 @@
           "endLine": 37,
           "excerpt": "That's why; and maybe, too, to please his Meg,\nAye, that was it, to please the giddy jilts,\nHe asked to join.  He didn't have to beg;\nSmiling they wrote his lie; aged nineteen years.\nGermans he scarcely thought of; and no fears\nOf Fear came yet.  He thought of jewelled hilts\nFor daggers in plaid socks; of smart salutes;\nAnd care of arms; and leave; and pay arrears;\nEsprit de corps; and hints for young recruits.\nAnd soon, he was drafted out with drums and cheers.",
           "cosine": 0.315,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -339,7 +339,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.292,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede569ca99558b9af0f3f",
@@ -349,7 +349,7 @@
           "endLine": 4,
           "excerpt": "Thou hast committed—\n  Fornication: but that was in another country\n  And besides, the wench is dead.\n  The Jew of Malta.\nI",
           "cosine": 0.283,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edfd49ca99558b9af0f87",
@@ -359,7 +359,7 @@
           "endLine": 18,
           "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
           "cosine": 0.273,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -378,7 +378,7 @@
           "endLine": 4,
           "excerpt": "For those of us who live at the shoreline\nstanding upon the constant edges of decision\nceaselessly risking our lives to the hunger\nof a system rearranging us for its use\nthis might not be a matter of passion.",
           "cosine": 0.272,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c3c",
@@ -388,7 +388,7 @@
           "endLine": 29,
           "excerpt": "Angels of rain and lightning: there are spread\nOn the blue surface of thine aery surge,\nLike the bright hair uplifted from the head\n\nOf some fierce Maenad, even from the dim verge\nOf the horizon to the zenith's height,\nThe locks of the approaching storm. Thou dirge",
           "cosine": 0.199,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -398,7 +398,7 @@
           "endLine": 44,
           "excerpt": "And there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;\nAnd the deep thunder, peal on peal afar;\nAnd near, the beat of the alarming drum\nRoused up the soldier ere the morning star;\nWhile thronged the citizens with terror dumb,\nOr whispering, with white lips - \"The foe! they come! they come!\"",
           "cosine": 0.197,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9c91",
@@ -408,7 +408,7 @@
           "endLine": 7,
           "excerpt": "If I should die, think only this of me:\nThat there's some corner of a foreign field\nThat is for ever England. There shall be\nIn that rich earth a richer dust concealed;\nA dust whom England bore, shaped, made aware,\nGave once her flowers to love, her ways to roam;\nA body of England's, breathing English air,\nWashed by the rivers, blest by suns of home.",
           "cosine": 0.189,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -418,7 +418,7 @@
           "endLine": 11,
           "excerpt": "With tears that, in a flux of grief,\nAfford hysterical relief\nTo shatter'd nerves and quicken'd pulses,\nWhich your catastrophe convulses.\nI like your moral and machinery;\nYour plot, too, has such scope for scenery!\nYour dialogue is apt and smart;\nThe play's concoction full of art;",
           "cosine": 0.185,
-          "label": null
+          "label": "ok"
         }
       ]
     },
@@ -437,7 +437,7 @@
           "endLine": 13,
           "excerpt": "Among the smoke and fog of a December afternoon\nYou have the scene arrange itself—as it will seem to do—\nWith \"I have saved this afternoon for you\";\nAnd four wax candles in the darkened room,\nFour rings of light upon the ceiling overhead,\nAn atmosphere of Juliet's tomb\nPrepared for all the things to be said, or left unsaid.\nWe have been, let us say, to hear the latest Pole",
           "cosine": 0.302,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cd1",
@@ -447,7 +447,7 @@
           "endLine": 13,
           "excerpt": "With his kneebones at your chest,\nAnd his knuckles in your throat,\nYou would reason -- plead -- protest!\nClutching at her petticoat;",
           "cosine": 0.293,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edd899ca99558b9af0f27",
@@ -457,7 +457,7 @@
           "endLine": 26,
           "excerpt": "Past the blackberry bushes,\nthe rushes and whitethorn,\nbeneath her thatch of hair,\nI made a dip in the sand.\nI took off my neckerchief.\nShe unstrapped her dress.\nMe my gun and holster,\nshe her layers of slips...",
           "cosine": 0.288,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edfa29ca99558b9af0f7b",
@@ -467,7 +467,7 @@
           "endLine": 13,
           "excerpt": "If Circassian - He is careless -\nIf He put away\nChrysalis of Blonde - or Umber -\nEqual Butterfly -",
           "cosine": 0.284,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c62",
@@ -477,7 +477,7 @@
           "endLine": 31,
           "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
           "cosine": 0.277,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -496,7 +496,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.354,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c62",
@@ -506,7 +506,7 @@
           "endLine": 31,
           "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
           "cosine": 0.311,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -516,7 +516,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.281,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658edd899ca99558b9af0f27",
@@ -526,7 +526,7 @@
           "endLine": 48,
           "excerpt": "without bridle or stirrups.\nGentleman that I am,\nI won’t say back the scraps\nshe whispered to me.\nIt dawned out there\nto leave my lip bitten.\nFilthy with soil and kisses,\nI led her from the river\nand the spears of lilies\nbattled in the air.",
           "cosine": 0.276,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -536,7 +536,7 @@
           "endLine": 31,
           "excerpt": "Which stretched his father on a bloody bier,\nAnd roused the vengeance blood alone could quell;\nHe rushed into the field, and, foremost fighting, fell.\nAh! then and there was hurrying to and fro,\nAnd gathering tears, and tremblings of distress,\nAnd cheeks all pale, which, but an hour ago,\nBlushed at the praise of their own loveliness.\nAnd there were sudden partings, such as press",
           "cosine": 0.266,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -555,7 +555,7 @@
           "endLine": 6,
           "excerpt": "who may tell the tale\nof the old man?\naged he was\nand heavily damaged\nin the nights that were.\nhe lived in a long cave\nwith his cat.",
           "cosine": 0.344,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee05c9ca99558b9af0f99",
@@ -565,7 +565,7 @@
           "endLine": 15,
           "excerpt": "Light be the turf of thy tomb!\nMay its verdure like emeralds be:\nThere should not be the shadow of gloom\nIn aught that reminds us of thee.\nYoung flowers and an evergreen tree\nMay spring from the spot of thy rest:\nBut nor cypress nor yew let us see;\nFor why should we mourn for the blest?",
           "cosine": 0.32,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede569ca99558b9af0f3f",
@@ -575,7 +575,7 @@
           "endLine": 46,
           "excerpt": "Of cracked cornets\nInside my brain a dull tom-tom begins\nAbsurdly hammering a prelude of its own,\nCapricious monotone\nThat is at least one definite \"false note.\"\n—Let us take the air, in a tobacco trance,\nAdmire the monuments\nDiscuss the late events,\nCorrect our watches by the public clocks.\nThen sit for half an hour and drink our bocks.",
           "cosine": 0.314,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c43",
@@ -585,7 +585,7 @@
           "endLine": 13,
           "excerpt": "How the chimney-sweeper's cry\n  Every blackening church appalls,\nAnd the hapless soldier's sigh\n  Runs in blood down palace-walls.",
           "cosine": 0.303,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c62",
@@ -595,7 +595,7 @@
           "endLine": 15,
           "excerpt": "But to myself they turned (since none puts by\nThe curtain I have drawn for you, but I)\nAnd seemed as they would ask me, if they durst,\nHow such a glance came there; so, not the first\nAre you to turn and ask thus. Sir, 'twas not\nHer husband's presence only, called that spot\nOf joy into the Duchess' cheek: perhaps\nFrà Pandolf chanced to say \"Her mantle laps",
           "cosine": 0.301,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -614,7 +614,7 @@
           "endLine": 43,
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.305,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edf0e9ca99558b9af0f63",
@@ -624,7 +624,7 @@
           "endLine": 33,
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.226,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -634,7 +634,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.222,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -644,7 +644,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.22,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658ee09c9ca99558b9af0fa5",
@@ -654,7 +654,7 @@
           "endLine": 43,
           "excerpt": "In this life of probation, for rapture divine,\nAstrea declares that some penance is due;\nFrom him, who has worshipp'd at love's gentle shrine,\nThe atonement is ample in love's last adieu!\nWho kneels to the god, on his altar of light\nMust myrtle and cypress alternately strew:\nHis myrtle, an emblem of purest delight,\nHis cypress, the garland of love's last adieu!",
           "cosine": 0.172,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -673,7 +673,7 @@
           "endLine": 23,
           "excerpt": "And there lay the rider distorted and pale,\nWith the dew on his brow, and the rust on his mail:\nAnd the tents were all silent--the banners alone--\nThe lances unlifted--the trumpet unblown.",
           "cosine": 0.295,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0cc9ca99558b9af0fab",
@@ -693,7 +693,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.263,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -703,7 +703,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.209,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658edd899ca99558b9af0f27",
@@ -713,7 +713,7 @@
           "endLine": 26,
           "excerpt": "Past the blackberry bushes,\nthe rushes and whitethorn,\nbeneath her thatch of hair,\nI made a dip in the sand.\nI took off my neckerchief.\nShe unstrapped her dress.\nMe my gun and holster,\nshe her layers of slips...",
           "cosine": 0.208,
-          "label": null
+          "label": "ok"
         }
       ]
     },
@@ -732,7 +732,7 @@
           "endLine": 43,
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.261,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cd8",
@@ -742,7 +742,7 @@
           "endLine": 7,
           "excerpt": "Oft have I brooded on defeat and pain,\nThe pathos of the stupid, stumbling throng.\nThese I ignore to-day and only long\nTo pour my soul forth in one trumpet strain,\nOne clear, grief-shattering, triumphant song,\nFor all the victories of man's high endeavor,\nPalm-bearing, laurel deeds that live forever,\nThe splendor clothing him whose will is strong.",
           "cosine": 0.205,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -752,7 +752,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.188,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658edf0e9ca99558b9af0f63",
@@ -762,7 +762,7 @@
           "endLine": 33,
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.185,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be585ef",
@@ -772,7 +772,7 @@
           "endLine": 3,
           "excerpt": "Who rides so late through night and wind?\nIt is the father with his child.\nHe holds the boy close in his arm,\nAnd holds him safe and warm.",
           "cosine": 0.172,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -791,7 +791,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.322,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a4296f37fa4ff068be585e3",
@@ -801,7 +801,7 @@
           "endLine": 3,
           "excerpt": "As virtuous men pass mildly away,\nAnd whisper to their souls to go,\nWhilst some of their sad friends do say\nThe breath goes now, and some say, No.",
           "cosine": 0.264,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -811,7 +811,7 @@
           "endLine": 23,
           "excerpt": "And there lay the rider distorted and pale,\nWith the dew on his brow, and the rust on his mail:\nAnd the tents were all silent--the banners alone--\nThe lances unlifted--the trumpet unblown.",
           "cosine": 0.257,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658edfbc9ca99558b9af0f81",
@@ -821,7 +821,7 @@
           "endLine": 8,
           "excerpt": "A Man may make a Remark -\nIn itself - a quiet thing\nThat may furnish the Fuse unto a Spark\nIn dormant nature - lain -\n\nLet us divide - with skill -\nLet us discourse - with care -\nPowder exists in Charcoal -\nBefore it exists in Fire -",
           "cosine": 0.237,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0cc9ca99558b9af0fab",
@@ -831,7 +831,7 @@
           "endLine": 11,
           "excerpt": "Surely some envious demon's force,\nVex'd to behold such beauty here,\nImpell'd the bullet's viewless course,\nDiverted from its first career.\nYes! in that nearly fatal hour\nThe ball obey'd some hell-born guide;\nBut Heaven, with interposing power,\nIn pity turn'd the death aside.",
           "cosine": 0.236,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -850,7 +850,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.387,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c54",
@@ -860,7 +860,7 @@
           "endLine": 39,
           "excerpt": "And, terrified, did flutter on the ground,\nAnd flap their useless wings; the wildest brutes\nCame tame and tremulous; and vipers crawled\nAnd twined themselves among the multitude,\nHissing, but stingless--they were slain for food:\nAnd War, which for a moment was no more,\nDid glut himself again:--a meal was bought\nWith blood, and each sate sullenly apart",
           "cosine": 0.291,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -880,7 +880,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.278,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -890,7 +890,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.267,
-          "label": null
+          "label": "ok"
         }
       ]
     },
@@ -909,7 +909,7 @@
           "endLine": 43,
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.258,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658edecd9ca99558b9af0f57",
@@ -919,7 +919,7 @@
           "endLine": 38,
           "excerpt": "Sweeney shifts from ham to ham\nStirring the water in his bath.\nThe masters of the subtle schools\nAre controversial, polymath.",
           "cosine": 0.223,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658edf0e9ca99558b9af0f63",
@@ -929,7 +929,7 @@
           "endLine": 33,
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.219,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9ca6",
@@ -939,7 +939,7 @@
           "endLine": 11,
           "excerpt": "Thy ponderous side-bars, parallel and connecting rods, gyrating, shuttling at thy sides;\nThy metrical, now swelling pant and roar—now tapering in the distance;\nThy great protruding head-light, fix’d in front;\nThy long, pale, floating vapor-pennants, tinged with delicate purple;\nThe dense and murky clouds out-belching from thy smoke-stack;\nThy knitted frame—thy springs and valves—the tremulous twinkle of thy wheels;\nThy train of cars behind, obedient, merrily-following,\nThrough gale or calm, now swift, now slack, yet steadily careering:",
           "cosine": 0.212,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c7f",
@@ -949,7 +949,7 @@
           "endLine": 85,
           "excerpt": "But the Raven still beguiling all my sad soul into smiling,\nStraight I wheeled a cushioned seat in front of bird and bust and\n  door;\nThen, upon the velvet sinking, I betook myself to linking\nFancy unto fancy, thinking what this ominous bird of yore--\nWhat this grim, ungainly, ghastly, gaunt, and ominous bird of yore\n    Meant in croaking \"Nevermore.\"",
           "cosine": 0.186,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -968,7 +968,7 @@
           "endLine": 39,
           "excerpt": "There's Byron too, who once did better,\nHas sent me-folded in a letter-\nA sort of-it's no more a drama\nThan Darnley , Ivan or Kehama :\nSo alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;",
           "cosine": 0.25,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee09c9ca99558b9af0fa5",
@@ -978,7 +978,7 @@
           "endLine": 43,
           "excerpt": "In this life of probation, for rapture divine,\nAstrea declares that some penance is due;\nFrom him, who has worshipp'd at love's gentle shrine,\nThe atonement is ample in love's last adieu!\nWho kneels to the god, on his altar of light\nMust myrtle and cypress alternately strew:\nHis myrtle, an emblem of purest delight,\nHis cypress, the garland of love's last adieu!",
           "cosine": 0.231,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658edf0e9ca99558b9af0f63",
@@ -988,7 +988,7 @@
           "endLine": 33,
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.219,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -998,7 +998,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.209,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1008,7 +1008,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.205,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1027,7 +1027,7 @@
           "endLine": 48,
           "excerpt": "Some cheered him home, but not as crowds cheer Goal.\nOnly a solemn man who brought him fruits\nThanked him; and then inquired about his soul.\nNow, he will spend a few sick years in Institutes,\nAnd do what things the rules consider wise,\nAnd take whatever pity they may dole.\nTo-night he noticed how the women's eyes\nPassed from him to the strong men that were whole.\nHow cold and late it is!  Why don't they come\nAnd put him into bed?  Why don't they come?",
           "cosine": 0.194,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1037,7 +1037,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.192,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -1047,7 +1047,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.187,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be585e5",
@@ -1057,7 +1057,7 @@
           "endLine": 4,
           "excerpt": "No man is an island, entire of itself;\nEvery man is a piece of the continent,\nA part of the main;\nIf a clod be washed away by the sea,\nEurope is the less.",
           "cosine": 0.178,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1076,7 +1076,7 @@
           "endLine": 23,
           "excerpt": "And for a piece of publication,\nIf I decline on this occasion,\nIt is not that I am not sensible\nTo merits in themselves ostensible,\nBut-and I grieve to speak it-plays\nAre drugs-mere drugs, Sir, nowadays.\nI had a heavy loss by Manuel -\nToo lucky if it prove not annual-",
           "cosine": 0.187,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c54",
@@ -1086,7 +1086,7 @@
           "endLine": 39,
           "excerpt": "And, terrified, did flutter on the ground,\nAnd flap their useless wings; the wildest brutes\nCame tame and tremulous; and vipers crawled\nAnd twined themselves among the multitude,\nHissing, but stingless--they were slain for food:\nAnd War, which for a moment was no more,\nDid glut himself again:--a meal was bought\nWith blood, and each sate sullenly apart",
           "cosine": 0.171,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -1105,7 +1105,7 @@
           "endLine": 39,
           "excerpt": "There's Byron too, who once did better,\nHas sent me-folded in a letter-\nA sort of-it's no more a drama\nThan Darnley , Ivan or Kehama :\nSo alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;",
           "cosine": 0.267,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be5861f",
@@ -1115,7 +1115,7 @@
           "endLine": 3,
           "excerpt": "Serena the unambitious\nfinds in the eyes of the monster\nthat glane perhaps of humanity which she had despaired\nof finding in the eyes of man.",
           "cosine": 0.245,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee09c9ca99558b9af0fa5",
@@ -1125,7 +1125,7 @@
           "endLine": 43,
           "excerpt": "In this life of probation, for rapture divine,\nAstrea declares that some penance is due;\nFrom him, who has worshipp'd at love's gentle shrine,\nThe atonement is ample in love's last adieu!\nWho kneels to the god, on his altar of light\nMust myrtle and cypress alternately strew:\nHis myrtle, an emblem of purest delight,\nHis cypress, the garland of love's last adieu!",
           "cosine": 0.214,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1135,7 +1135,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.182,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a4296f37fa4ff068be58627",
@@ -1145,7 +1145,7 @@
           "endLine": 6,
           "excerpt": "We have no prairies\nTo slice a big sun at evening—\nEmbattled eye of a druid,\nPower-darkened face.\n\nOur bogs are central and curving,\nThe wet centre is bottomless.",
           "cosine": 0.178,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1164,7 +1164,7 @@
           "endLine": 4,
           "excerpt": "For those of us who live at the shoreline\nstanding upon the constant edges of decision\nceaselessly risking our lives to the hunger\nof a system rearranging us for its use\nthis might not be a matter of passion.",
           "cosine": 0.259,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be58633",
@@ -1174,7 +1174,7 @@
           "endLine": 3,
           "excerpt": "I carry my homeland within me\nlike a passport,\nlike a secret document\nin the folds of my clothes.",
           "cosine": 0.176,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1193,7 +1193,7 @@
           "endLine": 4,
           "excerpt": "For those of us who live at the shoreline\nstanding upon the constant edges of decision\nceaselessly risking our lives to the hunger\nof a system rearranging us for its use\nthis might not be a matter of passion.",
           "cosine": 0.418,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cb5",
@@ -1203,7 +1203,7 @@
           "endLine": 26,
           "excerpt": "That her fair form may stand and shine,\nMake bright our days and light our dreams,\nTurning to scorn with lips divine\nThe falsehood of extremes!",
           "cosine": 0.226,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be58609",
@@ -1213,7 +1213,7 @@
           "endLine": 1,
           "excerpt": "Two homelands have I: Cuba and the night.\nOr would the night not be, also Cuba?",
           "cosine": 0.216,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be58633",
@@ -1223,7 +1223,7 @@
           "endLine": 3,
           "excerpt": "I carry my homeland within me\nlike a passport,\nlike a secret document\nin the folds of my clothes.",
           "cosine": 0.212,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658edfa29ca99558b9af0f7b",
@@ -1233,7 +1233,7 @@
           "endLine": 18,
           "excerpt": "They emerge from His Obscuring -\nWhat Death - knows so well -\nOur minuter intuitions -\nDeem unplausible",
           "cosine": 0.211,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -1252,7 +1252,7 @@
           "endLine": 8,
           "excerpt": "A Man may make a Remark -\nIn itself - a quiet thing\nThat may furnish the Fuse unto a Spark\nIn dormant nature - lain -\n\nLet us divide - with skill -\nLet us discourse - with care -\nPowder exists in Charcoal -\nBefore it exists in Fire -",
           "cosine": 0.319,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -1262,7 +1262,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.305,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c62",
@@ -1272,7 +1272,7 @@
           "endLine": 31,
           "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
           "cosine": 0.283,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ede959ca99558b9af0f4b",
@@ -1282,7 +1282,7 @@
           "endLine": 8,
           "excerpt": "The readers of the Boston Evening Transcript\nSway in the wind like a field of ripe corn.\nWhen evening quickens faintly in the street,\nWakening the appetites of life in some\nAnd to others bringing the Boston Evening Transcript,\nI mount the steps and ring the bell, turning\nWearily, as one would turn to nod good-bye to Rochefoucauld,\nIf the street were time and he at the end of the street,\nAnd I say, \"Cousin Harriet, here is the Boston Evening Transcript.\"",
           "cosine": 0.283,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -1292,7 +1292,7 @@
           "endLine": 44,
           "excerpt": "And there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;\nAnd the deep thunder, peal on peal afar;\nAnd near, the beat of the alarming drum\nRoused up the soldier ere the morning star;\nWhile thronged the citizens with terror dumb,\nOr whispering, with white lips - \"The foe! they come! they come!\"",
           "cosine": 0.281,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1311,7 +1311,7 @@
           "endLine": 33,
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.271,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be585ef",
@@ -1321,7 +1321,7 @@
           "endLine": 3,
           "excerpt": "Who rides so late through night and wind?\nIt is the father with his child.\nHe holds the boy close in his arm,\nAnd holds him safe and warm.",
           "cosine": 0.239,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1331,7 +1331,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.237,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1341,7 +1341,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.236,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cd8",
@@ -1351,7 +1351,7 @@
           "endLine": 7,
           "excerpt": "Oft have I brooded on defeat and pain,\nThe pathos of the stupid, stumbling throng.\nThese I ignore to-day and only long\nTo pour my soul forth in one trumpet strain,\nOne clear, grief-shattering, triumphant song,\nFor all the victories of man's high endeavor,\nPalm-bearing, laurel deeds that live forever,\nThe splendor clothing him whose will is strong.",
           "cosine": 0.229,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1370,7 +1370,7 @@
           "endLine": 43,
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.271,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -1380,7 +1380,7 @@
           "endLine": 23,
           "excerpt": "And there lay the rider distorted and pale,\nWith the dew on his brow, and the rust on his mail:\nAnd the tents were all silent--the banners alone--\nThe lances unlifted--the trumpet unblown.",
           "cosine": 0.26,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1390,7 +1390,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.207,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a4296f37fa4ff068be585ef",
@@ -1400,7 +1400,7 @@
           "endLine": 3,
           "excerpt": "Who rides so late through night and wind?\nIt is the father with his child.\nHe holds the boy close in his arm,\nAnd holds him safe and warm.",
           "cosine": 0.197,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1410,7 +1410,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.183,
-          "label": null
+          "label": "ok"
         }
       ]
     },
@@ -1429,7 +1429,7 @@
           "endLine": 4,
           "excerpt": "A wind is ruffling the tawny pelt\nof Africa. Kikuyu, spirit of the wind.\nSomeone is dead.\nDancing the juju of a man who's gone.\nA trout skitters. Spotlight it.",
           "cosine": 0.255,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -1439,7 +1439,7 @@
           "endLine": 39,
           "excerpt": "There's Byron too, who once did better,\nHas sent me-folded in a letter-\nA sort of-it's no more a drama\nThan Darnley , Ivan or Kehama :\nSo alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;",
           "cosine": 0.249,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a429de6e6cdf807062cdadb",
@@ -1449,7 +1449,7 @@
           "endLine": 7,
           "excerpt": "She came prowling, she came crawling,\nWith her teeth like a great big rack,\nDown the river she came sliding,\nWith her tail held high on her back,\nShe was looking for a feast today,\nSome tender victim, fresh, and raw,\nAnd she'd wash her down with a great big spray\nFrom the river that she knew.",
           "cosine": 0.216,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1459,7 +1459,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.215,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9c9f",
@@ -1469,7 +1469,7 @@
           "endLine": 25,
           "excerpt": "\"Work — work — work\nTill the brain begins to swim;\nWork — work — work\nTill the eyes are heavy and dim!\nSeam, and gusset, and band,\nBand, and gusset, and seam,\nTill over the buttons I fall asleep,\nAnd sew them on in a dream!",
           "cosine": 0.212,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1488,7 +1488,7 @@
           "endLine": 39,
           "excerpt": "There's Byron too, who once did better,\nHas sent me-folded in a letter-\nA sort of-it's no more a drama\nThan Darnley , Ivan or Kehama :\nSo alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;",
           "cosine": 0.389,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1498,7 +1498,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.385,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -1508,7 +1508,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.335,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "658edff79ca99558b9af0f8d",
@@ -1518,7 +1518,7 @@
           "endLine": 23,
           "excerpt": "We paused before a House that seemed\nA Swelling of the Ground -\nThe Roof was scarcely visible -\nThe Cornice - in the Ground -",
           "cosine": 0.294,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -1528,7 +1528,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.272,
-          "label": null
+          "label": "bad"
         }
       ]
     },
@@ -1547,7 +1547,7 @@
           "endLine": 7,
           "excerpt": "Oft have I brooded on defeat and pain,\nThe pathos of the stupid, stumbling throng.\nThese I ignore to-day and only long\nTo pour my soul forth in one trumpet strain,\nOne clear, grief-shattering, triumphant song,\nFor all the victories of man's high endeavor,\nPalm-bearing, laurel deeds that live forever,\nThe splendor clothing him whose will is strong.",
           "cosine": 0.344,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1557,7 +1557,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.303,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1567,7 +1567,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.29,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9ca6",
@@ -1577,7 +1577,7 @@
           "endLine": 11,
           "excerpt": "Thy ponderous side-bars, parallel and connecting rods, gyrating, shuttling at thy sides;\nThy metrical, now swelling pant and roar—now tapering in the distance;\nThy great protruding head-light, fix’d in front;\nThy long, pale, floating vapor-pennants, tinged with delicate purple;\nThe dense and murky clouds out-belching from thy smoke-stack;\nThy knitted frame—thy springs and valves—the tremulous twinkle of thy wheels;\nThy train of cars behind, obedient, merrily-following,\nThrough gale or calm, now swift, now slack, yet steadily careering:",
           "cosine": 0.282,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a4296f37fa4ff068be58589",
@@ -1587,7 +1587,7 @@
           "endLine": 3,
           "excerpt": "He is more than a hero\nHe is a god and king,\nCompared to him the proudest king\nIs but a thing of naught.",
           "cosine": 0.277,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1606,7 +1606,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.264,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0cc9ca99558b9af0fab",
@@ -1616,7 +1616,7 @@
           "endLine": 11,
           "excerpt": "Surely some envious demon's force,\nVex'd to behold such beauty here,\nImpell'd the bullet's viewless course,\nDiverted from its first career.\nYes! in that nearly fatal hour\nThe ball obey'd some hell-born guide;\nBut Heaven, with interposing power,\nIn pity turn'd the death aside.",
           "cosine": 0.25,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -1626,7 +1626,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.212,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c78",
@@ -1636,7 +1636,7 @@
           "endLine": 13,
           "excerpt": "Oft of one wide expanse had I been told\n    That deep-brow'd Homer ruled as his demesne;\n    Yet did I never breathe its pure serene\nTill I heard Chapman speak out loud and bold:\nThen felt I like some watcher of the skies\n    When a new planet swims into his ken;\nOr like stout Cortez when with eagle eyes\n    He star'd at the Pacific--and all his men\nLook'd at each other with a wild surmise--\n    Silent, upon a peak in Darien.",
           "cosine": 0.197,
-          "label": null
+          "label": "ok"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -1646,7 +1646,7 @@
           "endLine": 14,
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.185,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1665,7 +1665,7 @@
           "endLine": 7,
           "excerpt": "Much have I travell'd in the realms of gold,\n    And many goodly states and kingdoms seen;\n    Round many western islands have I been\nWhich bards in fealty to Apollo hold.\nOft of one wide expanse had I been told\n    That deep-brow'd Homer ruled as his demesne;\n    Yet did I never breathe its pure serene\nTill I heard Chapman speak out loud and bold:",
           "cosine": 0.309,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658ede959ca99558b9af0f4b",
@@ -1675,7 +1675,7 @@
           "endLine": 8,
           "excerpt": "The readers of the Boston Evening Transcript\nSway in the wind like a field of ripe corn.\nWhen evening quickens faintly in the street,\nWakening the appetites of life in some\nAnd to others bringing the Boston Evening Transcript,\nI mount the steps and ring the bell, turning\nWearily, as one would turn to nod good-bye to Rochefoucauld,\nIf the street were time and he at the end of the street,\nAnd I say, \"Cousin Harriet, here is the Boston Evening Transcript.\"",
           "cosine": 0.307,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -1685,7 +1685,7 @@
           "endLine": 47,
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.298,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cca",
@@ -1695,7 +1695,7 @@
           "endLine": 22,
           "excerpt": "I know why the caged bird sings, ah me,\nWhen his wing is bruised and his bosom sore,--\nWhen he beats his bars and he would be free;\nIt is not a carol of joy or glee,\nBut a prayer that he sends from his heart's deep core,\nBut a plea, that upward to Heaven he flings--\nI know why the caged bird sings!",
           "cosine": 0.292,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cd1",
@@ -1705,7 +1705,7 @@
           "endLine": 13,
           "excerpt": "With his kneebones at your chest,\nAnd his knuckles in your throat,\nYou would reason -- plead -- protest!\nClutching at her petticoat;",
           "cosine": 0.286,
-          "label": null
+          "label": "good"
         }
       ]
     },
@@ -1724,7 +1724,7 @@
           "endLine": 15,
           "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
           "cosine": 0.328,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cdf",
@@ -1734,7 +1734,7 @@
           "endLine": 26,
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.261,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c50",
@@ -1744,7 +1744,7 @@
           "endLine": 18,
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.258,
-          "label": null
+          "label": "bad"
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -1754,7 +1754,7 @@
           "endLine": 43,
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.257,
-          "label": null
+          "label": "good"
         },
         {
           "poemId": "658edfd49ca99558b9af0f87",
@@ -1764,7 +1764,7 @@
           "endLine": 18,
           "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
           "cosine": 0.245,
-          "label": null
+          "label": "good"
         }
       ]
     }

@@ -96,21 +96,26 @@ async function main() {
     const position = new Map(
       ranked.map((r, i) => [`${r.poem._id}|${r.excerpt.startLine}`, i])
     );
-    const posOf = (c) => {
-      const key = `${c.poem._id}|${c.excerpt.startLine}`;
-      // Candidates outside the rerank margin never appear in `ranked`; they sit
-      // below everything eligible, so give them a position after the last.
-      return position.has(key) ? position.get(key) : ranked.length;
-    };
+    const keyOf = (c) => `${c.poem._id}|${c.excerpt.startLine}`;
+    const posOf = (c) => position.get(keyOf(c));
 
     articlesScored++;
 
-    // Every judged pair where one candidate is genuinely better than the other.
+    // Only pairs the objective actually ordered — i.e. both candidates inside
+    // RERANK_MARGIN of the cosine leader.
+    //
+    // Scoring the excluded ones too was the harness's own bug: they never appear
+    // in `ranked`, so collapsing them to a single trailing position destroyed
+    // their cosine ordering and charged the re-ranker for it. That made the
+    // re-ranker read as 9 points WORSE than cosine when it is in fact 9 points
+    // better. Anything outside the margin is decided by cosine alone and is not
+    // this objective's to answer for.
     for (let i = 0; i < scored.length; i++) {
       for (let j = i + 1; j < scored.length; j++) {
         const a = scored[i];
         const b = scored[j];
         if (!a.label || !b.label || a.label === b.label) continue;
+        if (!position.has(keyOf(a)) || !position.has(keyOf(b))) continue;
         const better = RANK[a.label] > RANK[b.label] ? a : b;
         const worse = better === a ? b : a;
         pairsTotal++;
@@ -144,7 +149,11 @@ async function main() {
   } else {
     const acc = ((pairsCorrect / pairsTotal) * 100).toFixed(1);
     console.log(`PAIRWISE ACCURACY  ${pairsCorrect}/${pairsTotal}  (${acc}%)`);
-    console.log(`  50% is coin-flip; cosine order alone is the baseline to beat.`);
+    console.log(
+      `  Over candidates inside RERANK_MARGIN only — the set the objective\n` +
+        `  actually orders. Run scripts/ablateInterest.js for the cosine\n` +
+        `  baseline and each component's contribution.`
+    );
   }
 
   console.log(`\nTOP PICK QUALITY   (what a reader would actually see)`);
