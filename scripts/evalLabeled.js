@@ -1,0 +1,178 @@
+// Scores the current matching objective against the hand-judged set in
+// data/labelSet.json. This is the regression check every phase from here on
+// should be run before and after.
+//
+// Two numbers matter, and they answer different questions:
+//
+//   PAIRWISE ACCURACY  Of every pair of candidates for the same article where
+//                      one was judged better than the other, how often does
+//                      scoring rank them in that order? This is the robust
+//                      aggregate — it uses every judgement, and it is stable
+//                      even when the top pick changes.
+//
+//   TOP PICK QUALITY   What does the candidate the matcher would ACTUALLY show
+//                      get judged as? This is the one a reader feels. Pairwise
+//                      accuracy can improve while the top pick gets worse, so
+//                      neither number is sufficient alone.
+//
+// Ranking comes from rankCandidatesByInterest — the same function production
+// uses — so this cannot silently drift from what really runs.
+//
+// Usage: node scripts/evalLabeled.js [path/to/labelSet.json]
+
+require("dotenv").config();
+require("../db");
+const fs = require("fs");
+const path = require("path");
+const mongoose = require("mongoose");
+require("../models/Poet.model");
+const Pairing = require("../models/Pairing.model");
+const {
+  getPoemsWithExcerpts,
+  rankCandidatesByInterest,
+  buildArticleText,
+} = require("../utils/poemMatching");
+
+const DEFAULT_LABEL_SET = path.join(__dirname, "..", "data", "labelSet.json");
+const RANK = { bad: 0, ok: 1, good: 2 };
+
+async function main() {
+  // Path is overridable so the harness itself can be tested against a set with
+  // known-correct answers, rather than only ever being pointed at real labels
+  // where a metric bug would be invisible.
+  const labelSetPath = process.argv[2] || DEFAULT_LABEL_SET;
+  if (!fs.existsSync(labelSetPath)) {
+    throw new Error(
+      `No label set at ${labelSetPath} — run scripts/buildLabelSet.js first.`
+    );
+  }
+  const labelSet = JSON.parse(fs.readFileSync(labelSetPath, "utf8"));
+
+  const poems = await getPoemsWithExcerpts();
+  const poemsById = new Map(poems.map((p) => [String(p._id), p]));
+
+  let pairsTotal = 0;
+  let pairsCorrect = 0;
+  const topPickLabels = { good: 0, ok: 0, bad: 0, unlabelled: 0 };
+  const inversions = [];
+  let articlesScored = 0;
+  let skipped = 0;
+
+  for (const article of labelSet.articles || []) {
+    const labelled = (article.candidates || []).filter((c) => c.label);
+    if (labelled.length === 0) continue;
+
+    // Article text is re-read from the Pairing rather than snapshotted, so the
+    // harness always scores the same text production would.
+    const pairing = await Pairing.findOne({ articleId: article.articleId }).select(
+      "title content description section"
+    );
+    if (!pairing) {
+      skipped++;
+      continue;
+    }
+    const text = buildArticleText(pairing);
+
+    // Rebuild the candidate list from stored identity + cosine. Features
+    // (stance, domains) resolve live, which is the point: the judgements are
+    // fixed, the scoring under test is current.
+    const scored = [];
+    for (const c of article.candidates) {
+      const poem = poemsById.get(c.poemId);
+      if (!poem) continue;
+      const excerpt = (poem.excerpts || []).find(
+        (e) => e.startLine === c.startLine && e.endLine === c.endLine
+      );
+      if (!excerpt) continue;
+      scored.push({ poem, excerpt, score: c.cosine, label: c.label });
+    }
+    if (scored.length < 2) {
+      skipped++;
+      continue;
+    }
+    scored.sort((a, b) => b.score - a.score);
+
+    const ranked = rankCandidatesByInterest(text, pairing.section, scored);
+    const position = new Map(
+      ranked.map((r, i) => [`${r.poem._id}|${r.excerpt.startLine}`, i])
+    );
+    const posOf = (c) => {
+      const key = `${c.poem._id}|${c.excerpt.startLine}`;
+      // Candidates outside the rerank margin never appear in `ranked`; they sit
+      // below everything eligible, so give them a position after the last.
+      return position.has(key) ? position.get(key) : ranked.length;
+    };
+
+    articlesScored++;
+
+    // Every judged pair where one candidate is genuinely better than the other.
+    for (let i = 0; i < scored.length; i++) {
+      for (let j = i + 1; j < scored.length; j++) {
+        const a = scored[i];
+        const b = scored[j];
+        if (!a.label || !b.label || a.label === b.label) continue;
+        const better = RANK[a.label] > RANK[b.label] ? a : b;
+        const worse = better === a ? b : a;
+        pairsTotal++;
+        if (posOf(better) < posOf(worse)) {
+          pairsCorrect++;
+        } else {
+          inversions.push({
+            article: article.title,
+            better: `${better.poem.title} [${better.label}]`,
+            worse: `${worse.poem.title} [${worse.label}]`,
+          });
+        }
+      }
+    }
+
+    const top = ranked[0];
+    const topLabel = scored.find(
+      (c) => String(c.poem._id) === String(top.poem._id) &&
+             c.excerpt.startLine === top.excerpt.startLine
+    );
+    topPickLabels[topLabel && topLabel.label ? topLabel.label : "unlabelled"]++;
+  }
+
+  const total = Object.values(topPickLabels).reduce((a, b) => a + b, 0);
+  const judged = topPickLabels.good + topPickLabels.ok + topPickLabels.bad;
+
+  console.log(`\nscored ${articlesScored} articles (${skipped} skipped)\n`);
+
+  if (pairsTotal === 0) {
+    console.log("No judged pairs yet — label some candidates in data/labelSet.json.");
+  } else {
+    const acc = ((pairsCorrect / pairsTotal) * 100).toFixed(1);
+    console.log(`PAIRWISE ACCURACY  ${pairsCorrect}/${pairsTotal}  (${acc}%)`);
+    console.log(`  50% is coin-flip; cosine order alone is the baseline to beat.`);
+  }
+
+  console.log(`\nTOP PICK QUALITY   (what a reader would actually see)`);
+  for (const key of ["good", "ok", "bad", "unlabelled"]) {
+    const n = topPickLabels[key];
+    const pct = total > 0 ? ((n / total) * 100).toFixed(0) : "0";
+    console.log(`  ${key.padEnd(11)} ${String(n).padStart(3)}  ${pct}%`);
+  }
+  if (judged > 0) {
+    console.log(
+      `  -> ${((topPickLabels.bad / judged) * 100).toFixed(1)}% of judged top picks are BAD`
+    );
+  }
+
+  if (inversions.length) {
+    console.log(`\nINVERSIONS (worse candidate ranked above better) — ${inversions.length}`);
+    for (const inv of inversions.slice(0, 12)) {
+      console.log(`  "${inv.article.slice(0, 56)}"`);
+      console.log(`     ranked above: ${inv.worse}`);
+      console.log(`     should beat : ${inv.better}`);
+    }
+    if (inversions.length > 12) console.log(`  ... and ${inversions.length - 12} more`);
+  }
+
+  await mongoose.disconnect();
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -64,7 +64,7 @@ const DIVERSITY_PENALTY = 1.5;
 // because news prose dilutes its own horror with ordinary vocabulary. Presence
 // of grim words survives that dilution where an average does not — see
 // computeSeverity in utils/stance.js.
-function pickBestCandidate(articleText, section, scored, usage) {
+function rankCandidatesByInterest(articleText, section, scored, usage = new Map()) {
   const articleThemes = analyzeThemes(articleText);
   const articleSeverity = computeSeverity(articleText);
   const articleDomains = analyzeDomains(articleText);
@@ -78,19 +78,22 @@ function pickBestCandidate(articleText, section, scored, usage) {
       articleDomains,
     }) - DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 
-  let chosen = scored[0];
-  let chosenInterest = interestOf(scored[0]);
+  // Candidates close enough to the leader to be eligible, ordered by how
+  // interesting a pairing each makes. Array.sort is stable, so candidates that
+  // tie on interest keep their cosine order and the stronger semantic match
+  // wins the tie — the same outcome the previous strict-greater-than loop gave.
+  return scored
+    .filter((cand) => cand.score >= leaderScore - RERANK_MARGIN)
+    .map((cand) => ({ ...cand, interest: interestOf(cand) }))
+    .sort((a, b) => b.interest - a.interest);
+}
 
-  for (let i = 1; i < scored.length; i++) {
-    const cand = scored[i];
-    if (cand.score < leaderScore - RERANK_MARGIN) break;
-    const interest = interestOf(cand);
-    if (interest > chosenInterest) {
-      chosen = cand;
-      chosenInterest = interest;
-    }
-  }
-  return chosen;
+// The winner of that ranking. Split from rankCandidatesByInterest so the
+// evaluation harness can see the full ordering — scripts/evalLabeled.js scores
+// every pair, not just the top pick — without reimplementing the objective and
+// drifting away from what actually runs in production.
+function pickBestCandidate(articleText, section, scored, usage) {
+  return rankCandidatesByInterest(articleText, section, scored, usage)[0];
 }
 
 // Below this similarity score, an article and a poem are considered
@@ -664,6 +667,7 @@ module.exports = {
   findAlternates,
   getPoemsWithExcerpts,
   rankPoemsByExcerpt,
+  rankCandidatesByInterest,
   buildPoemText,
   buildPoemExcerpts,
   buildExcerptText,
