@@ -14,6 +14,7 @@ const { explainMatch, analyzeThemes, pairingInterest } = require("./matchExplain
 const { annotateForegrounding } = require("./foregrounding");
 const { annotateStance, computeSeverity } = require("./stance");
 const { annotateSourceDomains, analyzeDomains } = require("./sourceDomains");
+const { filterExcluded } = require("./contentSafety");
 
 // How many top semantic candidates to consider for re-ranking, and how close
 // (in cosine score) a candidate must be to the leader to be allowed to win.
@@ -522,9 +523,19 @@ async function findAlternates(article, excludePoemId, count = 4) {
   const poems = await getPoemsWithExcerpts();
   const articleEmbedding = await embed(articleText);
 
-  return rankPoemsByExcerpt(articleEmbedding, poems)
-    .filter((s) => String(s.poem._id) !== String(excludePoemId))
-    .slice(0, count);
+  const ranked = rankPoemsByExcerpt(articleEmbedding, poems).filter(
+    (s) => String(s.poem._id) !== String(excludePoemId)
+  );
+
+  // The reroll has to honour the same hard exclusions as the feed. Without this
+  // a reader could simply click "show me another poem" past a gate the matcher
+  // applied — the excluded pairing would be one tap away.
+  return filterExcluded(
+    ranked,
+    articleText,
+    article.section,
+    (cand) => buildPoemText(cand.poem)
+  ).slice(0, count);
 }
 
 // Mutates `articles` in place, attaching:
@@ -625,10 +636,16 @@ async function attachRelatedPoems(articles) {
 
     // Rank every poem, keep the candidates that clear the threshold, then
     // let the interest pass pick the best among the top few.
-    const scored = rankPoemsByExcerpt(articleEmbedding, poems).slice(
-      0,
-      RERANK_CANDIDATES
-    );
+    //
+    // Hard exclusions are applied BEFORE the cut to RERANK_CANDIDATES, so an
+    // excluded poem gives up its slot instead of occupying one and shrinking
+    // the pool the re-ranker gets to choose from.
+    const scored = filterExcluded(
+      rankPoemsByExcerpt(articleEmbedding, poems),
+      articleText,
+      article.section,
+      (cand) => buildPoemText(cand.poem)
+    ).slice(0, RERANK_CANDIDATES);
 
     if (scored.length > 0) {
       // Article-side signals (severity, source domains) are derived inside
