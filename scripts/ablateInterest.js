@@ -124,7 +124,7 @@ async function main() {
   console.log(`\n${cases.length} judged articles\n`);
 
   const rank = (without) => (kase) =>
-    rankCandidatesByInterest(kase.text, kase.section, kase.scored, new Map(), without);
+    rankCandidatesByInterest(kase.text, kase.section, kase.scored, { without });
 
   // The cosine baseline is scored over the SAME eligible set, ordered by cosine,
   // so the comparison isolates the objective rather than the margin.

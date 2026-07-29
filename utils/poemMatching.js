@@ -22,7 +22,20 @@ const { annotateSourceDomains, analyzeDomains } = require("./sourceDomains");
 // theme, or a delightful light-story/grand-poem mismatch — without ever
 // overriding a clearly-stronger semantic match.
 const RERANK_CANDIDATES = 5;
-const RERANK_MARGIN = 0.05;
+// Raised from 0.05 on evidence from the hand-judged set (scripts/sweepMargin.js).
+// At 0.05 the re-ranker saw a mean of 2.7 candidates and its picks were judged
+// bad 26.7% of the time; at 0.12 it sees 4.6 and that falls to 17.9%. The trend
+// is monotone across 0.05 / 0.08 / 0.12 and the ablation shows the re-ranker
+// beats cosine ordering by ~9 points, so giving the component that works more
+// room is the right direction.
+//
+// Two caveats kept deliberately. The sample is 31 articles, where one article is
+// ~3 points, and widening also moved two winners onto unjudged candidates, so
+// the true figure at 0.12 sits somewhere in 16.7-23.3% — better than 0.05 under
+// every reading, but less precisely than one number suggests. And nothing
+// changes above 0.12 because RERANK_CANDIDATES caps the pool at 5, so this is
+// effectively "consider every candidate", not a finely-tuned threshold.
+const RERANK_MARGIN = 0.12;
 
 // Bumped by each phase that adds an excerpt-level feature (foregrounding,
 // stance, source domains) computed from text alone. getPoemsWithExcerpts
@@ -64,7 +77,12 @@ const DIVERSITY_PENALTY = 1.5;
 // because news prose dilutes its own horror with ordinary vocabulary. Presence
 // of grim words survives that dilution where an average does not — see
 // computeSeverity in utils/stance.js.
-function rankCandidatesByInterest(articleText, section, scored, usage = new Map(), without = []) {
+// `options`: { usage, without, margin }. `margin` overrides RERANK_MARGIN for
+// calibration sweeps (scripts/sweepMargin.js) — it decides how far below the
+// cosine leader a candidate may sit and still be re-rankable, and is the single
+// most sensitive constant in the objective.
+function rankCandidatesByInterest(articleText, section, scored, options = {}) {
+  const { usage = new Map(), without = [], margin = RERANK_MARGIN } = options;
   const articleThemes = analyzeThemes(articleText);
   const articleSeverity = computeSeverity(articleText);
   const articleDomains = analyzeDomains(articleText);
@@ -84,7 +102,7 @@ function rankCandidatesByInterest(articleText, section, scored, usage = new Map(
   // tie on interest keep their cosine order and the stronger semantic match
   // wins the tie — the same outcome the previous strict-greater-than loop gave.
   return scored
-    .filter((cand) => cand.score >= leaderScore - RERANK_MARGIN)
+    .filter((cand) => cand.score >= leaderScore - margin)
     .map((cand) => ({ ...cand, interest: interestOf(cand) }))
     .sort((a, b) => b.interest - a.interest);
 }
@@ -94,7 +112,7 @@ function rankCandidatesByInterest(articleText, section, scored, usage = new Map(
 // every pair, not just the top pick — without reimplementing the objective and
 // drifting away from what actually runs in production.
 function pickBestCandidate(articleText, section, scored, usage) {
-  return rankCandidatesByInterest(articleText, section, scored, usage)[0];
+  return rankCandidatesByInterest(articleText, section, scored, { usage })[0];
 }
 
 // Below this similarity score, an article and a poem are considered
