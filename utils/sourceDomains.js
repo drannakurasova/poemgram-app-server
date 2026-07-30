@@ -157,6 +157,47 @@ function analyzeDomains(text) {
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 }
 
+// Raw per-domain core/vehicle counts, WITHOUT the DOMAIN_MIN floor.
+//
+// analyzeDomains answers "which registers does this text think in", so it
+// rightly ignores a lone image. This answers a different and weaker question:
+// "when this text reached for domain vocabulary at all, was any of it literal?"
+// A single word is enough to ask that, and the floor would hide it — an F1
+// report whose only martial word is "fight" registers no war DOMAIN, yet its
+// war usage is still unambiguously figurative, and that is exactly the case
+// themeOverlap needs to discount.
+//
+// Returns { domainName: { core, vehicle } } for every domain with at least one
+// match. Distinct stems only, so repetition cannot inflate a count.
+function domainUsage(text) {
+  const seen = new Set();
+  const counts = Object.create(null);
+
+  for (const raw of tokenize(text)) {
+    const s = stem(raw);
+    for (const domain of DOMAIN_INDEX) {
+      const isCore = domain.core.has(s);
+      const isVehicle = !isCore && domain.vehicle.has(s);
+      if (!isCore && !isVehicle) continue;
+      const key = `${domain.name}:${s}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const entry = counts[domain.name] || (counts[domain.name] = { core: 0, vehicle: 0 });
+      if (isCore) entry.core++;
+      else entry.vehicle++;
+    }
+  }
+  return counts;
+}
+
+// Whether a text reached for this domain's vocabulary but never its core —
+// i.e. borrowed the register without inhabiting it. "The campaign for the
+// title" is true here; "the garrison surrendered" is not.
+function usesDomainFiguratively(usage, domainName) {
+  const entry = usage && usage[domainName];
+  return Boolean(entry && entry.core === 0 && entry.vehicle > 0);
+}
+
 // The domains a text borrows rather than inhabits.
 function figurativeDomains(domains) {
   return domains.filter((d) => !d.literal);
@@ -200,6 +241,8 @@ function annotateSourceDomains(excerpts) {
 module.exports = {
   analyzeDomains,
   annotateSourceDomains,
+  domainUsage,
+  usesDomainFiguratively,
   figurativeDomains,
   literalDomains,
   dominantFigurativeDomain,

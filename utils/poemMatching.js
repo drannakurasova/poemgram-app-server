@@ -13,7 +13,7 @@ const { fetchUnsplashImage } = require("./unsplash");
 const { explainMatch, analyzeThemes, pairingInterest } = require("./matchExplain");
 const { annotateForegrounding } = require("./foregrounding");
 const { annotateStance, computeSeverity } = require("./stance");
-const { annotateSourceDomains, analyzeDomains } = require("./sourceDomains");
+const { annotateSourceDomains, analyzeDomains, domainUsage } = require("./sourceDomains");
 const { filterExcluded } = require("./contentSafety");
 
 // How many top semantic candidates to consider for re-ranking, and how close
@@ -87,6 +87,7 @@ function rankCandidatesByInterest(articleText, section, scored, options = {}) {
   const articleThemes = analyzeThemes(articleText);
   const articleSeverity = computeSeverity(articleText);
   const articleDomains = analyzeDomains(articleText);
+  const articleDomainUsage = domainUsage(articleText);
   const leaderScore = scored[0].score;
 
   const interestOf = (cand) =>
@@ -95,6 +96,7 @@ function rankCandidatesByInterest(articleText, section, scored, options = {}) {
       excerptDomains: cand.excerpt.sourceDomains,
       articleSeverity,
       articleDomains,
+      articleDomainUsage,
       without,
     }) - DIVERSITY_PENALTY * (usage.get(String(cand.poem._id)) || 0);
 

@@ -27,6 +27,7 @@ const { stem, tokenize } = require("./textTokens");
 const {
   dominantLiteralDomain,
   dominantFigurativeDomain,
+  usesDomainFiguratively,
 } = require("./sourceDomains");
 
 // --- Theme lexicons --------------------------------------------------------
@@ -188,10 +189,42 @@ function analyzeThemes(text) {
   return { scores, words };
 }
 
-function themeOverlap(a, b) {
+// Themes whose vocabulary is shared with a source domain, so a figurative
+// reading of the article can discount them. Only the four with an exact
+// counterpart and a curated core/vehicle split are listed — mapping "nature" to
+// plant/weather/animal, or "night" to light, would be a guess, and this is the
+// single largest term in the objective.
+const THEME_DOMAIN = { war: "war", sea: "sea", money: "money", journey: "journey" };
+
+// What a theme match is worth when the ARTICLE's use of that vocabulary is
+// purely figurative. Not zero: a cycling report that reaches for "battle" and
+// "sword" does have some faint kinship with a war poem. But at full weight it
+// dominates, which is measurably what went wrong — see the constant's history
+// in the commit that introduced it.
+const FIGURATIVE_OVERLAP_WEIGHT = 0.25;
+
+// How much two texts share thematically.
+//
+// `articleDomainUsage` (from sourceDomains.domainUsage) is optional; without it
+// this behaves exactly as it did before the discount existed, which keeps every
+// existing caller and the ablation harness working unchanged.
+//
+// The discount exists because theme matching cannot tell "battle" in a Tour de
+// France report from "battle" in a war report, and the labelled set showed that
+// costing real pairings: sports articles registered war on victory/battle/sword
+// alone (core=0 every time), collected full overlap plus the dramatic bonus, and
+// beat the poem actually judged good. The domain layer already knew those uses
+// were figurative — it simply was not consulted here.
+function themeOverlap(a, b, articleDomainUsage = null) {
   let total = 0;
   for (const name of Object.keys(a.scores)) {
-    if (b.scores[name]) total += Math.min(a.scores[name], b.scores[name]);
+    if (!b.scores[name]) continue;
+    let contribution = Math.min(a.scores[name], b.scores[name]);
+    const domain = THEME_DOMAIN[name];
+    if (domain && usesDomainFiguratively(articleDomainUsage, domain)) {
+      contribution *= FIGURATIVE_OVERLAP_WEIGHT;
+    }
+    total += contribution;
   }
   return total;
 }
@@ -399,7 +432,7 @@ function articleIsGrave(articleThemes, articleSeverity = 0) {
 // each rule is worth WITHOUT reimplementing this function — a copy would have
 // to duplicate WEIGHTY, LIGHT_SECTIONS and every constant here, and would then
 // quietly stop measuring what production actually does. Empty in normal use.
-const INTEREST_COMPONENTS = ["overlap", "dramatic", "irony", "stance", "crossDomain"];
+const INTEREST_COMPONENTS = ["overlap", "dramatic", "irony", "stance", "crossDomain", "figurativeDiscount"];
 
 function pairingInterest(articleThemes, section, poemText, options = {}) {
   const {
@@ -407,11 +440,16 @@ function pairingInterest(articleThemes, section, poemText, options = {}) {
     articleSeverity = 0,
     articleDomains = [],
     excerptDomains = [],
+    articleDomainUsage = null,
     without = [],
   } = options;
   const off = (name) => without.indexOf(name) !== -1;
   const poemThemes = analyzeThemes(poemText);
-  const overlap = themeOverlap(articleThemes, poemThemes);
+  const overlap = themeOverlap(
+    articleThemes,
+    poemThemes,
+    off("figurativeDiscount") ? null : articleDomainUsage
+  );
   let interest = off("overlap") ? 0 : overlap;
 
   // A shared *dramatic* theme is the strongest kind of resonance.
