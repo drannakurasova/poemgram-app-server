@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T17:53:30.512Z",
+  "generatedAt": "2026-07-30T17:33:22.514Z",
   "labelValues": [
     "good",
     "ok",
@@ -7,7 +7,7 @@
   ],
   "howToLabel": "Set `label` on each candidate to good | ok | bad. Judge the EXCERPT against the article, not the poem as a whole — the excerpt is what a reader sees. Partial labelling is fine: scripts/evalLabeled.js scores whatever pairs exist. Labels survive rebuilds.",
   "articleCount": 31,
-  "candidateCount": 148,
+  "candidateCount": 149,
   "articles": [
     {
       "articleId": "world/2026/jul/13/france-fires-wildfires-fointaineblue-forest-paris",
@@ -16,6 +16,16 @@
       "section": null,
       "description": "Wildfire quickly burnt more than 800 hectares, with villages evacuated, highway partly closed and high-speed rail disrupted",
       "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.414,
+          "label": null
+        },
         {
           "poemId": "6a27215e27197aaf1fcb9c54",
           "poemTitle": "Darkness",
@@ -55,16 +65,6 @@
           "excerpt": "And there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;\nAnd the deep thunder, peal on peal afar;\nAnd near, the beat of the alarming drum\nRoused up the soldier ere the morning star;\nWhile thronged the citizens with terror dumb,\nOr whispering, with white lips - \"The foe! they come! they come!\"",
           "cosine": 0.273,
           "label": null
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c47",
-          "poemTitle": "The Tyger",
-          "poet": "William Blake",
-          "startLine": 5,
-          "endLine": 8,
-          "excerpt": "In what distant deeps or skies\nBurnt the fire of thine eyes?\nOn what wings dare he aspire?\nWhat the hand dare seize the fire?",
-          "cosine": 0.256,
-          "label": "good"
         }
       ]
     },
@@ -75,6 +75,16 @@
       "section": null,
       "description": "Over-by-over report: Join our writers for updates as England’s white-ball team aim to cheer up sacked Test coach Brendon McCullum",
       "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.324,
+          "label": null
+        },
         {
           "poemId": "658ee0cc9ca99558b9af0fab",
           "poemTitle": "Lines Addressed To A Young Lady",
@@ -114,16 +124,6 @@
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.225,
           "label": "bad"
-        },
-        {
-          "poemId": "658edfd49ca99558b9af0f87",
-          "poemTitle": "A Drop fell on the Apple Tree",
-          "poet": "Emily Dickinson",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
-          "cosine": 0.223,
-          "label": "bad"
         }
       ]
     },
@@ -134,6 +134,16 @@
       "section": null,
       "description": "US strikes Iran for fourth consecutive day as Iran deputy foreign minister says interim deal all but ‘dismantled’",
       "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b929",
+          "poemTitle": "Courage",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 13,
+          "excerpt": "We know what lies now on the scales,\nand what is taking place.\nThe hour of courage has struck on our clocks,\nand courage will not leave us.\n\nIt isn't frightening to lie dead under bullets,\nit isn't bitter to be left without a roof —\nand we will save you, Russian speech,\ngreat Russian word.\n\nWe will carry you clean and free,\nand give you to our grandchildren,\nand rescue you from bondage,\nforever.",
+          "cosine": 0.299,
+          "label": null
+        },
         {
           "poemId": "6a4296f37fa4ff068be585b5",
           "poemTitle": "A Litany for Survival",
@@ -155,6 +165,16 @@
           "label": "bad"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.224,
+          "label": null
+        },
+        {
           "poemId": "6a27215f27197aaf1fcb9c98",
           "poemTitle": "Do not weep, maiden, for war is kind",
           "poet": "Stephen Crane",
@@ -163,26 +183,6 @@
           "excerpt": "Swift blazing flag of the regiment,\nEagle with crest of red and gold,\nThese men were born to drill and die.\nPoint for them the virtue of slaughter,\nMake plain to them the excellence of killing\nAnd a field where a thousand corpses lie.",
           "cosine": 0.204,
           "label": "ok"
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c5b",
-          "poemTitle": "The Cry Of The Children",
-          "poet": "Elizabeth Barrett Browning",
-          "startLine": 26,
-          "endLine": 37,
-          "excerpt": "They look up with their pale and sunken faces,\nAnd their looks are sad to see,\nFor the man's hoary anguish draws and presses\nDown the cheeks of infancy;\n\"Your old earth,\" they say, \"is very dreary;\nOur young feet,\" they say, \"are very weak!\nFew paces have we taken, yet are weary—\nOur grave-rest is very far to seek.\nAsk the aged why they weep, and not the children,\nFor the outside earth is cold,\nAnd we young ones stand without, in our bewildering,\nAnd the graves are for the old.\"",
-          "cosine": 0.203,
-          "label": "good"
-        },
-        {
-          "poemId": "6a4296f37fa4ff068be58609",
-          "poemTitle": "Two Homelands",
-          "poet": "José Martí",
-          "startLine": 0,
-          "endLine": 1,
-          "excerpt": "Two homelands have I: Cuba and the night.\nOr would the night not be, also Cuba?",
-          "cosine": 0.2,
-          "label": "good"
         }
       ]
     },
@@ -253,6 +253,16 @@
       "description": "Angel Rampersad, Michael Swinton, Isabella Gonzales and Tyler Feehan were among 18 US troops killed in the war",
       "candidates": [
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 36,
+          "endLine": 43,
+          "excerpt": "The chief's eye flashed; but presently\nSoftened itself, as sheathes\nA film the mother-eagle's eye\nWhen her bruised eaglet breathes;\n\"You're wounded!\" \"Nay,\" the soldier's pride\nTouched to the quick, he said:\n\"I'm killed, Sire!\" And his chief beside,\nSmiling the boy fell dead.",
+          "cosine": 0.348,
+          "label": null
+        },
+        {
           "poemId": "6a27215f27197aaf1fcb9c98",
           "poemTitle": "Do not weep, maiden, for war is kind",
           "poet": "Stephen Crane",
@@ -291,16 +301,6 @@
           "excerpt": "If I should die, think only this of me:\nThat there's some corner of a foreign field\nThat is for ever England. There shall be\nIn that rich earth a richer dust concealed;\nA dust whom England bore, shaped, made aware,\nGave once her flowers to love, her ways to roam;\nA body of England's, breathing English air,\nWashed by the rivers, blest by suns of home.",
           "cosine": 0.243,
           "label": "ok"
-        },
-        {
-          "poemId": "658ee0f39ca99558b9af0fb5",
-          "poemTitle": "The Eve Of Waterloo",
-          "poet": "George Byron",
-          "startLine": 32,
-          "endLine": 39,
-          "excerpt": "The life from out young hearts, and choking sighs\nWhich ne'er might be repeated; who would guess\nIf ever more should meet those mutual eyes,\nSince upon night so sweet such awful morn could rise!\nAnd there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;",
-          "cosine": 0.196,
-          "label": "good"
         }
       ]
     },
@@ -332,6 +332,16 @@
           "label": "bad"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.312,
+          "label": null
+        },
+        {
           "poemId": "6a27215f27197aaf1fcb9cca",
           "poemTitle": "Sympathy",
           "poet": "Paul Laurence Dunbar",
@@ -349,16 +359,6 @@
           "endLine": 4,
           "excerpt": "Thou hast committed—\n  Fornication: but that was in another country\n  And besides, the wench is dead.\n  The Jew of Malta.\nI",
           "cosine": 0.283,
-          "label": "bad"
-        },
-        {
-          "poemId": "658edfd49ca99558b9af0f87",
-          "poemTitle": "A Drop fell on the Apple Tree",
-          "poet": "Emily Dickinson",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
-          "cosine": 0.273,
           "label": "bad"
         }
       ]
@@ -381,6 +381,36 @@
           "label": "ok"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b91d",
+          "poemTitle": "Prospice",
+          "poet": "Robert Browning",
+          "startLine": 0,
+          "endLine": 11,
+          "excerpt": "Fear death?—to feel the fog in my throat,\nThe mist in my face,\nWhen the snows begin, and the blasts denote\nI am nearing the place,\nThe power of the night, the press of the storm,\nThe post of the foe;\nWhere he stands, the Arch Fear in a visible form,\nYet the strong man must go:\nFor the journey is done and the summit attained,\nAnd the barriers fall,\nThough a battle's to fight ere a guerdon be gained,\nThe reward of it all.",
+          "cosine": 0.256,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b929",
+          "poemTitle": "Courage",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 13,
+          "excerpt": "We know what lies now on the scales,\nand what is taking place.\nThe hour of courage has struck on our clocks,\nand courage will not leave us.\n\nIt isn't frightening to lie dead under bullets,\nit isn't bitter to be left without a roof —\nand we will save you, Russian speech,\ngreat Russian word.\n\nWe will carry you clean and free,\nand give you to our grandchildren,\nand rescue you from bondage,\nforever.",
+          "cosine": 0.243,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 0,
+          "endLine": 7,
+          "excerpt": "You know, we French storm'd Ratisbon:\nA mile or so away\nOn a little mound, Napoleon\nStood on our storming-day;\nWith neck out-thrust, you fancy how,\nLegs wide, arms lock'd behind,\nAs if to balance the prone brow\nOppressive with its mind.",
+          "cosine": 0.231,
+          "label": null
+        },
+        {
           "poemId": "6a27215e27197aaf1fcb9c3c",
           "poemTitle": "Ode to the West Wind",
           "poet": "Percy Shelley",
@@ -389,95 +419,65 @@
           "excerpt": "Angels of rain and lightning: there are spread\nOn the blue surface of thine aery surge,\nLike the bright hair uplifted from the head\n\nOf some fierce Maenad, even from the dim verge\nOf the horizon to the zenith's height,\nThe locks of the approaching storm. Thou dirge",
           "cosine": 0.199,
           "label": "good"
-        },
-        {
-          "poemId": "658ee0f39ca99558b9af0fb5",
-          "poemTitle": "The Eve Of Waterloo",
-          "poet": "George Byron",
-          "startLine": 36,
-          "endLine": 44,
-          "excerpt": "And there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;\nAnd the deep thunder, peal on peal afar;\nAnd near, the beat of the alarming drum\nRoused up the soldier ere the morning star;\nWhile thronged the citizens with terror dumb,\nOr whispering, with white lips - \"The foe! they come! they come!\"",
-          "cosine": 0.197,
-          "label": "good"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9c91",
-          "poemTitle": "The Soldier",
-          "poet": "Rupert Brooke",
-          "startLine": 0,
-          "endLine": 7,
-          "excerpt": "If I should die, think only this of me:\nThat there's some corner of a foreign field\nThat is for ever England. There shall be\nIn that rich earth a richer dust concealed;\nA dust whom England bore, shaped, made aware,\nGave once her flowers to love, her ways to roam;\nA body of England's, breathing English air,\nWashed by the rivers, blest by suns of home.",
-          "cosine": 0.189,
-          "label": "good"
-        },
-        {
-          "poemId": "658ee0769ca99558b9af0f9f",
-          "poemTitle": "Dear Doctor, I have Read your Play",
-          "poet": "George Byron",
-          "startLine": 4,
-          "endLine": 11,
-          "excerpt": "With tears that, in a flux of grief,\nAfford hysterical relief\nTo shatter'd nerves and quicken'd pulses,\nWhich your catastrophe convulses.\nI like your moral and machinery;\nYour plot, too, has such scope for scenery!\nYour dialogue is apt and smart;\nThe play's concoction full of art;",
-          "cosine": 0.185,
-          "label": "ok"
         }
       ]
     },
     {
-      "articleId": "sport/2026/jun/29/naomi-osaka-wimbledon-day-one-crowd-kimono-inspired-outfit",
-      "slug": "my-last-duchess-by-robert-browning-04aa83",
-      "title": "Naomi Osaka wows Wimbledon crowd with kimono-inspired outfit ",
+      "articleId": "environment/2026/jul/01/england-hottest-june-on-record-met-office-data",
+      "slug": "ode-to-the-west-wind-by-percy-shelley-054dc8",
+      "title": "England has just had its hottest June on record, Met Office data shows",
       "section": null,
-      "description": "Tennis star wears traditional Japanese dress on first day of tournament, as thousands of spectators show up early to queue",
+      "description": "Chief scientist says dangerous heatwaves, which are getting more likely, ‘bring home the implications of climate change’",
       "candidates": [
         {
-          "poemId": "658ede569ca99558b9af0f3f",
-          "poemTitle": "Portrait Of A Lady",
-          "poet": "Thomas Stearns Eliot",
-          "startLine": 6,
-          "endLine": 13,
-          "excerpt": "Among the smoke and fog of a December afternoon\nYou have the scene arrange itself—as it will seem to do—\nWith \"I have saved this afternoon for you\";\nAnd four wax candles in the darkened room,\nFour rings of light upon the ceiling overhead,\nAn atmosphere of Juliet's tomb\nPrepared for all the things to be said, or left unsaid.\nWe have been, let us say, to hear the latest Pole",
-          "cosine": 0.302,
-          "label": "good"
+          "poemId": "6a429de6e6cdf807062cdab7",
+          "poemTitle": "December",
+          "poet": "Joseph Brodsky",
+          "startLine": 0,
+          "endLine": 7,
+          "excerpt": "December. A kind of self-pity\nsprings up from the pavement.\nThe year is dying without dignity.\nSnow falls on the shoulders\nof those who never asked for its weight.\nFriends are scattered like leaves.\nThe heart contracts in the cold,\nbecoming smaller, harder, indifferent.",
+          "cosine": 0.295,
+          "label": null
         },
         {
-          "poemId": "6a27215f27197aaf1fcb9cd1",
-          "poemTitle": "Madam Life's a Piece in Bloom",
-          "poet": "William Ernest Henley",
-          "startLine": 10,
-          "endLine": 13,
-          "excerpt": "With his kneebones at your chest,\nAnd his knuckles in your throat,\nYou would reason -- plead -- protest!\nClutching at her petticoat;",
-          "cosine": 0.293,
-          "label": "bad"
+          "poemId": "6a4296f37fa4ff068be585eb",
+          "poemTitle": "Winter Solitude",
+          "poet": "Matsuo Bashō",
+          "startLine": 0,
+          "endLine": 2,
+          "excerpt": "In the midst of winter,\nI suddenly knew\nSpringtime in my heart.",
+          "cosine": 0.291,
+          "label": null
         },
         {
-          "poemId": "658edd899ca99558b9af0f27",
-          "poemTitle": "The Unfaithful Housewife",
-          "poet": "Federico Garcia Lorca",
-          "startLine": 19,
-          "endLine": 26,
-          "excerpt": "Past the blackberry bushes,\nthe rushes and whitethorn,\nbeneath her thatch of hair,\nI made a dip in the sand.\nI took off my neckerchief.\nShe unstrapped her dress.\nMe my gun and holster,\nshe her layers of slips...",
-          "cosine": 0.288,
-          "label": "bad"
-        },
-        {
-          "poemId": "658edfa29ca99558b9af0f7b",
-          "poemTitle": "Color - Caste - Denomination",
-          "poet": "Emily Dickinson",
-          "startLine": 10,
-          "endLine": 13,
-          "excerpt": "If Circassian - He is careless -\nIf He put away\nChrysalis of Blonde - or Umber -\nEqual Butterfly -",
-          "cosine": 0.284,
-          "label": "good"
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c62",
-          "poemTitle": "My Last Duchess",
+          "poemId": "6a6a149347bbcc85c1c8b917",
+          "poemTitle": "Home-Thoughts, from Abroad",
           "poet": "Robert Browning",
-          "startLine": 24,
-          "endLine": 31,
-          "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
-          "cosine": 0.277,
-          "label": "bad"
+          "startLine": 0,
+          "endLine": 7,
+          "excerpt": "Oh, to be in England\nNow that April's there,\nAnd who wakes in England\nSees, some morning, unaware,\nThat the lowest boughs and the brush-wood sheaf\nRound the elm-tree bole are in tiny leaf,\nWhile the chaffinch sings on the orchard bough\nIn England—now!",
+          "cosine": 0.275,
+          "label": null
+        },
+        {
+          "poemId": "6a27215e27197aaf1fcb9c50",
+          "poemTitle": "The Destruction of Sennacherib",
+          "poet": "George Byron",
+          "startLine": 5,
+          "endLine": 8,
+          "excerpt": "Like the leaves of the forest when Summer is green,\nThat host with their banners at sunset were seen:\nLike the leaves of the forest when Autumn hath blown,\nThat host on the morrow lay withered and strown.",
+          "cosine": 0.263,
+          "label": null
+        },
+        {
+          "poemId": "6a27215e27197aaf1fcb9c70",
+          "poemTitle": "To Autumn",
+          "poet": "John Keats",
+          "startLine": 0,
+          "endLine": 11,
+          "excerpt": "I\nSeason of mists and mellow fruitfulness,\n   Close bosom-friend of the maturing sun;\nConspiring with him how to load and bless\n   With fruit the vines that round the thatch-eves run;\nTo bend with apples the moss'd cottage-trees,\n   And fill all fruit with ripeness to the core;\n       To swell the gourd, and plump the hazel shells\n   With a sweet kernel; to set budding more,\nAnd still more, later flowers for the bees,\nUntil they think warm days will never cease,\n       For Summer has o'er-brimm'd their clammy cells.",
+          "cosine": 0.251,
+          "label": null
         }
       ]
     },
@@ -499,14 +499,14 @@
           "label": "bad"
         },
         {
-          "poemId": "6a27215e27197aaf1fcb9c62",
-          "poemTitle": "My Last Duchess",
-          "poet": "Robert Browning",
-          "startLine": 24,
-          "endLine": 31,
-          "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
-          "cosine": 0.311,
-          "label": "bad"
+          "poemId": "6a6a149347bbcc85c1c8b923",
+          "poemTitle": "The Grey-Eyed King",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 3,
+          "excerpt": "Glory to you, inconsolable pain —\nthe grey-eyed king died yesterday.\nThe autumn evening was close and red.\nMy husband, coming home, said quietly:",
+          "cosine": 0.309,
+          "label": null
         },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
@@ -519,14 +519,14 @@
           "label": "ok"
         },
         {
-          "poemId": "658edd899ca99558b9af0f27",
-          "poemTitle": "The Unfaithful Housewife",
-          "poet": "Federico Garcia Lorca",
-          "startLine": 39,
-          "endLine": 48,
-          "excerpt": "without bridle or stirrups.\nGentleman that I am,\nI won’t say back the scraps\nshe whispered to me.\nIt dawned out there\nto leave my lip bitten.\nFilthy with soil and kisses,\nI led her from the river\nand the spears of lilies\nbattled in the air.",
-          "cosine": 0.276,
-          "label": "bad"
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.28,
+          "label": null
         },
         {
           "poemId": "658ee0f39ca99558b9af0fb5",
@@ -588,14 +588,14 @@
           "label": "good"
         },
         {
-          "poemId": "6a27215e27197aaf1fcb9c62",
-          "poemTitle": "My Last Duchess",
-          "poet": "Robert Browning",
-          "startLine": 8,
-          "endLine": 15,
-          "excerpt": "But to myself they turned (since none puts by\nThe curtain I have drawn for you, but I)\nAnd seemed as they would ask me, if they durst,\nHow such a glance came there; so, not the first\nAre you to turn and ask thus. Sir, 'twas not\nHer husband's presence only, called that spot\nOf joy into the Duchess' cheek: perhaps\nFrà Pandolf chanced to say \"Her mantle laps",
-          "cosine": 0.301,
-          "label": "bad"
+          "poemId": "6a27215e27197aaf1fcb9c5b",
+          "poemTitle": "The Cry Of The Children",
+          "poet": "Elizabeth Barrett Browning",
+          "startLine": 56,
+          "endLine": 67,
+          "excerpt": "Alas, alas, the children! They are seeking\nDeath in life, as best to have;\nThey are binding up their hearts away from breaking,\nWith a cerement from the grave.\nGo out, children, from the mine and from the city,\nSing out, children, as the little thrushes do;\nPluck your handfuls of the meadow-cowslips pretty,\nLaugh aloud, to feel your fingers let them through!\nBut they answer, \"Are your cowslips of the meadows\nLike our weeds anear the mine?\nLeave us quiet in the dark of the coal-shadows,\nFrom your pleasures fair and fine!",
+          "cosine": 0.296,
+          "label": null
         }
       ]
     },
@@ -666,6 +666,16 @@
       "description": "Petulant reaction to a justified two-stroke penalty at the Open illustrates why the American is happier on the LIV tour",
       "candidates": [
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.343,
+          "label": null
+        },
+        {
           "poemId": "6a27215e27197aaf1fcb9c50",
           "poemTitle": "The Destruction of Sennacherib",
           "poet": "George Byron",
@@ -704,16 +714,6 @@
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.209,
           "label": "bad"
-        },
-        {
-          "poemId": "658edd899ca99558b9af0f27",
-          "poemTitle": "The Unfaithful Housewife",
-          "poet": "Federico Garcia Lorca",
-          "startLine": 19,
-          "endLine": 26,
-          "excerpt": "Past the blackberry bushes,\nthe rushes and whitethorn,\nbeneath her thatch of hair,\nI made a dip in the sand.\nI took off my neckerchief.\nShe unstrapped her dress.\nMe my gun and holster,\nshe her layers of slips...",
-          "cosine": 0.208,
-          "label": "ok"
         }
       ]
     },
@@ -733,6 +733,16 @@
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.261,
           "label": "good"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b91d",
+          "poemTitle": "Prospice",
+          "poet": "Robert Browning",
+          "startLine": 0,
+          "endLine": 11,
+          "excerpt": "Fear death?—to feel the fog in my throat,\nThe mist in my face,\nWhen the snows begin, and the blasts denote\nI am nearing the place,\nThe power of the night, the press of the storm,\nThe post of the foe;\nWhere he stands, the Arch Fear in a visible form,\nYet the strong man must go:\nFor the journey is done and the summit attained,\nAnd the barriers fall,\nThough a battle's to fight ere a guerdon be gained,\nThe reward of it all.",
+          "cosine": 0.217,
+          "label": null
         },
         {
           "poemId": "6a27215f27197aaf1fcb9cd8",
@@ -763,16 +773,6 @@
           "excerpt": "What recketh he his rider's angry stir,\nHis flattering 'Holla,' or his 'Stand, I say?'\nWhat cares he now for curb of pricking spur?\nFor rich caparisons or trapping gay?\nHe sees his love, and nothing else he sees,\nNor nothing else with his proud sight agrees.",
           "cosine": 0.185,
           "label": "good"
-        },
-        {
-          "poemId": "6a4296f37fa4ff068be585ef",
-          "poemTitle": "The Erlking",
-          "poet": "Johann Wolfgang Goethe",
-          "startLine": 0,
-          "endLine": 3,
-          "excerpt": "Who rides so late through night and wind?\nIt is the father with his child.\nHe holds the boy close in his arm,\nAnd holds him safe and warm.",
-          "cosine": 0.172,
-          "label": "good"
         }
       ]
     },
@@ -792,6 +792,16 @@
           "excerpt": "In short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!\nMy room's so full; we've Gifford here\nReading MSS with Hookham Frere,\nPronouncing on the nouns and particles\nOf some of our forthcoming articles,",
           "cosine": 0.322,
           "label": "ok"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.296,
+          "label": null
         },
         {
           "poemId": "6a4296f37fa4ff068be585e3",
@@ -822,16 +832,6 @@
           "excerpt": "A Man may make a Remark -\nIn itself - a quiet thing\nThat may furnish the Fuse unto a Spark\nIn dormant nature - lain -\n\nLet us divide - with skill -\nLet us discourse - with care -\nPowder exists in Charcoal -\nBefore it exists in Fire -",
           "cosine": 0.237,
           "label": "good"
-        },
-        {
-          "poemId": "658ee0cc9ca99558b9af0fab",
-          "poemTitle": "Lines Addressed To A Young Lady",
-          "poet": "George Byron",
-          "startLine": 4,
-          "endLine": 11,
-          "excerpt": "Surely some envious demon's force,\nVex'd to behold such beauty here,\nImpell'd the bullet's viewless course,\nDiverted from its first career.\nYes! in that nearly fatal hour\nThe ball obey'd some hell-born guide;\nBut Heaven, with interposing power,\nIn pity turn'd the death aside.",
-          "cosine": 0.236,
-          "label": "bad"
         }
       ]
     },
@@ -851,6 +851,16 @@
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.387,
           "label": "bad"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.34,
+          "label": null
         },
         {
           "poemId": "6a27215e27197aaf1fcb9c54",
@@ -881,16 +891,6 @@
           "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
           "cosine": 0.278,
           "label": "good"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cdf",
-          "poemTitle": "Disabled",
-          "poet": "Wilfred Owen",
-          "startLine": 15,
-          "endLine": 26,
-          "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
-          "cosine": 0.267,
-          "label": "ok"
         }
       ]
     },
@@ -910,6 +910,16 @@
           "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
           "cosine": 0.258,
           "label": "good"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b917",
+          "poemTitle": "Home-Thoughts, from Abroad",
+          "poet": "Robert Browning",
+          "startLine": 0,
+          "endLine": 7,
+          "excerpt": "Oh, to be in England\nNow that April's there,\nAnd who wakes in England\nSees, some morning, unaware,\nThat the lowest boughs and the brush-wood sheaf\nRound the elm-tree bole are in tiny leaf,\nWhile the chaffinch sings on the orchard bough\nIn England—now!",
+          "cosine": 0.257,
+          "label": null
         },
         {
           "poemId": "658edecd9ca99558b9af0f57",
@@ -940,16 +950,6 @@
           "excerpt": "Thy ponderous side-bars, parallel and connecting rods, gyrating, shuttling at thy sides;\nThy metrical, now swelling pant and roar—now tapering in the distance;\nThy great protruding head-light, fix’d in front;\nThy long, pale, floating vapor-pennants, tinged with delicate purple;\nThe dense and murky clouds out-belching from thy smoke-stack;\nThy knitted frame—thy springs and valves—the tremulous twinkle of thy wheels;\nThy train of cars behind, obedient, merrily-following,\nThrough gale or calm, now swift, now slack, yet steadily careering:",
           "cosine": 0.212,
           "label": "good"
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c7f",
-          "poemTitle": "The Raven",
-          "poet": "Edgar Allan Poe",
-          "startLine": 79,
-          "endLine": 85,
-          "excerpt": "But the Raven still beguiling all my sad soul into smiling,\nStraight I wheeled a cushioned seat in front of bird and bust and\n  door;\nThen, upon the velvet sinking, I betook myself to linking\nFancy unto fancy, thinking what this ominous bird of yore--\nWhat this grim, ungainly, ghastly, gaunt, and ominous bird of yore\n    Meant in croaking \"Nevermore.\"",
-          "cosine": 0.186,
-          "label": "bad"
         }
       ]
     },
@@ -1150,6 +1150,65 @@
       ]
     },
     {
+      "articleId": "world/live/2026/jul/13/emmanuel-macron-keir-starmer-friedrich-merz-volodymyr-zelenskyy-coalition-of-the-willing-ukraine-russia-latest-news-updates",
+      "slug": "the-eve-of-waterloo-by-george-byron-042877",
+      "title": "Macron hosts Zelenskyy, Starmer and Merz for Ukraine talks – Europe live",
+      "section": null,
+      "description": "French president hosts ‘coalition of the willing’ in Paris amid hopes that Ukraine’s recent advances could force Putin towards negotiations",
+      "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 0,
+          "endLine": 7,
+          "excerpt": "You know, we French storm'd Ratisbon:\nA mile or so away\nOn a little mound, Napoleon\nStood on our storming-day;\nWith neck out-thrust, you fancy how,\nLegs wide, arms lock'd behind,\nAs if to balance the prone brow\nOppressive with its mind.",
+          "cosine": 0.289,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b91b",
+          "poemTitle": "Rabbi Ben Ezra",
+          "poet": "Robert Browning",
+          "startLine": 140,
+          "endLine": 145,
+          "excerpt": "Be there, for once and all,\nSever'd great minds from small,\nAnnounced to each his station in the Past!\nWas I, the world arraign'd,\nWere they, my soul disdain'd,\nRight? Let age speak the truth and give us peace at last!",
+          "cosine": 0.266,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b929",
+          "poemTitle": "Courage",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 13,
+          "excerpt": "We know what lies now on the scales,\nand what is taking place.\nThe hour of courage has struck on our clocks,\nand courage will not leave us.\n\nIt isn't frightening to lie dead under bullets,\nit isn't bitter to be left without a roof —\nand we will save you, Russian speech,\ngreat Russian word.\n\nWe will carry you clean and free,\nand give you to our grandchildren,\nand rescue you from bondage,\nforever.",
+          "cosine": 0.245,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b925",
+          "poemTitle": "There Was a Voice",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 11,
+          "excerpt": "There was a voice. It called out, consoling:\n\"Come here, leave your land, deaf and full of sin,\nleave Russia behind you, forever.\nI will wash the blood from your hands,\nI will draw the black shame from your heart,\nI will cover the pain of defeat and injury\nwith a different name.\"\n\nBut calmly, and without fear,\nI covered my ears with both hands,\nso that my grieving spirit\nwould not be touched by that unworthy speech.",
+          "cosine": 0.182,
+          "label": null
+        },
+        {
+          "poemId": "658ee0f39ca99558b9af0fb5",
+          "poemTitle": "The Eve Of Waterloo",
+          "poet": "George Byron",
+          "startLine": 36,
+          "endLine": 44,
+          "excerpt": "And there was mounting in hot haste; the steed,\nThe mustering squadron, and the clattering car,\nWent pouring forward with impetuous speed,\nAnd swiftly forming in the ranks of war;\nAnd the deep thunder, peal on peal afar;\nAnd near, the beat of the alarming drum\nRoused up the soldier ere the morning star;\nWhile thronged the citizens with terror dumb,\nOr whispering, with white lips - \"The foe! they come! they come!\"",
+          "cosine": 0.18,
+          "label": null
+        }
+      ]
+    },
+    {
       "articleId": "technology/2026/jul/14/global-cooperation-needed-to-tackle-ai-threats-says-bank-of-england-governor",
       "slug": "a-litany-for-survival-by-audre-lorde-046d77",
       "title": "Global cooperation needed to tackle AI threats, says Bank of England governor",
@@ -1165,6 +1224,16 @@
           "excerpt": "For those of us who live at the shoreline\nstanding upon the constant edges of decision\nceaselessly risking our lives to the hunger\nof a system rearranging us for its use\nthis might not be a matter of passion.",
           "cosine": 0.259,
           "label": "good"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b91b",
+          "poemTitle": "Rabbi Ben Ezra",
+          "poet": "Robert Browning",
+          "startLine": 42,
+          "endLine": 47,
+          "excerpt": "For thence,—a paradox\nWhich comforts while it mocks,—\nShall life succeed in that it seems to fail:\nWhat I aspired to be,\nAnd was not, comforts me:\nA brute I might have been, but would not sink i' the scale.",
+          "cosine": 0.203,
+          "label": null
         },
         {
           "poemId": "6a4296f37fa4ff068be58633",
@@ -1196,6 +1265,26 @@
           "label": "good"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b91b",
+          "poemTitle": "Rabbi Ben Ezra",
+          "poet": "Robert Browning",
+          "startLine": 140,
+          "endLine": 145,
+          "excerpt": "Be there, for once and all,\nSever'd great minds from small,\nAnnounced to each his station in the Past!\nWas I, the world arraign'd,\nWere they, my soul disdain'd,\nRight? Let age speak the truth and give us peace at last!",
+          "cosine": 0.298,
+          "label": null
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b929",
+          "poemTitle": "Courage",
+          "poet": "Anna Akhmatova",
+          "startLine": 0,
+          "endLine": 13,
+          "excerpt": "We know what lies now on the scales,\nand what is taking place.\nThe hour of courage has struck on our clocks,\nand courage will not leave us.\n\nIt isn't frightening to lie dead under bullets,\nit isn't bitter to be left without a roof —\nand we will save you, Russian speech,\ngreat Russian word.\n\nWe will carry you clean and free,\nand give you to our grandchildren,\nand rescue you from bondage,\nforever.",
+          "cosine": 0.274,
+          "label": null
+        },
+        {
           "poemId": "6a27215f27197aaf1fcb9cb5",
           "poemTitle": "Of Old Sat Freedom on the Heights",
           "poet": "Alfred Tennyson",
@@ -1214,26 +1303,6 @@
           "excerpt": "Two homelands have I: Cuba and the night.\nOr would the night not be, also Cuba?",
           "cosine": 0.216,
           "label": "good"
-        },
-        {
-          "poemId": "6a4296f37fa4ff068be58633",
-          "poemTitle": "Passport",
-          "poet": "Mahmoud Darwish",
-          "startLine": 0,
-          "endLine": 3,
-          "excerpt": "I carry my homeland within me\nlike a passport,\nlike a secret document\nin the folds of my clothes.",
-          "cosine": 0.212,
-          "label": "good"
-        },
-        {
-          "poemId": "658edfa29ca99558b9af0f7b",
-          "poemTitle": "Color - Caste - Denomination",
-          "poet": "Emily Dickinson",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "They emerge from His Obscuring -\nWhat Death - knows so well -\nOur minuter intuitions -\nDeem unplausible",
-          "cosine": 0.211,
-          "label": "bad"
         }
       ]
     },
@@ -1265,14 +1334,14 @@
           "label": "good"
         },
         {
-          "poemId": "6a27215e27197aaf1fcb9c62",
-          "poemTitle": "My Last Duchess",
+          "poemId": "6a6a149347bbcc85c1c8b91b",
+          "poemTitle": "Rabbi Ben Ezra",
           "poet": "Robert Browning",
-          "startLine": 24,
-          "endLine": 31,
-          "excerpt": "Sir, 'twas all one! My favour at her breast,\nThe dropping of the daylight in the West,\nThe bough of cherries some officious fool\nBroke in the orchard for her, the white mule\nShe rode with round the terrace--all and each\nWould draw from her alike the approving speech,\nOr blush, at least. She thanked men,--good! but thanked\nSomehow--I know not how--as if she ranked",
-          "cosine": 0.283,
-          "label": "bad"
+          "startLine": 42,
+          "endLine": 47,
+          "excerpt": "For thence,—a paradox\nWhich comforts while it mocks,—\nShall life succeed in that it seems to fail:\nWhat I aspired to be,\nAnd was not, comforts me:\nA brute I might have been, but would not sink i' the scale.",
+          "cosine": 0.304,
+          "label": null
         },
         {
           "poemId": "658ede959ca99558b9af0f4b",
@@ -1303,6 +1372,16 @@
       "section": "sport",
       "description": "Tadej Pogacar has quickly drawn level with the Tour de France greats and Paul Seixas, the young home hope, is keen to acknowledge the Slovene’s dominance",
       "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.275,
+          "label": null
+        },
         {
           "poemId": "658edf0e9ca99558b9af0f63",
           "poemTitle": "From Venus And Adonis",
@@ -1342,16 +1421,6 @@
           "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
           "cosine": 0.236,
           "label": "bad"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cd8",
-          "poemTitle": "Success",
-          "poet": "Emma Lazarus",
-          "startLine": 0,
-          "endLine": 7,
-          "excerpt": "Oft have I brooded on defeat and pain,\nThe pathos of the stupid, stumbling throng.\nThese I ignore to-day and only long\nTo pour my soul forth in one trumpet strain,\nOne clear, grief-shattering, triumphant song,\nFor all the victories of man's high endeavor,\nPalm-bearing, laurel deeds that live forever,\nThe splendor clothing him whose will is strong.",
-          "cosine": 0.229,
-          "label": "good"
         }
       ]
     },
@@ -1362,6 +1431,16 @@
       "section": "sport",
       "description": "Join Tom Bassam for updates as the riders take on the 185.2km mountain stage from Voiron to Ocières-Merlette",
       "candidates": [
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.325,
+          "label": null
+        },
         {
           "poemId": "658ee0769ca99558b9af0f9f",
           "poemTitle": "Dear Doctor, I have Read your Play",
@@ -1393,24 +1472,14 @@
           "label": "bad"
         },
         {
-          "poemId": "6a4296f37fa4ff068be585ef",
-          "poemTitle": "The Erlking",
-          "poet": "Johann Wolfgang Goethe",
-          "startLine": 0,
-          "endLine": 3,
-          "excerpt": "Who rides so late through night and wind?\nIt is the father with his child.\nHe holds the boy close in his arm,\nAnd holds him safe and warm.",
-          "cosine": 0.197,
-          "label": "ok"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cdf",
-          "poemTitle": "Disabled",
-          "poet": "Wilfred Owen",
-          "startLine": 15,
-          "endLine": 26,
-          "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
-          "cosine": 0.183,
-          "label": "ok"
+          "poemId": "6a6a149347bbcc85c1c8b91b",
+          "poemTitle": "Rabbi Ben Ezra",
+          "poet": "Robert Browning",
+          "startLine": 161,
+          "endLine": 166,
+          "excerpt": "But all, the world's coarse thumb\nAnd finger fail'd to plumb,\nSo pass'd in making up the main account;\nAll instincts immature,\nAll purposes unsure,\nThat weigh'd not as his work, yet swell'd the man's amount:",
+          "cosine": 0.199,
+          "label": null
         }
       ]
     },
@@ -1511,6 +1580,16 @@
           "label": "ok"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.329,
+          "label": null
+        },
+        {
           "poemId": "658edff79ca99558b9af0f8d",
           "poemTitle": "Because I could not stop for Death",
           "poet": "Emily Dickinson",
@@ -1519,16 +1598,6 @@
           "excerpt": "We paused before a House that seemed\nA Swelling of the Ground -\nThe Roof was scarcely visible -\nThe Cornice - in the Ground -",
           "cosine": 0.294,
           "label": "good"
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c50",
-          "poemTitle": "The Destruction of Sennacherib",
-          "poet": "George Byron",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
-          "cosine": 0.272,
-          "label": "bad"
         }
       ]
     },
@@ -1548,6 +1617,16 @@
           "excerpt": "Oft have I brooded on defeat and pain,\nThe pathos of the stupid, stumbling throng.\nThese I ignore to-day and only long\nTo pour my soul forth in one trumpet strain,\nOne clear, grief-shattering, triumphant song,\nFor all the victories of man's high endeavor,\nPalm-bearing, laurel deeds that live forever,\nThe splendor clothing him whose will is strong.",
           "cosine": 0.344,
           "label": "good"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.311,
+          "label": null
         },
         {
           "poemId": "658ede009ca99558b9af0f33",
@@ -1578,16 +1657,6 @@
           "excerpt": "Thy ponderous side-bars, parallel and connecting rods, gyrating, shuttling at thy sides;\nThy metrical, now swelling pant and roar—now tapering in the distance;\nThy great protruding head-light, fix’d in front;\nThy long, pale, floating vapor-pennants, tinged with delicate purple;\nThe dense and murky clouds out-belching from thy smoke-stack;\nThy knitted frame—thy springs and valves—the tremulous twinkle of thy wheels;\nThy train of cars behind, obedient, merrily-following,\nThrough gale or calm, now swift, now slack, yet steadily careering:",
           "cosine": 0.282,
           "label": "good"
-        },
-        {
-          "poemId": "6a4296f37fa4ff068be58589",
-          "poemTitle": "Fragment 31: He is more than a hero",
-          "poet": "Sappho of Lesbos",
-          "startLine": 0,
-          "endLine": 3,
-          "excerpt": "He is more than a hero\nHe is a god and king,\nCompared to him the proudest king\nIs but a thing of naught.",
-          "cosine": 0.277,
-          "label": "good"
         }
       ]
     },
@@ -1607,6 +1676,16 @@
           "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
           "cosine": 0.264,
           "label": "bad"
+        },
+        {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 9,
+          "endLine": 16,
+          "excerpt": "Just as perhaps he mus'd \"My plans\nThat soar, to earth may fall,\nLet once my army leader Lannes\nWaver at yonder wall,\"—\nOut 'twixt the battery smokes there flew\nA rider, bound on bound\nFull-galloping; nor bridle drew\nUntil he reach'd the mound.",
+          "cosine": 0.262,
+          "label": null
         },
         {
           "poemId": "658ee0cc9ca99558b9af0fab",
@@ -1637,16 +1716,6 @@
           "excerpt": "Oft of one wide expanse had I been told\n    That deep-brow'd Homer ruled as his demesne;\n    Yet did I never breathe its pure serene\nTill I heard Chapman speak out loud and bold:\nThen felt I like some watcher of the skies\n    When a new planet swims into his ken;\nOr like stout Cortez when with eagle eyes\n    He star'd at the Pacific--and all his men\nLook'd at each other with a wild surmise--\n    Silent, upon a peak in Darien.",
           "cosine": 0.197,
           "label": "ok"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cca",
-          "poemTitle": "Sympathy",
-          "poet": "Paul Laurence Dunbar",
-          "startLine": 8,
-          "endLine": 14,
-          "excerpt": "I know why the caged bird beats his wing\nTill its blood is red on the cruel bars;\nFor he must fly back to his perch and cling\nWhen he fain would be on the bough a-swing;\nAnd a pain still throbs in the old, old scars\nAnd they pulse again with a keener sting--\nI know why he beats his wing!",
-          "cosine": 0.185,
-          "label": "good"
         }
       ]
     },
@@ -1688,6 +1757,16 @@
           "label": "good"
         },
         {
+          "poemId": "6a6a149347bbcc85c1c8b915",
+          "poemTitle": "Incident of the French Camp",
+          "poet": "Robert Browning",
+          "startLine": 27,
+          "endLine": 34,
+          "excerpt": "\"Well,\" cried he, \"Emperor, by God's grace\nWe've got you Ratisbon!\nThe Marshal's in the market-place,\nAnd you'll be there anon\nTo see your flag-bird flap his vans\nWhere I, to heart's desire,\nPerched him!\" The chief's eye flashed; his plans\nSoared up again like fire.",
+          "cosine": 0.295,
+          "label": null
+        },
+        {
           "poemId": "6a27215f27197aaf1fcb9cca",
           "poemTitle": "Sympathy",
           "poet": "Paul Laurence Dunbar",
@@ -1695,75 +1774,6 @@
           "endLine": 22,
           "excerpt": "I know why the caged bird sings, ah me,\nWhen his wing is bruised and his bosom sore,--\nWhen he beats his bars and he would be free;\nIt is not a carol of joy or glee,\nBut a prayer that he sends from his heart's deep core,\nBut a plea, that upward to Heaven he flings--\nI know why the caged bird sings!",
           "cosine": 0.292,
-          "label": "good"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cd1",
-          "poemTitle": "Madam Life's a Piece in Bloom",
-          "poet": "William Ernest Henley",
-          "startLine": 10,
-          "endLine": 13,
-          "excerpt": "With his kneebones at your chest,\nAnd his knuckles in your throat,\nYou would reason -- plead -- protest!\nClutching at her petticoat;",
-          "cosine": 0.286,
-          "label": "good"
-        }
-      ]
-    },
-    {
-      "articleId": "culture/2026/jul/21/seth-meyers-recap-trump-world-cup-spain",
-      "slug": "saturday-paseo-adelina-by-federico-garcia-lorca-3083fa",
-      "title": "Seth Meyers on Trump at the World Cup: ‘They’re going to have to sage the stadium’",
-      "section": "culture",
-      "description": "The late-night host discussed the president getting booed at the World Cup final, his grudge against Spain and the spiralling Iran conflict",
-      "candidates": [
-        {
-          "poemId": "658ede009ca99558b9af0f33",
-          "poemTitle": "Saturday Paseo: Adelina",
-          "poet": "Federico Garcia Lorca",
-          "startLine": 12,
-          "endLine": 15,
-          "excerpt": "Oranges\ndo not grow in the sea,\nAy, love!\nAnd there is no love in Sevilla!",
-          "cosine": 0.328,
-          "label": "bad"
-        },
-        {
-          "poemId": "6a27215f27197aaf1fcb9cdf",
-          "poemTitle": "Disabled",
-          "poet": "Wilfred Owen",
-          "startLine": 15,
-          "endLine": 26,
-          "excerpt": "There was an artist silly for his face,\nFor it was younger than his youth, last year.\nNow he is old; his back will never brace;\nHe's lost his colour very far from here,\nPoured it down shell-holes till the veins ran dry,\nAnd half his lifetime lapsed in the hot race,\nAnd leap of purple spurted from his thigh.\nOne time he liked a bloodsmear down his leg,\nAfter the matches carried shoulder-high.\nIt was after football, when he'd drunk a peg,\nHe thought he'd better join.  He wonders why . . .\nSomeone had said he'd look a god in kilts.",
-          "cosine": 0.261,
-          "label": "bad"
-        },
-        {
-          "poemId": "6a27215e27197aaf1fcb9c50",
-          "poemTitle": "The Destruction of Sennacherib",
-          "poet": "George Byron",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "And there lay the steed with his nostril all wide,\nBut through it there rolled not the breath of his pride;\nAnd the foam of his gasping lay white on the turf,\nAnd cold as the spray of the rock-beating surf.",
-          "cosine": 0.258,
-          "label": "bad"
-        },
-        {
-          "poemId": "658ee0769ca99558b9af0f9f",
-          "poemTitle": "Dear Doctor, I have Read your Play",
-          "poet": "George Byron",
-          "startLine": 36,
-          "endLine": 43,
-          "excerpt": "So alter'd since last year his pen is,\nI think he's lost his wits at Venice,\nOr drain'd his brains away as stallion\nTo some dark-eyed and warm Italian;\nIn short, Sir, what with one and t'other,\nI dare not venture on another.\nI write in haste; excuse each blunder;\nThe coaches through the street so thunder!",
-          "cosine": 0.257,
-          "label": "good"
-        },
-        {
-          "poemId": "658edfd49ca99558b9af0f87",
-          "poemTitle": "A Drop fell on the Apple Tree",
-          "poet": "Emily Dickinson",
-          "startLine": 15,
-          "endLine": 18,
-          "excerpt": "The Breezes brought dejected Lutes -\nAnd bathed them in the Glee -\nThe Orient showed a single Flag,\nAnd signed the fête away -",
-          "cosine": 0.245,
           "label": "good"
         }
       ]
