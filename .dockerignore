@@ -1,0 +1,19 @@
+node_modules
+npm-debug.log
+
+# Never bake secrets into an image — real values come from Render's
+# dashboard env vars at runtime, not from this file.
+.env
+
+.git
+.gitignore
+
+# Raw source data for generated tables; not read at runtime, only by
+# scripts/buildStanceLexicon.js when regenerating data/vadNorms.json.
+data/raw
+
+# Generated labelling UI artifact, not part of the running app.
+labelUI.html
+
+README.md
+.vscode
