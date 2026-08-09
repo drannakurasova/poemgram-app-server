@@ -13,11 +13,24 @@ const cookieParser = require("cookie-parser");
 // unless the request if from the same domain, by default express wont accept POST requests
 const cors = require("cors");
 
+// ℹ️ Sets a standard set of security-related response headers (clickjacking
+// protection, MIME-sniffing protection, HSTS, etc).
+// https://www.npmjs.com/package/helmet
+const helmet = require("helmet");
+
 const FRONTEND_URL = process.env.ORIGIN || "http://localhost:5173";
 
 // Middleware configuration
 module.exports = (app) => {
   app.set("trust proxy", 1);
+
+  // Content-Security-Policy is off, not left on default: the /p/:slug share
+  // pages (routes/share.routes.js) redirect real visitors to the SPA with an
+  // inline <script>window.location.replace(...)</script>, and helmet's
+  // default CSP blocks inline scripts. Every other protection stays on
+  // (clickjacking, MIME-sniffing, HSTS, etc) — CSP is the only one that
+  // collides with something this app actually does.
+  app.use(helmet({ contentSecurityPolicy: false }));
 
   app.use(
     cors({
