@@ -553,11 +553,24 @@ const NOTE_CANDIDATES = 15;
 // "Show me another poem" may reach a little lower than the feed does.
 const ALTERNATE_FLOOR = CLOSENESS_FLOOR - 0.04;
 
+// Embedding is by far the slowest step, and on the live server's small CPU it
+// holds up readers' requests. The feed is rebuilt every half hour from mostly the
+// same stories, so each one's vectors are kept and only new stories cost anything.
+const STORIES_KEPT = 200;
+const storyVectors = new Map();
+
 async function embedStory(article) {
-  return {
-    gist: await embed(buildGist(article)),
-    full: await embed(buildArticleText(article)),
-  };
+  const gistText = buildGist(article);
+  const fullText = buildArticleText(article);
+  const key = `${gistText}\n${fullText}`;
+  if (!storyVectors.has(key)) {
+    const vectors = { gist: await embed(gistText), full: await embed(fullText) };
+    storyVectors.set(key, vectors);
+    // A Map keeps insertion order, so the first key is the oldest.
+    if (storyVectors.size > STORIES_KEPT) storyVectors.delete(storyVectors.keys().next().value);
+    return vectors;
+  }
+  return storyVectors.get(key);
 }
 
 function bestExcerpt(poem, embedding) {
@@ -755,7 +768,8 @@ async function attachRelatedPoems(articles) {
       const storedPoem = existing && poemsById.get(String(existing.poem));
       if (storedPoem) {
         // Pairings made before poems had notes carry no closeness, but the feed
-        // still has to be able to place them (see utils/feedOrder.js).
+        // still has to be able to place them (see utils/feedOrder.js). Worked out
+        // once, then stored with the pairing.
         let closeness = existing.closeness;
         if (!Number.isFinite(closeness) && hasNotes(storedPoem)) {
           try {
@@ -764,6 +778,11 @@ async function attachRelatedPoems(articles) {
               storedPoem,
               closestNote(storedPoem, story.gist).similarity,
               bestExcerpt(storedPoem, story.full).score
+            );
+            await Pairing.updateOne(
+              { _id: existing._id },
+              { $set: { closeness } },
+              { timestamps: false }
             );
           } catch (error) {
             console.error("Could not place an earlier pairing:", error.message);
