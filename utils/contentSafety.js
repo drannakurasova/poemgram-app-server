@@ -138,7 +138,7 @@ const TOPICS = {
   pregnancy: { words: [/\b(?:abortions?|miscarriages?|stillbirths?|stillborn|pregnan(?:t|cy|cies)|baby loss)\b/gi], never: 1, only: 2 },
   blindness: { words: [/\b(?:blind|blindness|partially sighted|visually impaired|sight loss|guide dogs?)\b/gi], never: 1, only: 2 },
   "child-loss": { all: ["death"], words: [/\b(?:(?:his|her|their|my|our) (?:\w+ )?(?:son|daughter|child|baby|boy|girl)|child deaths?|infants?|newborns?|toddlers?|bereaved parents?|(?:two|three|four|five|six|seven|eight|nine|ten)-year-old)\b/gi], never: 1, only: 2 },
-  "sport-loss": { all: ["death"], words: [/\b(?:athletes?|footballers?|cricketers?|cyclists?|runners?|boxers?|jockeys?|swimmers?|sprinters?|racing drivers?|skiers?|climbers?|Olympi(?:c|an|ans)|teammates?)\b/gi], never: 1, only: 2 },
+  "sport-loss": { all: ["death"], words: [/\b(?:athletes?|footballers?|cricketers?|cyclists?|runners?|boxers?|jockeys?|swimmers?|sprinters?|racing drivers?|skiers?|climbers?|Olympi(?:c|an|ans)|pitchers?|quarterbacks?|goalkeepers?|midfielders?|teammates?)\b/gi], never: 1, only: 2 },
   epidemic: { words: [/\b(?:epidemics?|pandemics?|outbreaks?|plagues?|covid|coronavirus|ebola|cholera|measles|bird flu|mpox|quarantined?)\b/gi], never: 2, only: 3 },
   flood: { words: [/\b(?:floods?|flood(?:ed|ing)|floodwaters?)\b/gi], never: 1, only: 2 },
   migration: { words: [/\b(?:migrants?|migration|immigra(?:nts?|tion)|refugees?|asylum|deport(?:s|ed|ation|ations)?|exiles?|exiled|statue of liberty)\b/gi], never: 1, only: 2 },

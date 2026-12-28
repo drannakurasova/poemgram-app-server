@@ -2175,6 +2175,9 @@
   {
    "title": "Sonnet 292 (tr. T. W. Higginson)",
    "poet": "Petrarch",
+   "neverFor": [
+    "sport-loss"
+   ],
    "notes": [
     {
      "when": "Grief for a lover who has died",
