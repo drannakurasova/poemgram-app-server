@@ -12,6 +12,12 @@ const poemSchema = new Schema(
 
     apiId: String,
 
+    // Stories this poem must never be paired with, and, for poems that only
+    // suit one kind of story, the only ones it may be. Topic names come from
+    // TOPICS in utils/contentSafety.js, which applies the rules.
+    neverFor: { type: [String], default: undefined },
+    onlyFor: { type: [String], default: undefined },
+
     // Cached excerpts (natural stanzas, or sliding windows for long/loose
     // ones) with their own semantic-embedding vectors, used to match this
     // poem against news articles on its most resonant slice rather than
@@ -43,6 +49,26 @@ const poemSchema = new Schema(
       select: false,
       default: [],
     },
+
+    // What the poem is for: see utils/poemNotes.js. Loaded from
+    // seeds/poem-notes.json by scripts/addPoemNotes.js.
+    notes: {
+      type: [
+        {
+          _id: false,
+          when: String,
+          line: String,
+          show: String,
+          embedding: [Number],
+        },
+      ],
+      select: false,
+      default: undefined,
+    },
+    // How close this poem's notes and passages come to an average story, so a
+    // poem that sits near everything doesn't win on that alone.
+    noteAverage: { type: Number, select: false },
+    passageAverage: { type: Number, select: false },
 
     // Version marker for the excerpt-level features above. Bumped whenever a
     // feature is added or its computation changes, so getPoemsWithExcerpts

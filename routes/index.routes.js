@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const { getNews } = require("../utils/newsCache");
+const { orderForReaders } = require("../utils/feedOrder");
 router.get("/", (req, res, next) => {
   res.json("All good in here");
 });
@@ -9,7 +10,7 @@ router.get("/", (req, res, next) => {
 // timer, not on every request — so this is instant regardless of traffic.
 router.get("/poemgram", async (req, res, next) => {
   try {
-    res.json(await getNews());
+    res.json(orderForReaders(await getNews()));
   } catch (error) {
     next(error);
   }

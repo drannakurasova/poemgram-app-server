@@ -1,0 +1,2587 @@
+{
+ "about": "What each poem is for. `when` describes the kind of story it suits (used for matching), `line` is the \"why this poem?\" sentence readers see and is only ever about the poem, `show` is a few words that mark the passage to quote. `neverFor` and `onlyFor` use the topic names in utils/contentSafety.js. Loaded by scripts/addPoemNotes.js.",
+ "poems": [
+  {
+   "title": "The Man with the Hoe",
+   "poet": "Markham",
+   "notes": [
+    {
+     "when": "Exhausted labourers doing hard physical work for very little pay",
+     "line": "He isn't lazy or dull. The poem asks who bent him over that hoe in the first place.",
+     "show": "Bowed by the weight of centuries"
+    },
+    {
+     "when": "The powerful are warned that exploited people will one day rise up",
+     "line": "It ends with a warning to everyone in charge: what will you say when he stands up?",
+     "show": "How will the future reckon"
+    }
+   ]
+  },
+  {
+   "title": "Thirty Bob a Week",
+   "poet": "Davidson",
+   "notes": [
+    {
+     "when": "A working family whose wages do not cover the bills",
+     "line": "A clerk explains how his family lives on thirty shillings a week. He starts politely. It doesn't last.",
+     "show": "thirty bob a week"
+    }
+   ]
+  },
+  {
+   "title": "The Tired Worker",
+   "poet": "McKay",
+   "notes": [
+    {
+     "when": "Workers worn out by long shifts, burnout and lack of sleep",
+     "line": "The worker waits all day for night to come. Then dawn arrives far too soon.",
+     "show": "O dreaded dawn"
+    }
+   ]
+  },
+  {
+   "title": "I Hear America Singing",
+   "poet": "Whitman",
+   "notes": [
+    {
+     "when": "Skilled tradespeople and craftworkers proud of their jobs",
+     "line": "Carpenter, mason, shoemaker: Whitman hears each job as a song of its own.",
+     "show": "The carpenter singing his"
+    }
+   ]
+  },
+  {
+   "title": "Song to the Men of England",
+   "poet": "Shelley",
+   "notes": [
+    {
+     "when": "Workers go on strike to demand a fairer share",
+     "line": "Shelley asks working people a blunt question: why weave the robes your masters wear?",
+     "show": "Wherefore weave"
+    },
+    {
+     "when": "Owners and shareholders profit from what other people produce",
+     "line": "“The seed ye sow, another reaps.” That's the whole argument in six words.",
+     "show": "The seed ye sow"
+    }
+   ]
+  },
+  {
+   "title": "Money-Madness",
+   "poet": "Lawrence",
+   "notes": [
+    {
+     "when": "People are valued only by how much money they have",
+     "line": "Lawrence noticed that our hands shake a little when we hand over money. He wanted to know why.",
+     "show": "real tremor"
+    },
+    {
+     "when": "Households struggle with rising prices, debt and the cost of living",
+     "line": "Bread, shelter and fire for everyone, he says, before money drives us all mad.",
+     "show": "Bread should be"
+    }
+   ]
+  },
+  {
+   "title": "The Latest Decalogue",
+   "poet": "Clough",
+   "notes": [
+    {
+     "when": "A respectable organisation preaches good values but breaks them for profit",
+     "line": "The Ten Commandments, rewritten for people who are only good when it pays.",
+     "show": "Thou shalt not steal"
+    }
+   ]
+  },
+  {
+   "title": "Richard Cory",
+   "poet": "Robinson",
+   "notes": [
+    {
+     "when": "A rich and envied man whose private life was unhappy",
+     "line": "Everyone in town wanted to be him. Nobody thought to ask how he was.",
+     "show": "richer than a king"
+    }
+   ]
+  },
+  {
+   "title": "On Work",
+   "poet": "Gibran",
+   "notes": [
+    {
+     "when": "Careers, craftsmanship and taking pride in doing a job well",
+     "line": "Gibran says that when you do your work with care, it's love made visible.",
+     "show": "Work is love made visible"
+    }
+   ]
+  },
+  {
+   "title": "Clancy of the Overflow",
+   "poet": "Paterson",
+   "notes": [
+    {
+     "when": "Office workers dream of leaving the city for life in the countryside",
+     "line": "A city clerk pictures Clancy out under the stars, and wishes they could swap places.",
+     "show": "change with Clancy"
+    }
+   ]
+  },
+  {
+   "title": "Leisure",
+   "poet": "Davies",
+   "notes": [
+    {
+     "when": "People too busy, or too glued to their screens, to stop and look around",
+     "line": "What use is a life, Davies asks, with no time to stand and stare?",
+     "show": "no time to stand"
+    },
+    {
+     "when": "A slow holiday or a walk that helps people switch off",
+     "line": "Sheep and cows manage to stop and look. Davies wonders why we find it so hard.",
+     "show": "as long as sheep"
+    }
+   ]
+  },
+  {
+   "title": "The Modern Major-General's Song",
+   "poet": "Gilbert",
+   "notes": [
+    {
+     "when": "A leader who boasts of expertise but lacks the knowledge the job needs",
+     "line": "He knows algebra, opera and ancient history. Modern warfare, his actual job, will have to wait.",
+     "show": "modern gunnery"
+    }
+   ]
+  },
+  {
+   "title": "The Raven and the Fox (tr. Elizur Wright)",
+   "poet": "La Fontaine",
+   "notes": [
+    {
+     "when": "Someone is flattered into giving away something valuable",
+     "line": "The fox praises the raven's voice. The raven opens his beak to sing, and there goes the cheese.",
+     "show": "lunch of cheese"
+    }
+   ]
+  },
+  {
+   "title": "The Animals Sick of the Plague (tr. Elizur Wright)",
+   "poet": "La Fontaine",
+   "notes": [
+    {
+     "when": "Powerful people escape blame while someone weaker is punished",
+     "line": "The lion admits to eating sheep, and is forgiven. The donkey admits to eating grass, and isn't.",
+     "show": "another's grass"
+    },
+    {
+     "when": "A government looks for a scapegoat during a crisis",
+     "line": "In a crisis, the animals agree that someone must pay. It turns out to be the donkey.",
+     "show": "another's grass"
+    },
+    {
+     "when": "A court or official inquiry is accused of treating people unfairly",
+     "line": "The lion admits to eating sheep, and is forgiven. The donkey admits to eating grass, and isn't.",
+     "show": "another's grass"
+    }
+   ]
+  },
+  {
+   "title": "The Blind Men and the Elephant",
+   "poet": "Saxe",
+   "notes": [
+    {
+     "when": "An argument where every side is partly right and nobody sees the whole picture",
+     "line": "Six men each touch one part of an elephant, then argue as if they'd met the whole animal.",
+     "show": "partly in the right"
+    }
+   ]
+  },
+  {
+   "title": "The Lie",
+   "poet": "Raleigh",
+   "notes": [
+    {
+     "when": "A whistleblower exposes wrongdoing in powerful institutions",
+     "line": "Raleigh sends his own soul out to tell the court and the church what's wrong with them.",
+     "show": "tell the court it glows"
+    },
+    {
+     "when": "Politicians accused of dishonesty and self-interest",
+     "line": "Tell the people in charge, he says, that what drives them is ambition.",
+     "show": "men of high condition"
+    },
+    {
+     "when": "The confident claims of doctors and experts turn out to be unreliable",
+     "line": "Doctors, lawyers, scholars: nobody's confidence survives this poem.",
+     "show": "Tell physic"
+    }
+   ]
+  },
+  {
+   "title": "A Poison Tree",
+   "poet": "Blake",
+   "notes": [
+    {
+     "when": "A bitter feud or grudge that grew because nobody talked about it",
+     "line": "He told his friend he was angry, and it passed. He told his enemy nothing, and it grew.",
+     "show": "I was angry with my friend"
+    }
+   ]
+  },
+  {
+   "title": "The Second Coming",
+   "poet": "Yeats",
+   "notes": [
+    {
+     "when": "Extremists gain power while moderates lose their nerve",
+     "line": "Yeats feared the moment when the worst people have all the passion.",
+     "show": "The best lack all conviction"
+    },
+    {
+     "when": "Governments, alliances and institutions falling apart in global turmoil",
+     "line": "“Things fall apart.” Yeats was looking at a world that had stopped holding together.",
+     "show": "Things fall apart"
+    }
+   ]
+  },
+  {
+   "title": "Where the Mind Is Without Fear",
+   "poet": "Tagore",
+   "notes": [
+    {
+     "when": "Journalists, writers or students punished for speaking their minds",
+     "line": "Tagore imagines a country where nobody is afraid to think or speak.",
+     "show": "Where the mind is without fear"
+    },
+    {
+     "when": "A nation hopes for a better future after independence or a change of government",
+     "line": "It's a prayer for a whole country, and the first thing it asks for is courage.",
+     "show": "Where the mind is without fear"
+    }
+   ]
+  },
+  {
+   "title": "A Man's a Man for A' That",
+   "poet": "Burns",
+   "notes": [
+    {
+     "when": "Inherited titles, class privilege and snobbery in an unequal society",
+     "line": "Burns looks at a lord in all his finery and says the honest poor man is the bigger one.",
+     "show": "honest man"
+    }
+   ]
+  },
+  {
+   "title": "Epigram Engraved on the Collar of a Dog",
+   "poet": "Pope",
+   "notes": [
+    {
+     "when": "Loyal aides and insiders who owe their position to a powerful leader",
+     "line": "A royal dog asks the question every insider dreads: and whose dog are you?",
+     "show": "whose dog are you"
+    }
+   ]
+  },
+  {
+   "title": "The Secret of the Machines",
+   "poet": "Kipling",
+   "notes": [
+    {
+     "when": "Artificial intelligence and automation take over human work",
+     "line": "The machines do the talking here. They'll do almost anything we ask, and they never sleep.",
+     "show": "We can pull and haul"
+    },
+    {
+     "when": "Safety fears about powerful technology that makes dangerous mistakes",
+     "line": "The machines explain, quite calmly, that they can't lie and can't forgive a slip.",
+     "show": "can neither love nor pity"
+    }
+   ]
+  },
+  {
+   "title": "The Sorcerer's Apprentice (tr. E. A. Bowring)",
+   "poet": "Goethe",
+   "notes": [
+    {
+     "when": "Technology or artificial intelligence escapes the control of its makers",
+     "line": "He knows the words that start the magic. He's forgotten the ones that stop it.",
+     "show": "Spirits raised by me"
+    }
+   ]
+  },
+  {
+   "title": "When I Heard the Learn'd Astronomer",
+   "poet": "Whitman",
+   "notes": [
+    {
+     "when": "Stargazing and the beauty of the night sky",
+     "line": "He walks out of the astronomy lecture and looks up at the stars instead.",
+     "show": "perfect silence"
+    }
+   ]
+  },
+  {
+   "title": "\"Faith\" is a fine invention",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "Scientific evidence is weighed against belief",
+     "line": "Dickinson has nothing against faith. In an emergency, she'd like a microscope as well.",
+     "show": "Microscopes are prudent"
+    },
+    {
+     "when": "Patients, doctors and public trust in medical science",
+     "line": "Dickinson has nothing against faith. In an emergency, she'd like a microscope as well.",
+     "show": "Microscopes are prudent"
+    }
+   ]
+  },
+  {
+   "title": "The Convergence of the Twain",
+   "poet": "Hardy",
+   "notes": [
+    {
+     "when": "A grand engineering project fails because of overconfidence",
+     "line": "While people were building the great ship, Hardy says, the ice was quietly growing too.",
+     "show": "Shape of Ice"
+    }
+   ]
+  },
+  {
+   "title": "The Deacon's Masterpiece",
+   "poet": "Holmes",
+   "notes": [
+    {
+     "when": "Ageing infrastructure or a creaking system suddenly breaks down",
+     "line": "He builds a carriage with no weak part, so nothing fails first. Then it all goes at once.",
+     "show": "nothing first"
+    },
+    {
+     "when": "Engineers design a car or machine that is meant to be unbeatable",
+     "line": "The deacon wants a carriage that can't break down. He very nearly manages it.",
+     "show": "breaks down"
+    }
+   ]
+  },
+  {
+   "title": "A Man Said to the Universe",
+   "poet": "Crane",
+   "notes": [
+    {
+     "when": "Discoveries about the vast scale of the universe",
+     "line": "He tells the universe that he exists. The universe is polite about it.",
+     "show": "sense of obligation"
+    }
+   ]
+  },
+  {
+   "title": "To Brooklyn Bridge",
+   "poet": "Crane",
+   "notes": [
+    {
+     "when": "A famous bridge, tower or landmark in a great city",
+     "line": "He looks at a bridge full of traffic and sees a harp and an altar.",
+     "show": "harp and altar"
+    }
+   ]
+  },
+  {
+   "title": "From a Railway Carriage",
+   "poet": "Stevenson",
+   "notes": [
+    {
+     "when": "Train journeys and railway lines",
+     "line": "Read it aloud and you'll hear it: the poem runs at the speed of a train.",
+     "show": "Faster than fairies"
+    }
+   ]
+  },
+  {
+   "title": "There Will Come Soft Rains",
+   "poet": "Teasdale",
+   "notes": [
+    {
+     "when": "Wildlife returns to places that people have left",
+     "line": "The frogs sing and the robins whistle. They'd hardly notice, she says, if we were gone.",
+     "show": "we were gone"
+    },
+    {
+     "when": "Life and spring go on around a war",
+     "line": "There's a war on, and the birds don't know. She finds that comforting and chilling.",
+     "show": "know of the war"
+    }
+   ]
+  },
+  {
+   "title": "Binsey Poplars",
+   "poet": "Hopkins",
+   "notes": [
+    {
+     "when": "Beloved trees are felled and countryside is lost to development",
+     "line": "Hopkins loved a row of poplars. He came back and found every one of them cut down.",
+     "show": "all felled"
+    },
+    {
+     "when": "Human activity destroys the habitat of a rare plant or animal",
+     "line": "A few strokes of an axe, he says, and people who come later can't even guess what was there.",
+     "show": "cannot guess"
+    }
+   ]
+  },
+  {
+   "title": "God's Grandeur",
+   "poet": "Hopkins",
+   "notes": [
+    {
+     "when": "Pollution from industry damages land, rivers or air",
+     "line": "Everything's smeared with trade and toil. And still, he says, nature is never used up.",
+     "show": "nature is never spent"
+    }
+   ]
+  },
+  {
+   "title": "The Trees Are Down",
+   "poet": "Mew",
+   "notes": [
+    {
+     "when": "Neighbours upset as mature city trees are chopped down",
+     "line": "Men are cutting down the plane trees, and she feels her own heart going with them.",
+     "show": "hearts of the planes"
+    }
+   ]
+  },
+  {
+   "title": "Snake",
+   "poet": "Lawrence",
+   "notes": [
+    {
+     "when": "A wild animal turns up close to where people live",
+     "line": "A snake comes to drink at his water trough. He throws a log at it, and is ashamed.",
+     "show": "pettiness"
+    }
+   ]
+  },
+  {
+   "title": "To a Mouse",
+   "poet": "Burns",
+   "notes": [
+    {
+     "when": "Careful plans are ruined by bad luck",
+     "line": "Burns wrecks a mouse's nest by accident, and tells her that people's plans go wrong too.",
+     "show": "schemes o'"
+    },
+    {
+     "when": "Small wild creatures lose their homes to farming or building",
+     "line": "Burns ploughs up a mouse's nest, and stops to say sorry.",
+     "show": "truly sorry"
+    }
+   ]
+  },
+  {
+   "title": "A narrow Fellow in the Grass",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "Snakes and other reptiles seen in the wild",
+     "line": "She never uses the word snake. She tells you about the chill instead.",
+     "show": "Zero at the Bone"
+    }
+   ]
+  },
+  {
+   "title": "Ode on the Death of a Favourite Cat",
+   "poet": "Gray",
+   "notes": [
+    {
+     "when": "Pet cats and the trouble they get into",
+     "line": "A cat reaches too far for a goldfish, and Gray gives her the full grand tragedy.",
+     "show": "glisters"
+    }
+   ]
+  },
+  {
+   "title": "The Darkling Thrush",
+   "poet": "Hardy",
+   "notes": [
+    {
+     "when": "Finding hope at the end of a bleak year or a hard winter",
+     "line": "It's the bleakest day of winter, and one thin old bird decides to sing anyway.",
+     "show": "aged thrush"
+    },
+    {
+     "when": "Dull, grey, colourless scenes",
+     "line": "Hardy describes a world with all the colour drained out of it. Then something starts to sing.",
+     "show": "spectre-gray"
+    }
+   ]
+  },
+  {
+   "title": "A Description of a City Shower",
+   "poet": "Swift",
+   "notes": [
+    {
+     "when": "Heavy rain and overflowing sewers flood city streets",
+     "line": "Swift follows a downpour through London, right down to everything the gutters carry off.",
+     "show": "Sweeping from butchers"
+    },
+    {
+     "when": "Political rivals put aside their quarrel and work together",
+     "line": "A downpour pushes rival politicians under one roof, and they forget to argue.",
+     "show": "Forget their feuds"
+    }
+   ]
+  },
+  {
+   "title": "The Thatched House Unroofed by an Autumn Gale (tr. Ayscough & Lowell)",
+   "poet": "Fu",
+   "notes": [
+    {
+     "when": "Homes damaged by storms leave families without shelter",
+     "line": "The wind has taken his roof. He lies awake wishing for a house big enough for everyone.",
+     "show": "great house"
+    },
+    {
+     "when": "A shortage of decent and affordable housing",
+     "line": "He's cold, wet and awake, and what he wants is one great house with room for everyone.",
+     "show": "great house"
+    }
+   ]
+  },
+  {
+   "title": "The Song My Paddle Sings",
+   "poet": "Johnson",
+   "notes": [
+    {
+     "when": "Canoeing, rafting and river adventures",
+     "line": "The wind drops, so she takes down the sail and picks up the paddle. Then come the rapids.",
+     "show": "raced the rapid"
+    }
+   ]
+  },
+  {
+   "title": "Our Casuarina Tree",
+   "poet": "Dutt",
+   "notes": [
+    {
+     "when": "An old tree that holds memories of childhood and family",
+     "line": "It's a beautiful tree. She loves it because of who once played beneath it.",
+     "show": "we have played"
+    }
+   ]
+  },
+  {
+   "title": "The Snow Man",
+   "poet": "Stevens",
+   "notes": [
+    {
+     "when": "Deep snow and freezing winter landscapes",
+     "line": "What would you see, Stevens asks, if you looked at snow and didn't add any sadness of your own?",
+     "show": "mind of winter"
+    }
+   ]
+  },
+  {
+   "title": "Upon the Burning of Our House",
+   "poet": "Bradstreet",
+   "notes": [
+    {
+     "when": "Families lose their homes and belongings in a fire",
+     "line": "She walks past the ashes and remembers where each thing stood, and who used to sit there.",
+     "show": "here stood"
+    }
+   ]
+  },
+  {
+   "title": "The New Colossus",
+   "poet": "Lazarus",
+   "notes": [
+    {
+     "when": "Refugees and migrants hope for a welcome in a new country",
+     "line": "“Give me your tired, your poor.” The Statue of Liberty got its voice from this poem.",
+     "show": "Give me your tired"
+    }
+   ]
+  },
+  {
+   "title": "The Tropics in New York",
+   "poet": "McKay",
+   "notes": [
+    {
+     "when": "Migrants homesick for the food and landscapes of their childhood",
+     "line": "A shop window full of fruit, and suddenly he's back home, and in tears.",
+     "show": "bowed my head and wept"
+    }
+   ]
+  },
+  {
+   "title": "The Lake Isle of Innisfree",
+   "poet": "Yeats",
+   "notes": [
+    {
+     "when": "Leaving the busy city behind for a cabin and a simple life in the countryside",
+     "line": "He's standing on a grey pavement, listening to lake water that only he can hear.",
+     "show": "pavements gray"
+    }
+   ]
+  },
+  {
+   "title": "Adlestrop",
+   "poet": "Thomas",
+   "notes": [
+    {
+     "when": "A quiet village or country railway station in summer",
+     "line": "A train stops where nobody gets on or off. He never forgets it.",
+     "show": "No one left"
+    }
+   ]
+  },
+  {
+   "title": "Bermudas",
+   "poet": "Marvell",
+   "notes": [
+    {
+     "when": "People cross the ocean to escape persecution at home",
+     "line": "They've crossed an ocean to get away from trouble at home, and they sing as they row ashore.",
+     "show": "kinder than our own"
+    }
+   ]
+  },
+  {
+   "title": "Composed upon Westminster Bridge",
+   "poet": "Wordsworth",
+   "notes": [
+    {
+     "when": "London seen at its most beautiful",
+     "line": "Wordsworth, who loved hills and lakes, admits that a city has stopped him in his tracks.",
+     "show": "Earth has not anything"
+    }
+   ]
+  },
+  {
+   "title": "A London Thoroughfare. 2 A.M.",
+   "poet": "Lowell",
+   "notes": [
+    {
+     "when": "Lonely, sleepless nights in a big city",
+     "line": "Two in the morning, wet streets, cold lamps. She'd rather look at the moon.",
+     "show": "plum-coloured night"
+    }
+   ]
+  },
+  {
+   "title": "The Listeners",
+   "poet": "de la Mare",
+   "notes": [
+    {
+     "when": "An empty and mysterious old house",
+     "line": "He knocks, he calls, and he's sure that someone inside is listening.",
+     "show": "Tell them I came"
+    }
+   ]
+  },
+  {
+   "title": "Coromandel Fishers",
+   "poet": "Naidu",
+   "notes": [
+    {
+     "when": "Fishing crews and villages that live from the sea",
+     "line": "They row out at dawn as if they're visiting family. The sea, they say, is their mother.",
+     "show": "The sea is our mother"
+    }
+   ]
+  },
+  {
+   "title": "Casey at the Bat",
+   "poet": "Thayer",
+   "notes": [
+    {
+     "when": "A star player fails at the decisive moment and the home crowd is crushed",
+     "line": "The whole crowd is sure that Casey will win it. So is Casey.",
+     "show": "mighty Casey has struck out"
+    }
+   ]
+  },
+  {
+   "title": "The Geebung Polo Club",
+   "poet": "Paterson",
+   "notes": [
+    {
+     "when": "Two rival teams fight out a rough and bruising match",
+     "line": "Neither side will give an inch. By the end, even the spectators aren't safe.",
+     "show": "spectator's leg"
+    },
+    {
+     "when": "Rough underdogs take on a rich and polished team",
+     "line": "On one side, bush riders. On the other, gentlemen who bring servants to rub their boots.",
+     "show": "valets"
+    },
+    {
+     "when": "Spectators get caught up in the action at a sports match",
+     "line": "Neither side will give an inch. By the end, even the spectators aren't safe.",
+     "show": "spectator's leg"
+    }
+   ]
+  },
+  {
+   "title": "To an Athlete Dying Young",
+   "poet": "Housman",
+   "notes": [
+    {
+     "when": "A young athlete has died",
+     "line": "The town once carried him home cheering. Now it carries him home again.",
+     "show": "we chaired you"
+    }
+   ]
+  },
+  {
+   "title": "Success is counted sweetest",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "A team or athlete narrowly misses out on a title",
+     "line": "Nobody understands winning, Dickinson says, as well as the one who has just lost.",
+     "show": "ne'er succeed"
+    }
+   ]
+  },
+  {
+   "title": "I'm Nobody! Who are you?",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "Celebrities, influencers and the hunger for fame",
+     "line": "Dickinson would rather be nobody. Being somebody sounds to her like being a frog.",
+     "show": "like a Frog"
+    }
+   ]
+  },
+  {
+   "title": "If—",
+   "poet": "Kipling",
+   "notes": [
+    {
+     "when": "Staying calm under pressure while others panic",
+     "line": "His advice: keep your head when everyone around you is losing theirs and blaming you.",
+     "show": "keep your head"
+    },
+    {
+     "when": "A coach or captain learns to deal with both victory and defeat",
+     "line": "Winning and losing are both impostors, he says. Treat them just the same.",
+     "show": "Triumph and Disaster"
+    },
+    {
+     "when": "An athlete or leader bounces back after a painful setback",
+     "line": "The hard part, he says, is watching it all break, then building it again with worn-out tools.",
+     "show": "worn-out tools"
+    }
+   ]
+  },
+  {
+   "title": "You Are Old, Father William",
+   "poet": "Carroll",
+   "notes": [
+    {
+     "when": "Older people who stay fit, active and adventurous",
+     "line": "Father William stands on his head and turns somersaults, and he won't be told to act his age.",
+     "show": "stand on your head"
+    }
+   ]
+  },
+  {
+   "title": "The King's Breakfast",
+   "poet": "Milne",
+   "notes": [
+    {
+     "when": "Royal family news and life at the palace",
+     "line": "All the King wants is a little butter for his bread. It takes the whole palace.",
+     "show": "butter"
+    }
+   ]
+  },
+  {
+   "title": "Matilda",
+   "poet": "Belloc",
+   "notes": [
+    {
+     "when": "Hoaxes, false alarms and made-up stories that spread",
+     "line": "She told so many lies that when she finally told the truth, nobody came.",
+     "show": "Little Liar"
+    }
+   ]
+  },
+  {
+   "title": "The Spider and the Fly",
+   "poet": "Howitt",
+   "notes": [
+    {
+     "when": "Scammers use charm and flattery to trap their victims",
+     "line": "The spider never chases the fly. He just keeps paying her compliments.",
+     "show": "walk into my parlo"
+    }
+   ]
+  },
+  {
+   "title": "The Duel",
+   "poet": "Field",
+   "notes": [
+    {
+     "when": "A petty public feud that neither side can win",
+     "line": "The gingham dog and the calico cat fight until there's nothing left of either.",
+     "show": "terrible spat"
+    },
+    {
+     "when": "Gossip and rumours about a famous couple's row",
+     "line": "“I wasn't there,” says the storyteller. The plate on the shelf told him everything.",
+     "show": "I wasn't there"
+    }
+   ]
+  },
+  {
+   "title": "Editor Whedon",
+   "poet": "Masters",
+   "notes": [
+    {
+     "when": "Newspapers and media owners twist the truth for money or power",
+     "line": "A newspaper editor, speaking from his grave, owns up to every trick he used.",
+     "show": "pervert truth"
+    }
+   ]
+  },
+  {
+   "title": "Heaven",
+   "poet": "Brooke",
+   "notes": [
+    {
+     "when": "People argue over religious belief and the afterlife",
+     "line": "These fish have a religion too. In their heaven, there's no dry land.",
+     "show": "no more land"
+    }
+   ]
+  },
+  {
+   "title": "A Visit from St. Nicholas",
+   "poet": "Moore",
+   "notes": [
+    {
+     "when": "Santa Claus, reindeer and Christmas Eve traditions",
+     "line": "Eight reindeer, all with names. This is the poem that gave them to us.",
+     "show": "now, Dasher"
+    }
+   ]
+  },
+  {
+   "title": "On Children",
+   "poet": "Gibran",
+   "notes": [
+    {
+     "when": "Parents learn to let their children grow up and leave home",
+     "line": "Parents are the bow, Gibran says, and children are the arrows. Bows stay put.",
+     "show": "You are the bows"
+    },
+    {
+     "when": "Parents who push or control their children too much",
+     "line": "You can give your children your love, he says, but not your thoughts. They have their own.",
+     "show": "not your thoughts"
+    }
+   ]
+  },
+  {
+   "title": "Paper Boats",
+   "poet": "Tagore",
+   "notes": [
+    {
+     "when": "Children playing outdoors and using their imagination",
+     "line": "A child writes his name on paper boats and hopes that someone far away will find them.",
+     "show": "paper boats"
+    }
+   ]
+  },
+  {
+   "title": "On My First Son",
+   "poet": "Jonson",
+   "notes": [
+    {
+     "when": "Parents mourn the death of their child",
+     "line": "Jonson was a famous writer. He calls his son the best thing he ever made.",
+     "show": "best piece of poetry"
+    }
+   ]
+  },
+  {
+   "title": "Piano",
+   "poet": "Lawrence",
+   "notes": [
+    {
+     "when": "A song that brings back memories of childhood",
+     "line": "One song, and he's a small child again, sitting under the piano while his mother plays.",
+     "show": "under the piano"
+    }
+   ]
+  },
+  {
+   "title": "How Do I Love Thee?",
+   "poet": "Browning",
+   "notes": [
+    {
+     "when": "A couple celebrate their engagement or wedding",
+     "line": "She sets out to count the ways she loves him, and there turn out to be a lot.",
+     "show": "Let me count the ways"
+    }
+   ]
+  },
+  {
+   "title": "When You Are Old",
+   "poet": "Yeats",
+   "notes": [
+    {
+     "when": "A love that lasts into old age",
+     "line": "Plenty of people loved her looks, he says. One of them loved her restless soul.",
+     "show": "pilgrim soul"
+    }
+   ]
+  },
+  {
+   "title": "Ulysses",
+   "poet": "Tennyson",
+   "notes": [
+    {
+     "when": "A veteran star or leader refuses to retire and returns for one more challenge",
+     "line": "He's old, he's home and he's bored. So he calls the old crew back together.",
+     "show": "Tho' much is taken"
+    },
+    {
+     "when": "Explorers set out on a daring new voyage",
+     "line": "An old sailor looks at the horizon and can't leave it alone.",
+     "show": "To strive, to seek"
+    }
+   ]
+  },
+  {
+   "title": "Mr. Flood's Party",
+   "poet": "Robinson",
+   "notes": [
+    {
+     "when": "Older people living alone and feeling lonely",
+     "line": "His friends are all gone, so old Mr. Flood throws a party and invites himself.",
+     "show": "two moons"
+    }
+   ]
+  },
+  {
+   "title": "Lucinda Matlock",
+   "poet": "Masters",
+   "notes": [
+    {
+     "when": "A long and full life remembered at a great age",
+     "line": "Ninety-six years, twelve children, and no patience with anyone who's tired of living.",
+     "show": "It takes life to love Life"
+    }
+   ]
+  },
+  {
+   "title": "Frost at Midnight",
+   "poet": "Coleridge",
+   "notes": [
+    {
+     "when": "A new parent awake at night with a sleeping baby",
+     "line": "Everyone's asleep but him. He sits by the cradle and wishes his baby a better childhood than his.",
+     "show": "Dear Babe"
+    },
+    {
+     "when": "A silent, frosty winter night",
+     "line": "The frost is hard at work, and it doesn't make a sound.",
+     "show": "secret ministry"
+    }
+   ]
+  },
+  {
+   "title": "Dirge Without Music",
+   "poet": "Millay",
+   "notes": [
+    {
+     "when": "Tributes pour in after the death of a much-loved person",
+     "line": "Millay knows that people die. She just won't say that it's all right.",
+     "show": "I am not resigned"
+    }
+   ]
+  },
+  {
+   "title": "Remember",
+   "poet": "Rossetti",
+   "notes": [
+    {
+     "when": "Saying goodbye to someone who is dying",
+     "line": "Remember me, she says. Then, kindly: if you forget for a while, don't grieve.",
+     "show": "Better by far"
+    }
+   ]
+  },
+  {
+   "title": "Carmen 101: At a Brother's Grave (tr. Aubrey Beardsley)",
+   "poet": "Catullus",
+   "notes": [
+    {
+     "when": "Someone mourns a brother or sister",
+     "line": "He has travelled a long way to say goodbye to his brother, and there's no one to answer.",
+     "show": "hail and farewell"
+    }
+   ]
+  },
+  {
+   "title": "On His Blindness",
+   "poet": "Milton",
+   "notes": [
+    {
+     "when": "Disabled or ill people feel they can no longer contribute",
+     "line": "Milton worries that he's no use any more. The answer he hears is that waiting counts too.",
+     "show": "stand and wait"
+    }
+   ]
+  },
+  {
+   "title": "A Litany in Time of Plague",
+   "poet": "Nashe",
+   "notes": [
+    {
+     "when": "A deadly epidemic that money and medicine cannot stop",
+     "line": "Gold can't buy health, he says, and the doctors are falling ill as well.",
+     "show": "Gold cannot buy you health"
+    }
+   ]
+  },
+  {
+   "title": "No Coward Soul Is Mine",
+   "poet": "Brontë",
+   "notes": [
+    {
+     "when": "Someone faces illness or danger with courage and faith",
+     "line": "She looks straight at death and says there isn't room for it.",
+     "show": "not room for Death"
+    }
+   ]
+  },
+  {
+   "title": "The Land of Counterpane",
+   "poet": "Stevenson",
+   "notes": [
+    {
+     "when": "A sick child in bed or in hospital",
+     "line": "Ill in bed, he turns the blankets into hills and marches his toy soldiers over them.",
+     "show": "pleasant land of counterpane"
+    }
+   ]
+  },
+  {
+   "title": "Learning to Read",
+   "poet": "Harper",
+   "notes": [
+    {
+     "when": "Adults learn to read late in life",
+     "line": "People told her she was too old to learn. She was nearly sixty, and in a hurry.",
+     "show": "rising sixty"
+    },
+    {
+     "when": "People fight for the right to education and books",
+     "line": "Someone went to a lot of trouble to keep her from reading. That told her what it was worth.",
+     "show": "Book learning"
+    }
+   ]
+  },
+  {
+   "title": "We Wear the Mask",
+   "poet": "Dunbar",
+   "notes": [
+    {
+     "when": "Black people hide their pain behind a smile to cope with racism",
+     "line": "The smile is the mask. Dunbar tells you what it costs to keep it on.",
+     "show": "mask that grins"
+    }
+   ]
+  },
+  {
+   "title": "America",
+   "poet": "McKay",
+   "notes": [
+    {
+     "when": "Loving a country that treats you unjustly",
+     "line": "America feeds him bitterness, he says, and he loves the place all the same.",
+     "show": "bread of bitterness"
+    }
+   ]
+  },
+  {
+   "title": "Lift Every Voice and Sing",
+   "poet": "Johnson",
+   "notes": [
+    {
+     "when": "Anniversaries and celebrations of Black history and civil rights",
+     "line": "It looks back down a stony road without flinching, then turns to face the sun.",
+     "show": "Stony the road"
+    }
+   ]
+  },
+  {
+   "title": "Yet Do I Marvel",
+   "poet": "Cullen",
+   "notes": [
+    {
+     "when": "A Black artist or writer succeeds in spite of prejudice",
+     "line": "He can accept most of God's puzzles. The last line is the one that still amazes him.",
+     "show": "To make a poet black"
+    }
+   ]
+  },
+  {
+   "title": "Evolution",
+   "poet": "Miller",
+   "notes": [
+    {
+     "when": "Opponents of women's rights slowly change their minds",
+     "line": "Every year Mr. Jones changes his mind about votes for women, and every year he forgets he did.",
+     "show": "always been a suffragist"
+    }
+   ]
+  },
+  {
+   "title": "Let No Charitable Hope",
+   "poet": "Wylie",
+   "notes": [
+    {
+     "when": "A woman makes her own way in a hard world",
+     "line": "The years come at her in frightening masks. She isn't afraid of any of them.",
+     "show": "escaped my smile"
+    }
+   ]
+  },
+  {
+   "title": "The Ballad of Reading Gaol, Part V",
+   "poet": "Wilde",
+   "notes": [
+    {
+     "when": "Harsh conditions inside prisons and calls for reform",
+     "line": "Wilde had been a prisoner himself. A day inside, he says, is as long as a year.",
+     "show": "day is like a year"
+    }
+   ]
+  },
+  {
+   "title": "In an Artist's Studio",
+   "poet": "Rossetti",
+   "notes": [
+    {
+     "when": "Women treated as muses or models by male artists",
+     "line": "It's the same woman on every canvas. He paints her as he dreams of her, not as she is.",
+     "show": "Not as she is"
+    }
+   ]
+  },
+  {
+   "title": "Kubla Khan",
+   "poet": "Coleridge",
+   "notes": [
+    {
+     "when": "A ruler orders a lavish palace or a vast building project",
+     "line": "The ruler gives an order and up goes a pleasure dome. Underneath, the river keeps roaring.",
+     "show": "stately pleasure"
+    },
+    {
+     "when": "Visionary artists and the power of imagination",
+     "line": "He once had a vision so clear, he says, that he could rebuild that palace out of music.",
+     "show": "dome in air"
+    }
+   ]
+  },
+  {
+   "title": "The Ballad of Dead Ladies (tr. D. G. Rossetti)",
+   "poet": "Villon",
+   "notes": [
+    {
+     "when": "Famous stars of the past who are now forgotten",
+     "line": "Villon asks where all the famous beauties went. His answer: where did last year's snow go?",
+     "show": "snows of"
+    }
+   ]
+  },
+  {
+   "title": "The Arrow and the Song",
+   "poet": "Longfellow",
+   "notes": [
+    {
+     "when": "Words or music that reach people long after they were first shared",
+     "line": "He sang a song and lost track of it. Years later he found it, whole, in a friend's heart.",
+     "show": "heart of a friend"
+    },
+    {
+     "when": "An overlooked artist or writer is recognised long after the work was made",
+     "line": "He sang a song and lost track of it. Years later he found it, whole, in a friend's heart.",
+     "show": "heart of a friend"
+    }
+   ]
+  },
+  {
+   "title": "From the Rubáiyát: seven verses (tr. Edward FitzGerald)",
+   "poet": "Khayyam",
+   "notes": [
+    {
+     "when": "Decisions that cannot be undone and regrets about the past",
+     "line": "The finger writes and moves on. All the tears in the world won't rub out a word.",
+     "show": "Moving Finger"
+    },
+    {
+     "when": "Enjoying simple pleasures because life is short",
+     "line": "Bread, wine, a book and good company under a tree. He can't think what else he'd need.",
+     "show": "Loaf of Bread"
+    },
+    {
+     "when": "Good food, wine and dinner with friends",
+     "line": "Bread, wine, a book and good company under a tree. He can't think what else he'd need.",
+     "show": "Loaf of Bread"
+    }
+   ]
+  },
+  {
+   "title": "The Song of the Reed (tr. E. H. Whinfield)",
+   "poet": "Rumi",
+   "notes": [
+    {
+     "when": "Music that expresses exile and longing for home",
+     "line": "The flute was cut from a reed bed. It sounds sad, Rumi says, because it wants to go home.",
+     "show": "yearning for my home"
+    },
+    {
+     "when": "People forced into exile far from their homeland",
+     "line": "The flute was cut from a reed bed. It sounds sad, Rumi says, because it wants to go home.",
+     "show": "yearning for my home"
+    }
+   ]
+  },
+  {
+   "title": "Ballad of the Moon Moon",
+   "poet": "Lorca",
+   "onlyFor": [
+    "child-loss"
+   ],
+   "notes": [
+    {
+     "when": "A whole community grieves for a lost child",
+     "line": "The moon comes down to a forge and leads a small boy away across the sky."
+    }
+   ]
+  },
+  {
+   "title": "Of the Dark Doves",
+   "poet": "Lorca",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Someone thinks calmly about their own death",
+     "line": "He asks the sun and the moon where his grave is. They answer in riddles."
+    }
+   ]
+  },
+  {
+   "title": "Saturday Paseo: Adelina",
+   "poet": "Lorca",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A summer flirtation in a hot southern city",
+     "line": "There's no love in Sevilla, he insists, while asking to share her parasol."
+    }
+   ]
+  },
+  {
+   "title": "Little Viennese Waltz",
+   "poet": "Lorca",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A last dance and a farewell in a grand old European city",
+     "line": "It sounds like a pretty waltz until you listen to the words."
+    }
+   ]
+  },
+  {
+   "title": "Portrait Of A Lady",
+   "poet": "Eliot",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "An awkward friendship in which one person wants more than the other",
+     "line": "She offers tea and friendship. He can't wait to get away, and can't stop feeling guilty."
+    }
+   ]
+  },
+  {
+   "title": "The Hippopotamus",
+   "poet": "Eliot",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A wealthy church that has lost touch with ordinary people",
+     "line": "The hippo is clumsy and slow. He still gets to heaven before the Church does."
+    }
+   ]
+  },
+  {
+   "title": "The Boston Evening Transcript",
+   "poet": "Eliot",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Newspaper readers and the daily habit of following the news",
+     "line": "The evening paper arrives. For some people the night is just beginning. Others have the paper."
+    }
+   ]
+  },
+  {
+   "title": "Eyes That Last I Saw In Tears",
+   "poet": "Eliot",
+   "notes": [
+    {
+     "when": "The pain of separation from someone you loved",
+     "line": "He can still picture her eyes. He can't see the tears any more, and that's what hurts."
+    }
+   ]
+  },
+  {
+   "title": "Mr. Eliot's Sunday Morning Service",
+   "poet": "Eliot",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Clergy and scholars absorbed in obscure religious disputes",
+     "line": "The scholars argue about God. Meanwhile Sweeney is in the bath."
+    }
+   ]
+  },
+  {
+   "title": "Sonnet 30: \"When to the sessions of sweet silent thought\"",
+   "poet": "Shakespeare",
+   "notes": [
+    {
+     "when": "Remembering old friends and past losses",
+     "line": "He sits counting up everything he's lost. Then he thinks of one friend, and stops counting.",
+     "show": "All losses are restored"
+    }
+   ]
+  },
+  {
+   "title": "From Venus and Adonis (two passages)",
+   "poet": "Shakespeare",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Spirited horses, stallions and wild riding",
+     "line": "A horse catches sight of a mare, snaps his rein and is gone.",
+     "show": "Breaketh his rein"
+    }
+   ]
+  },
+  {
+   "title": "Tell Me Where Is Fancy Bred",
+   "poet": "Shakespeare",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Instant attraction, dating and short-lived crushes",
+     "line": "A crush starts in the eyes, says Shakespeare, and doesn't usually get much further.",
+     "show": "engender'd in the eyes"
+    }
+   ]
+  },
+  {
+   "title": "Sonnet 111: \"O, for my sake do you with Fortune chide...\"",
+   "poet": "Shakespeare",
+   "notes": [
+    {
+     "when": "A public figure whose reputation is damaged by the work they do",
+     "line": "Working in public has left its mark on him, he says, like dye on a dyer's hand.",
+     "show": "dyer's hand"
+    }
+   ]
+  },
+  {
+   "title": "Silvia",
+   "poet": "Shakespeare",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A woman admired and praised by everybody",
+     "line": "Everyone's in love with Silvia. The song also asks a better question: is she kind?",
+     "show": "Is she kind"
+    }
+   ]
+  },
+  {
+   "title": "Color - Caste - Denomination",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "Prejudice based on race, class or religion",
+     "line": "Race, rank, religion: death, says Dickinson, has never noticed any of them.",
+     "show": "Democratic fingers"
+    }
+   ]
+  },
+  {
+   "title": "A Man may make a Remark",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "A careless comment sets off a furious public row",
+     "line": "One quiet remark can be the spark, she warns. The gunpowder was already there.",
+     "show": "Fuse unto a Spark"
+    },
+    {
+     "when": "Diplomats choose their words carefully to avoid a conflict",
+     "line": "“Let us discourse with care,” she says. She knew how easily a word can start a fire.",
+     "show": "Fuse unto a Spark"
+    }
+   ]
+  },
+  {
+   "title": "A Drop fell on the Apple Tree",
+   "poet": "Dickinson",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Welcome rain falls after a long dry spell",
+     "line": "A few drops of rain, and the whole garden starts celebrating.",
+     "show": "Gables laugh"
+    }
+   ]
+  },
+  {
+   "title": "Because I could not stop for Death",
+   "poet": "Dickinson",
+   "notes": [
+    {
+     "when": "Reflections on the end of a life",
+     "line": "Death stops for her kindly, and they drive slowly past everything she knew.",
+     "show": "He kindly stopped for me"
+    }
+   ]
+  },
+  {
+   "title": "The Soul selects her own Society",
+   "poet": "Dickinson",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Someone who prefers a small circle of friends to crowds and fame",
+     "line": "The soul chooses its company and shuts the door. Even an emperor can't get in.",
+     "show": "Emperor"
+    }
+   ]
+  },
+  {
+   "title": "Bright Be The Place Of Thy Soul!",
+   "poet": "Byron",
+   "notes": [
+    {
+     "when": "Tributes and an obituary for a person who was much loved",
+     "line": "Byron doesn't want any gloom at this grave. He asks for flowers and an evergreen.",
+     "show": "Young flowers"
+    }
+   ]
+  },
+  {
+   "title": "Dear Doctor, I have Read your Play",
+   "poet": "Byron",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A new play, film or book gets a bad review",
+     "line": "A publisher turns down a play, and somehow every compliment makes it worse.",
+     "show": "Which is a good one in its way"
+    },
+    {
+     "when": "An author struggles to get published or a script is turned down",
+     "line": "A publisher says no to a play in the longest, politest and least helpful way he can.",
+     "show": "Which is a good one in its way"
+    }
+   ]
+  },
+  {
+   "title": "Love's Last Adieu",
+   "poet": "Byron",
+   "notes": [
+    {
+     "when": "A couple announce their separation or divorce",
+     "line": "Every great love ends in a goodbye, says Byron, one way or another.",
+     "show": "death disunite us"
+    }
+   ]
+  },
+  {
+   "title": "Lines Addressed To A Young Lady",
+   "poet": "Byron",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Someone narrowly escapes serious injury in a freak accident",
+     "line": "The shot only just missed her. He begs her to choose his punishment.",
+     "show": "nearly fatal hour"
+    }
+   ]
+  },
+  {
+   "title": "The Eve Of Waterloo",
+   "poet": "Byron",
+   "notes": [
+    {
+     "when": "A celebration is interrupted by sudden danger",
+     "line": "The ball is in full swing. Then, under the music, someone hears the guns.",
+     "show": "hush! hark!"
+    },
+    {
+     "when": "War breaks out and soldiers say goodbye to their families",
+     "line": "One minute they're dancing. The next, they're saying goodbye.",
+     "show": "hurrying to and fro"
+    }
+   ]
+  },
+  {
+   "title": "Ozymandias",
+   "poet": "Shelley",
+   "notes": [
+    {
+     "when": "A powerful ruler builds monuments to himself",
+     "line": "“Look on my works,” says the king. There's nothing left to look at but sand.",
+     "show": "Look on my"
+    },
+    {
+     "when": "Archaeologists uncover ruins of a lost civilisation",
+     "line": "A broken statue in the desert still thinks it's in charge.",
+     "show": "Look on my"
+    },
+    {
+     "when": "A once-powerful leader loses power or steps down",
+     "line": "“Look on my works,” says the king. There's nothing left to look at but sand.",
+     "show": "Look on my"
+    }
+   ]
+  },
+  {
+   "title": "Ode to the West Wind",
+   "poet": "Shelley",
+   "notes": [
+    {
+     "when": "Storms and strong autumn winds",
+     "line": "Most of us hide from a storm. Shelley asks this one to pick him up.",
+     "show": "lift me as a wave"
+    },
+    {
+     "when": "Hope for change at the end of a hard time",
+     "line": "If winter comes, he asks, can spring be far behind?",
+     "show": "Spring be far behind"
+    }
+   ]
+  },
+  {
+   "title": "London",
+   "poet": "Blake",
+   "notes": [
+    {
+     "when": "Poverty, homelessness and misery on city streets",
+     "line": "Blake walks through London and sees the same worn-out look on every face.",
+     "show": "Marks of weakness"
+    }
+   ]
+  },
+  {
+   "title": "The Tyger",
+   "poet": "Blake",
+   "notes": [
+    {
+     "when": "Tigers, big cats and other fearsome predators",
+     "line": "Blake stares at the tiger and asks who would dare to make such a thing.",
+     "show": "fearful symmetry"
+    },
+    {
+     "when": "Inventors or scientists alarmed by the power of what they have created",
+     "line": "What sort of maker, Blake asks, could look at this and be pleased with it?",
+     "show": "Did he smile"
+    }
+   ]
+  },
+  {
+   "title": "The Chimney Sweeper",
+   "poet": "Blake",
+   "notes": [
+    {
+     "when": "Children exploited as cheap labour or let down by the adults in charge",
+     "line": "A child is crying in the snow. His parents are at church, feeling fine about it.",
+     "show": "done me no injury"
+    }
+   ]
+  },
+  {
+   "title": "The Destruction of Sennacherib",
+   "poet": "Byron",
+   "notes": [
+    {
+     "when": "A mighty army or powerful team is suddenly and completely defeated",
+     "line": "They arrive like a wolf among sheep. By morning there's nobody left to fight.",
+     "show": "wolf on the fold"
+    },
+    {
+     "when": "A powerful army launches an attack on another country",
+     "line": "They arrive like a wolf among sheep, all purple and gold. By morning they're gone.",
+     "show": "wolf on the fold"
+    }
+   ]
+  },
+  {
+   "title": "Darkness",
+   "poet": "Byron",
+   "notes": [
+    {
+     "when": "Predictions of climate catastrophe and the end of the world",
+     "line": "The sun goes out. What finishes people off is how they treat each other.",
+     "show": "blazing homes"
+    },
+    {
+     "when": "Countries fight over scarce food, fuel or water",
+     "line": "When the food runs out, the two sides do find one thing in common. It isn't enough.",
+     "show": "two of an enormous city"
+    }
+   ]
+  },
+  {
+   "title": "The Cry Of The Children",
+   "poet": "Browning",
+   "notes": [
+    {
+     "when": "Children who are suffering, working or going hungry",
+     "line": "The children are crying, and she asks a whole country how long it can stand there.",
+     "show": "O cruel nation"
+    }
+   ]
+  },
+  {
+   "title": "I Wandered Lonely As A Cloud",
+   "poet": "Wordsworth",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Spring flowers, gardens and the joy of nature",
+     "line": "He thinks nothing much of the daffodils at the time. Later, on the sofa, they come back.",
+     "show": "inward eye"
+    }
+   ]
+  },
+  {
+   "title": "To Autumn",
+   "poet": "Keats",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Harvest time and the beauty of autumn",
+     "line": "Keats doesn't wish it were still summer. He likes autumn full, warm and a little sleepy.",
+     "show": "mellow fruitfulness"
+    },
+    {
+     "when": "Migrating birds and birdsong as the seasons turn",
+     "line": "Never mind the songs of spring, Keats tells autumn. You have your own.",
+     "show": "Where are the songs of Spring"
+    }
+   ]
+  },
+  {
+   "title": "Ode On A Grecian Urn",
+   "poet": "Keats",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Ancient pottery, sculpture and treasures in a museum",
+     "line": "The lovers on this vase will never grow old. They'll never get to kiss, either.",
+     "show": "never canst thou kiss"
+    }
+   ]
+  },
+  {
+   "title": "On First Looking Into Chapman's Homer",
+   "poet": "Keats",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Discovering a great book, writer or work of art for the first time",
+     "line": "He opens a book and feels like an astronomer who's just found a new planet.",
+     "show": "new planet swims"
+    },
+    {
+     "when": "Astronomers or explorers discover something never seen before",
+     "line": "A new planet swims into view. Keats says that's how a great book feels.",
+     "show": "new planet swims"
+    }
+   ]
+  },
+  {
+   "title": "The Raven",
+   "poet": "Poe",
+   "notes": [
+    {
+     "when": "Someone who cannot stop grieving for a lost love",
+     "line": "He keeps asking the bird questions, though he already knows the one word it says.",
+     "show": "Nevermore"
+    },
+    {
+     "when": "Horror films, ghost stories and gothic tales",
+     "line": "A dark room, a tapping at the door, and a visitor who isn't going to leave.",
+     "show": "chamber door"
+    }
+   ]
+  },
+  {
+   "title": "Annabel Lee",
+   "poet": "Poe",
+   "notes": [
+    {
+     "when": "A young husband or wife mourns the death of a partner",
+     "line": "They were very young. He still won't accept that anything could part them.",
+     "show": "dissever"
+    }
+   ]
+  },
+  {
+   "title": "A Psalm of Life",
+   "poet": "Longfellow",
+   "notes": [
+    {
+     "when": "Advice on living boldly and making a difference",
+     "line": "Longfellow's advice is to get up and get on with it. Someone may follow your footprints.",
+     "show": "Footprints"
+    }
+   ]
+  },
+  {
+   "title": "The Soldier",
+   "poet": "Brooke",
+   "neverFor": [
+    "video-games"
+   ],
+   "onlyFor": [
+    "war"
+   ],
+   "notes": [
+    {
+     "when": "Fallen soldiers remembered or buried far from home",
+     "line": "If he dies abroad, he says, that patch of ground will always be England.",
+     "show": "foreign field"
+    }
+   ]
+  },
+  {
+   "title": "Do not weep, maiden, for war is kind",
+   "poet": "Crane",
+   "neverFor": [
+    "video-games"
+   ],
+   "onlyFor": [
+    "war"
+   ],
+   "notes": [
+    {
+     "when": "Families bereaved by war",
+     "line": "“War is kind,” he keeps telling the widow and the child. He means the opposite.",
+     "show": "War is kind"
+    },
+    {
+     "when": "Bombing and air strikes kill civilians",
+     "line": "“War is kind,” he keeps saying, over and over. He means the opposite.",
+     "show": "War is kind"
+    }
+   ]
+  },
+  {
+   "title": "The Song of the Shirt",
+   "poet": "Hood",
+   "notes": [
+    {
+     "when": "Garment workers paid almost nothing to make cheap clothes",
+     "line": "Bread is dear, she sings as she sews, and flesh and blood is cheap.",
+     "show": "flesh and blood so cheap"
+    }
+   ]
+  },
+  {
+   "title": "To a Locomotive in Winter.",
+   "poet": "Whitman",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Steam trains and powerful old engines",
+     "line": "Whitman looks at a steam engine in the snow and sees something beautiful.",
+     "show": "Fierce-throated beauty"
+    }
+   ]
+  },
+  {
+   "title": "O Me! O Life!",
+   "poet": "Whitman",
+   "notes": [
+    {
+     "when": "People question the point of life",
+     "line": "What good is any of it? His answer is short: you're here, and you can add a verse.",
+     "show": "contribute a verse"
+    }
+   ]
+  },
+  {
+   "title": "The Revenge - A Ballad of the Fleet",
+   "poet": "Tennyson",
+   "notes": [
+    {
+     "when": "A small force resists a much bigger enemy",
+     "line": "One ship against fifty-three. The captain is asked to be sensible, and declines.",
+     "show": "fifty-three"
+    }
+   ]
+  },
+  {
+   "title": "Of Old Sat Freedom on the Heights",
+   "poet": "Tennyson",
+   "notes": [
+    {
+     "when": "Defending democracy and liberty against extremists",
+     "line": "Tennyson's Freedom is calm and patient, and has no time for extremes.",
+     "show": "falsehood of extremes"
+    }
+   ]
+  },
+  {
+   "title": "A Birthday",
+   "poet": "Rossetti",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "The joy of falling in love",
+     "line": "It isn't really about a birthday. It's about the day love turned up.",
+     "show": "singing bird"
+    }
+   ]
+  },
+  {
+   "title": "A Red, Red Rose",
+   "poet": "Burns",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Romance, roses and promises of everlasting love",
+     "line": "He'll love her till the seas run dry, he says. Then he says goodbye.",
+     "show": "seas gang dry"
+    }
+   ]
+  },
+  {
+   "title": "Sympathy",
+   "poet": "Dunbar",
+   "notes": [
+    {
+     "when": "People or animals held captive and longing to get out",
+     "line": "The caged bird isn't singing because it's happy. Dunbar hears a prayer.",
+     "show": "caged bird sings"
+    }
+   ]
+  },
+  {
+   "title": "Madam Life's a Piece in Bloom",
+   "poet": "Henley",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Murder mysteries and crime thrillers",
+     "line": "Life rents the room, Henley says, and Death is the ruffian waiting on the stairs.",
+     "show": "ruffian on the stair"
+    }
+   ]
+  },
+  {
+   "title": "Success",
+   "poet": "Lazarus",
+   "notes": [
+    {
+     "when": "A champion celebrates a hard-won victory",
+     "line": "Enough about defeat, she says. She wants to cheer for the one who kept going and won.",
+     "show": "persisted and achieved"
+    }
+   ]
+  },
+  {
+   "title": "Disabled",
+   "poet": "Owen",
+   "neverFor": [
+    "video-games",
+    "disability"
+   ],
+   "onlyFor": [
+    "war",
+    "sport-injury"
+   ],
+   "notes": [
+    {
+     "when": "Young athletes left badly injured after being cheered as heroes",
+     "line": "They cheered him once. Now he waits for someone to come and put him to bed.",
+     "show": "Why don't they come"
+    },
+    {
+     "when": "Wounded veterans neglected after coming home from war",
+     "line": "They cheered him off to war. Now he waits for someone to come and put him to bed.",
+     "show": "Why don't they come"
+    }
+   ]
+  },
+  {
+   "title": "To a Waterfowl",
+   "poet": "Bryant",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A migrating bird on a long and lonely journey",
+     "line": "One bird, miles from anywhere, and it knows exactly where it's going.",
+     "show": "Lone wandering"
+    }
+   ]
+  },
+  {
+   "title": "Fragment 31 (tr. J. A. Symonds)",
+   "poet": "of Lesbos",
+   "notes": [
+    {
+     "when": "Overwhelming desire and jealousy",
+     "line": "She sees the two of them sitting together, and her voice simply stops working.",
+     "show": "voice hushed"
+    }
+   ]
+  },
+  {
+   "title": "Fragment 1: Ode to Aphrodite (tr. J. A. Symonds)",
+   "poet": "of Lesbos",
+   "notes": [
+    {
+     "when": "Someone in love who is not loved back",
+     "line": "Sappho calls on the goddess of love for help. The goddess has clearly been here before.",
+     "show": "hath wronged thee"
+    }
+   ]
+  },
+  {
+   "title": "Arraignment of the Men (tr. P. H. Goldsmith)",
+   "poet": "de la Cruz",
+   "notes": [
+    {
+     "when": "Men blame women for what men themselves have done",
+     "line": "Men blame women, she says, for exactly the things men talked them into.",
+     "show": "prime cause"
+    },
+    {
+     "when": "Double standards, sexism and the fight for equal treatment of women",
+     "line": "If she says no, she's cold. If she says yes, she's worse. She noticed the trick.",
+     "show": "wanton for her"
+    }
+   ]
+  },
+  {
+   "title": "On Being Brought from Africa to America",
+   "poet": "Wheatley",
+   "notes": [
+    {
+     "when": "Black Christians, slavery and prejudice",
+     "line": "In eight lines, she reminds people who sneer at her colour that heaven is open to her too.",
+     "show": "scornful eye"
+    }
+   ]
+  },
+  {
+   "title": "To the University of Cambridge, in New-England",
+   "poet": "Wheatley",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "University students urged to make the most of their education",
+     "line": "You get to study the stars, she tells the students. Don't waste it.",
+     "show": "scan the heights"
+    }
+   ]
+  },
+  {
+   "title": "Passion",
+   "poet": "Brontë",
+   "notes": [
+    {
+     "when": "A lover who would risk everything for one person",
+     "line": "One kind glance, says this lover, would be worth a battle.",
+     "show": "One kind glance"
+    }
+   ]
+  },
+  {
+   "title": "Phenomenal Woman",
+   "poet": "Angelou",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Women proud and confident in their own bodies",
+     "line": "She walks into a room and everyone notices, and she isn't surprised."
+    }
+   ]
+  },
+  {
+   "title": "Metaphors",
+   "poet": "Plath",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Expecting a baby",
+     "line": "It's a riddle in nine lines, and the answer is that she's pregnant."
+    }
+   ]
+  },
+  {
+   "title": "Uses of the Erotic",
+   "poet": "Lorde",
+   "notes": [
+    {
+     "when": "Women reclaim their own power and feelings",
+     "line": "Lorde says deep feeling is a kind of power, which is why people are taught to distrust it."
+    }
+   ]
+  },
+  {
+   "title": "She Had Some Horses",
+   "poet": "Harjo",
+   "notes": [
+    {
+     "when": "The many different sides of one person's identity",
+     "line": "Her horses are sand, blood, water and sky. She claims all of them."
+    }
+   ]
+  },
+  {
+   "title": "From Metamorphoses: The Creation (tr. Dryden)",
+   "poet": "Publius Ovidius Naso",
+   "notes": [
+    {
+     "when": "How the universe, the planets and the Earth began",
+     "line": "Before land or sea or sky, says Ovid, there was one enormous muddle.",
+     "show": "Chaos nam'd"
+    }
+   ]
+  },
+  {
+   "title": "Drinking Alone in the Moonlight (tr. Ayscough & Lowell)",
+   "poet": "Bai",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Spending an evening alone and enjoying your own company",
+     "line": "He's drinking alone, so he invites the moon and his shadow. Now there are three of them.",
+     "show": "makes us three"
+    }
+   ]
+  },
+  {
+   "title": "The Perils of the Shu Road (tr. Ayscough & Lowell)",
+   "poet": "Bai",
+   "notes": [
+    {
+     "when": "A dangerous mountain road, climb or expedition",
+     "line": "Even the geese can't get over this pass. The road goes that way anyway.",
+     "show": "Yellow geese"
+    }
+   ]
+  },
+  {
+   "title": "Inferno, Canto 1: opening (tr. Henry Cary)",
+   "poet": "Alighieri",
+   "notes": [
+    {
+     "when": "Feeling lost or stuck in the middle of life",
+     "line": "Halfway through his life, he looks up and finds he's in a dark wood with no path.",
+     "show": "midway of this our mortal life"
+    }
+   ]
+  },
+  {
+   "title": "To Every Heart, from Vita Nuova (tr. Rossetti)",
+   "poet": "Alighieri",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A strange and unsettling dream",
+     "line": "He's had a strange dream about love, and he'd like his friends to tell him what it means.",
+     "show": "true interpretation"
+    }
+   ]
+  },
+  {
+   "title": "Sonnet 292 (tr. T. W. Higginson)",
+   "poet": "Petrarch",
+   "notes": [
+    {
+     "when": "Grief for a lover who has died",
+     "line": "She's gone, and his songs have gone with her.",
+     "show": "my sad harp"
+    }
+   ]
+  },
+  {
+   "title": "A Valediction: Forbidding Mourning",
+   "poet": "Donne",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Couples kept apart by distance or a long journey",
+     "line": "Two lovers are like a pair of compasses, says Donne. One travels, the other leans after it.",
+     "show": "twin compasses"
+    }
+   ]
+  },
+  {
+   "title": "No Man Is an Island (from Meditation 17)",
+   "poet": "Donne",
+   "notes": [
+    {
+     "when": "Countries that depend on each other debate cooperation or breaking away",
+     "line": "If one clod of earth washes away, Donne says, all of Europe is smaller for it.",
+     "show": "Europe is the less"
+    },
+    {
+     "when": "Many people are killed in a disaster far away",
+     "line": "Anyone's death makes me smaller, says Donne, because I'm part of the same whole.",
+     "show": "diminishes me"
+    }
+   ]
+  },
+  {
+   "title": "The Old Pond (tr. Lafcadio Hearn)",
+   "poet": "Bashō",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Ponds, frogs and quiet moments in nature",
+     "line": "An old pond, frogs, a splash. That's the whole poem, and it's enough.",
+     "show": "sound of water"
+    }
+   ]
+  },
+  {
+   "title": "The Erl-King (tr. E. A. Bowring)",
+   "poet": "Goethe",
+   "notes": [
+    {
+     "when": "A child's warnings are ignored by the adults",
+     "line": "The boy keeps saying what he sees. His father keeps explaining it away.",
+     "show": "My father, my father"
+    }
+   ]
+  },
+  {
+   "title": "Wanderer's Night-Song (tr. Longfellow)",
+   "poet": "Goethe",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A calm evening and the need for rest",
+     "line": "The hills go quiet, then the trees. Soon, he says, you'll rest too.",
+     "show": "Thou too shalt rest"
+    }
+   ]
+  },
+  {
+   "title": "Beauty (tr. F. P. Sturm)",
+   "poet": "Baudelaire",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Cold, perfect beauty in sculpture, art or fashion",
+     "line": "Beauty speaks for herself here. She never smiles, she never weeps, and she knows it works.",
+     "show": "smile not ever"
+    }
+   ]
+  },
+  {
+   "title": "Correspondences (tr. F. P. Sturm)",
+   "poet": "Baudelaire",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Perfume, colour and sound mixing together in art and the senses",
+     "line": "Scents, colours and sounds all talk to each other here, like echoes.",
+     "show": "Colour and sound and perfume"
+    }
+   ]
+  },
+  {
+   "title": "Two Homelands (opening)",
+   "poet": "Martí",
+   "onlyFor": [
+    "cuba"
+   ],
+   "notes": [
+    {
+     "when": "Cuba, its politics and its exiles",
+     "line": "Two lines, two homelands: Cuba, and the night.",
+     "show": "Cuba and the night"
+    }
+   ]
+  },
+  {
+   "title": "Love",
+   "poet": "Neruda",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A simple and wholehearted declaration of love",
+     "line": "He can't explain how or why he loves her. He says that's the point."
+    }
+   ]
+  },
+  {
+   "title": "Stop All the Clocks",
+   "poet": "Auden",
+   "notes": [
+    {
+     "when": "Mourners at the funeral of someone they loved",
+     "line": "He wants the whole world to stop, because his has."
+    }
+   ]
+  },
+  {
+   "title": "Digging",
+   "poet": "Heaney",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A son or daughter chooses a different path from their farming family",
+     "line": "He looks down at his father digging, and then at the pen in his own hand."
+    }
+   ]
+  },
+  {
+   "title": "Love After Love",
+   "poet": "Walcott",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Learning to like yourself again after a break-up",
+     "line": "One day, says Walcott, you'll open your own front door and be glad to see who's there."
+    }
+   ]
+  },
+  {
+   "title": "Identity Card",
+   "poet": "Darwish",
+   "onlyFor": [
+    "palestinians"
+   ],
+   "notes": [
+    {
+     "when": "Palestinians and Arabs questioned by officials and treated with suspicion",
+     "line": "An official wants his details. He gives them, one by one, and asks if they make him angry."
+    }
+   ]
+  },
+  {
+   "title": "The Owl and the Pussycat",
+   "poet": "Lear",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "An unlikely couple run away and get married",
+     "line": "An owl and a cat sail off, buy a ring from a pig, and get married. It goes very well.",
+     "show": "ring at the end of his nose"
+    }
+   ]
+  },
+  {
+   "title": "The Jumblies",
+   "poet": "Lear",
+   "neverFor": [
+    "harm",
+    "sea-deaths"
+   ],
+   "notes": [
+    {
+     "when": "Eccentric adventurers set off although everyone says it cannot be done",
+     "line": "Everyone tells them they'll drown. They go to sea in a sieve anyway.",
+     "show": "in a Sieve they went to sea"
+    }
+   ]
+  },
+  {
+   "title": "Jabberwocky",
+   "poet": "Carroll",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "New slang, invented words and playful language",
+     "line": "Half the words are made up, and you still know exactly what happened.",
+     "show": "slithy toves"
+    }
+   ]
+  },
+  {
+   "title": "The Walrus and the Carpenter",
+   "poet": "Carroll",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Smooth talkers betray the people who trusted them",
+     "line": "The oysters are invited out for a pleasant walk. Nobody mentions lunch.",
+     "show": "pleasant walk"
+    }
+   ]
+  },
+  {
+   "title": "Where the Sidewalk Ends",
+   "poet": "Silverstein",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Children need places to play away from traffic and smoke",
+     "line": "Past the smoke and the dark street, there's a better place. The children know the way."
+    }
+   ]
+  },
+  {
+   "title": "i carry your heart with me(i carry it in",
+   "poet": "cummings",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Two people deeply in love for life",
+     "line": "Wherever he goes, the person he loves comes too."
+    }
+   ]
+  },
+  {
+   "title": "Fog",
+   "poet": "Sandburg",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Fog and mist settle over a city or harbour",
+     "line": "The fog comes in like a cat, has a look at the harbour, and moves on."
+    }
+   ]
+  },
+  {
+   "title": "Incident of the French Camp",
+   "poet": "Browning",
+   "neverFor": [
+    "video-games"
+   ],
+   "onlyFor": [
+    "war"
+   ],
+   "notes": [
+    {
+     "when": "A young soldier dies bravely bringing news from the battlefield",
+     "line": "The boy brings Napoleon news of a victory, and is too proud to say how badly he's hurt.",
+     "show": "I'm killed, Sire"
+    }
+   ]
+  },
+  {
+   "title": "A Toccata of Galuppi's",
+   "poet": "Browning",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Glamorous parties and high society whose best days are over",
+     "line": "The music is all charm. Listen longer, and it asks where the dancers are now.",
+     "show": "Dust and ashes"
+    },
+    {
+     "when": "Classical composers, concerts and old music heard again",
+     "line": "He plays an old Venetian tune, and a whole vanished city comes back to dance.",
+     "show": "when I hear a master play"
+    }
+   ]
+  },
+  {
+   "title": "Rabbi Ben Ezra",
+   "poet": "Browning",
+   "notes": [
+    {
+     "when": "Growing older happily and looking forward to later life",
+     "line": "“The best is yet to be.” Youth, Browning says, only shows you half.",
+     "show": "Grow old along with me"
+    }
+   ]
+  },
+  {
+   "title": "Prospice",
+   "poet": "Browning",
+   "notes": [
+    {
+     "when": "Someone faces a terminal illness without fear",
+     "line": "He doesn't ask to be spared the last fight. He asks to see it.",
+     "show": "one fight more"
+    }
+   ]
+  },
+  {
+   "title": "Song of the Last Meeting",
+   "poet": "Akhmatova",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "The moment a relationship ends",
+     "line": "She's so shaken that she puts her left glove on her right hand."
+    }
+   ]
+  },
+  {
+   "title": "The Grey-Eyed King",
+   "poet": "Akhmatova",
+   "notes": [
+    {
+     "when": "A secret love affair comes to light after a death",
+     "line": "The king is dead. She says nothing, and goes to look into her daughter's grey eyes."
+    }
+   ]
+  },
+  {
+   "title": "Everything Is Plundered",
+   "poet": "Akhmatova",
+   "notes": [
+    {
+     "when": "People keep hoping in a country ruined by war or corruption",
+     "line": "Everything has been stolen or sold. So why, she asks, is there still light?"
+    }
+   ]
+  },
+  {
+   "title": "I Taught Myself to Live Simply",
+   "poet": "Akhmatova",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "A simple, quiet life close to nature",
+     "line": "A walk, a cat, a fire. She's teaching herself to be calm."
+    }
+   ]
+  },
+  {
+   "title": "You Will Hear Thunder",
+   "poet": "Akhmatova",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Looking back on a stormy love affair",
+     "line": "When you hear thunder, she tells him, you'll think of me."
+    }
+   ]
+  },
+  {
+   "title": "Meeting at Night",
+   "poet": "Browning",
+   "neverFor": [
+    "harm"
+   ],
+   "notes": [
+    {
+     "when": "Lovers who meet in secret",
+     "line": "A dark beach, a tap at the window, a match. Then two hearts, louder than their voices.",
+     "show": "each to each"
+    }
+   ]
+  }
+ ]
+}

@@ -54,6 +54,10 @@ const pairingSchema = new Schema(
     // rankPoemsByExcerpt in utils/poemMatching.js).
     matchScore: Number,
 
+    // How well the poem's notes fit the story (see closenessOf in
+    // utils/poemNotes.js). Absent on pairings made before poems had notes.
+    closeness: Number,
+
     // Snapshot of the specific excerpt that won the match (not just a line
     // range into the live poem) — kept immutable so a shared permalink can't
     // shift if the poem's text is ever hand-edited later. Absent on pairings

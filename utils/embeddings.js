@@ -28,10 +28,22 @@ async function embed(text) {
   return Array.from(output.data);
 }
 
+// Vectors on a loaded poem are Mongoose arrays, and reading those number by
+// number is several times slower than reading a plain array. Each one is copied
+// the first time it is compared; the copy goes when the poem does.
+const plainCopies = new WeakMap();
+function plainVector(vector) {
+  if (typeof vector?.toObject !== "function") return vector;
+  if (!plainCopies.has(vector)) plainCopies.set(vector, Array.from(vector));
+  return plainCopies.get(vector);
+}
+
 // Cosine similarity between two equal-length vectors.
 // Returns a value in [-1, 1] where 1 means "identical meaning", 0 means
 // "unrelated", and negative values mean "opposite meaning".
-function cosineSimilarity(vectorA, vectorB) {
+function cosineSimilarity(a, b) {
+  const vectorA = plainVector(a);
+  const vectorB = plainVector(b);
   if (
     !Array.isArray(vectorA) ||
     !Array.isArray(vectorB) ||

@@ -15,8 +15,10 @@
 //                      accuracy can improve while the top pick gets worse, so
 //                      neither number is sufficient alone.
 //
-// Ranking comes from rankCandidatesByInterest — the same function production
-// uses — so this cannot silently drift from what really runs.
+// Ranking comes from the same functions production uses, so this cannot silently
+// drift from what really runs: rankByNotes once poems have notes, else
+// rankCandidatesByInterest. The judgements were made on passages chosen by the
+// older matching, so with notes this is a safety check rather than a target.
 //
 // Usage: node scripts/evalLabeled.js [path/to/labelSet.json]
 
@@ -30,8 +32,11 @@ const Pairing = require("../models/Pairing.model");
 const {
   getPoemsWithExcerpts,
   rankCandidatesByInterest,
+  rankByNotes,
+  embedStory,
   buildArticleText,
 } = require("../utils/poemMatching");
+const { hasNotes, CLOSENESS_FLOOR } = require("../utils/poemNotes");
 
 const DEFAULT_LABEL_SET = path.join(__dirname, "..", "data", "labelSet.json");
 const RANK = { bad: 0, ok: 1, good: 2 };
@@ -50,10 +55,14 @@ async function main() {
 
   const poems = await getPoemsWithExcerpts();
   const poemsById = new Map(poems.map((p) => [String(p._id), p]));
+  const useNotes = poems.some(hasNotes);
+  console.log(useNotes ? "scoring: poem notes" : "scoring: interest");
 
   let pairsTotal = 0;
   let pairsCorrect = 0;
-  const topPickLabels = { good: 0, ok: 0, bad: 0, unlabelled: 0 };
+  // "not shown": the best judged poem is too far from the story, so readers
+  // would get a better poem from the full collection or none (notes only).
+  const topPickLabels = { good: 0, ok: 0, bad: 0, unlabelled: 0, "not shown": 0 };
   const inversions = [];
   let articlesScored = 0;
   let skipped = 0;
@@ -92,7 +101,27 @@ async function main() {
     }
     scored.sort((a, b) => b.score - a.score);
 
-    const ranked = rankCandidatesByInterest(text, pairing.section, scored);
+    let ranked = rankCandidatesByInterest(text, pairing.section, scored);
+    let shown = true;
+    if (useNotes) {
+      const picks = rankByNotes(
+        pairing,
+        await embedStory(pairing),
+        [...new Set(scored.map((c) => c.poem))],
+        { floor: -Infinity }
+      );
+      shown = picks.length > 0 && picks[0].closeness >= CLOSENESS_FLOOR;
+      const byNotes = picks.map((r) => String(r.poem._id));
+      // A poem its own rules now forbid here would never be shown, so it is
+      // left out, as candidates beyond the margin are above.
+      ranked = scored
+        .filter((c) => byNotes.includes(String(c.poem._id)))
+        .sort((a, b) => byNotes.indexOf(String(a.poem._id)) - byNotes.indexOf(String(b.poem._id)));
+      if (ranked.length === 0) {
+        skipped++;
+        continue;
+      }
+    }
     const position = new Map(
       ranked.map((r, i) => [`${r.poem._id}|${r.excerpt.startLine}`, i])
     );
@@ -136,7 +165,8 @@ async function main() {
       (c) => String(c.poem._id) === String(top.poem._id) &&
              c.excerpt.startLine === top.excerpt.startLine
     );
-    topPickLabels[topLabel && topLabel.label ? topLabel.label : "unlabelled"]++;
+    if (!shown) topPickLabels["not shown"]++;
+    else topPickLabels[topLabel && topLabel.label ? topLabel.label : "unlabelled"]++;
   }
 
   const total = Object.values(topPickLabels).reduce((a, b) => a + b, 0);
@@ -157,7 +187,7 @@ async function main() {
   }
 
   console.log(`\nTOP PICK QUALITY   (what a reader would actually see)`);
-  for (const key of ["good", "ok", "bad", "unlabelled"]) {
+  for (const key of Object.keys(topPickLabels)) {
     const n = topPickLabels[key];
     const pct = total > 0 ? ((n / total) * 100).toFixed(0) : "0";
     console.log(`  ${key.padEnd(11)} ${String(n).padStart(3)}  ${pct}%`);

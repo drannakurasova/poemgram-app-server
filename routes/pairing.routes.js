@@ -59,7 +59,7 @@ router.get("/today", async (req, res, next) => {
     const since = new Date(Date.now() - 36 * 60 * 60 * 1000);
 
     let pairing = await Pairing.findOne({ createdAt: { $gte: since } })
-      .sort({ matchScore: -1 })
+      .sort({ closeness: -1, matchScore: -1 })
       .populate({
         path: "poem",
         populate: { path: "poet", select: "firstName lastName" },
@@ -101,7 +101,7 @@ router.get("/:slug/alternates", async (req, res, next) => {
     const articleText = buildArticleText(pairing);
 
     res.json({
-      alternates: alternates.map(({ poem, excerpt, score }, i) => {
+      alternates: alternates.map(({ poem, excerpt, score, note }, i) => {
         const poet = poem.poet || {};
         const roundedScore = Number(score.toFixed(3));
         return {
@@ -121,12 +121,14 @@ router.get("/:slug/alternates", async (req, res, next) => {
             endLine: excerpt.endLine,
           },
           score: roundedScore,
-          whyMatch: explainMatch(articleText, buildExcerptText(poem, excerpt), roundedScore, {
-            poet: poet.lastName || poet.firstName || null,
-            poemTitle: poem.title,
-            section: pairing.section || null,
-            batchIndex: i,
-          }),
+          whyMatch:
+            note?.line ||
+            explainMatch(articleText, buildExcerptText(poem, excerpt), roundedScore, {
+              poet: poet.lastName || poet.firstName || null,
+              poemTitle: poem.title,
+              section: pairing.section || null,
+              batchIndex: i,
+            }),
         };
       }),
     });

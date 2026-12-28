@@ -15,6 +15,14 @@ const { annotateForegrounding } = require("./foregrounding");
 const { annotateStance, computeSeverity } = require("./stance");
 const { annotateSourceDomains, analyzeDomains, domainUsage } = require("./sourceDomains");
 const { filterExcluded } = require("./contentSafety");
+const {
+  CLOSENESS_FLOOR,
+  hasNotes,
+  buildGist,
+  closestNote,
+  closenessOf,
+  passageFor,
+} = require("./poemNotes");
 
 // How many top semantic candidates to consider for re-ranking, and how close
 // (in cosine score) a candidate must be to the leader to be allowed to win.
@@ -58,16 +66,28 @@ const FEATURES_VERSION = 3;
 // cosine noise. See rankPoemsByExcerpt.
 const EXCERPT_FOREGROUNDING_BAND = 0.04;
 
-// Penalty subtracted from a candidate's interest for each time the poem has
-// already been used elsewhere in the current batch. Spreads pairings across
-// the corpus so one broadly-matching poem doesn't get picked over and over.
+// Penalty subtracted from a candidate's interest for each recent use of the
+// poem (see REST_HALF_LIFE_DAYS). Spreads pairings across the corpus so one
+// broadly-matching poem doesn't get picked over and over.
 const DIVERSITY_PENALTY = 1.5;
+
+// How long a poem "rests" after being shown. A use counts in full on the day,
+// half after this many days, a quarter after twice as many, and so on, so a
+// strong match can still win but a tired poem gives way to a close second.
+//
+// Chosen by replaying all 2,146 live stories up to 27 Dec 2026 against the
+// corrected 99-poem corpus. Last 60 days, no memory vs 14 days: the top 10 poems
+// fall from 51% of pairings to 29%, a 29-story feed goes from 20.7 different
+// poems to 24.7, and mean cosine only from 0.248 to 0.244. Longer half-lives
+// gained little more. Worth re-checking when the corpus grows.
+const REST_HALF_LIFE_DAYS = 14;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Among the top cosine candidates (within RERANK_MARGIN of the best score),
 // prefer the one that yields the most interesting pairing for this article
-// (see pairingInterest in matchExplain), minus a penalty for poems already
-// used in this batch. `scored` must be sorted by score descending; `usage`
-// maps poemId -> times already chosen. Returns { poem, excerpt, score }.
+// (see pairingInterest in matchExplain), minus a penalty for poems used
+// recently. `scored` must be sorted by score descending; `usage`
+// maps poemId -> recent uses, faded by age (see recentUsage). Returns { poem, excerpt, score }.
 //
 // Everything derived from the article is computed once up front, since only the
 // candidates vary inside the loop below.
@@ -338,7 +358,7 @@ function buildSlug(poem, articleId) {
 // Upserts the matched article<->poem pairing so it gets a permanent, shareable
 // permalink. Deduped on articleId; best-effort (a persistence failure must not
 // break the news response). Returns the saved Pairing, or null on failure.
-async function savePairing(article, poem, excerpt, score, whyMatch) {
+async function savePairing(article, poem, excerpt, score, whyMatch, closeness) {
   const articleId = article.article_id || article.link;
   if (!articleId) {
     return null; // nothing stable to key/dedupe on — skip persistence
@@ -374,6 +394,7 @@ async function savePairing(article, poem, excerpt, score, whyMatch) {
         },
         matchScore: score,
         whyMatch,
+        ...(Number.isFinite(closeness) && { closeness }),
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
@@ -392,7 +413,7 @@ async function savePairing(article, poem, excerpt, score, whyMatch) {
 // scale, and only ever run once per poem.
 async function getPoemsWithExcerpts() {
   const poems = await Poem.find()
-    .select("+excerpts")
+    .select("+excerpts +notes +noteAverage +passageAverage")
     .populate("poet", "firstName lastName");
 
   for (const poem of poems) {
@@ -513,6 +534,95 @@ function rankPoemsByExcerpt(articleEmbedding, poems) {
     .sort((a, b) => b.score - a.score);
 }
 
+// --- Matching by notes -------------------------------------------------------
+//
+// Once poems have notes (see utils/poemNotes.js), a poem is chosen for what it is
+// about rather than for its wording. The interest score above still has a small
+// say, because it catches clashes of tone that the notes don't see.
+
+// How far below the closest poem another may sit and still be chosen for its
+// interest or because the closest one needs a rest. Without this limit the
+// interest score overruled notes that fitted the story far better.
+const NOTE_MARGIN = 0.08;
+// Weight of the interest score, in closeness points.
+const NOTE_INTEREST_WEIGHT = 0.05;
+// Closeness taken off for each recent use of the poem (see recentUsage).
+const NOTE_REST_WEIGHT = 0.05;
+// Interest is only worked out for the closest few poems.
+const NOTE_CANDIDATES = 15;
+// "Show me another poem" may reach a little lower than the feed does.
+const ALTERNATE_FLOOR = CLOSENESS_FLOOR - 0.04;
+
+async function embedStory(article) {
+  return {
+    gist: await embed(buildGist(article)),
+    full: await embed(buildArticleText(article)),
+  };
+}
+
+function bestExcerpt(poem, embedding) {
+  let best = null;
+  for (const excerpt of poem.excerpts) {
+    const score = cosineSimilarity(embedding, excerpt.embedding);
+    if (!best || score > best.score) best = { excerpt, score };
+  }
+  return best;
+}
+
+// Every allowed poem that is close enough to the story, best first, as
+// { poem, note, excerpt, score, closeness, value }. `story` is embedStory's result.
+function rankByNotes(article, story, poems, options = {}) {
+  const {
+    usage = new Map(),
+    floor = CLOSENESS_FLOOR,
+    interestWeight = NOTE_INTEREST_WEIGHT,
+    margin = NOTE_MARGIN,
+  } = options;
+  const articleText = buildArticleText(article);
+
+  const close = filterExcluded(
+    poems.filter((poem) => hasNotes(poem) && poem.excerpts?.length > 0).map((poem) => ({ poem })),
+    articleText,
+    article.section,
+    (cand) => buildPoemText(cand.poem)
+  )
+    .map(({ poem }) => {
+      const { note, similarity } = closestNote(poem, story.gist);
+      const passage = bestExcerpt(poem, story.full);
+      return {
+        poem,
+        note,
+        passage,
+        score: passage.score,
+        closeness: closenessOf(poem, similarity, passage.score),
+      };
+    })
+    .filter((cand) => cand.closeness >= floor)
+    .sort((a, b) => b.closeness - a.closeness)
+    .slice(0, NOTE_CANDIDATES)
+    .map(({ passage, ...cand }) => {
+      const pointed = passageFor(cand.poem, cand.note);
+      if (!pointed) return { ...cand, excerpt: passage.excerpt };
+      return { ...cand, excerpt: pointed.stance ? pointed : annotateFeatures([pointed])[0] };
+    });
+  if (close.length === 0) return [];
+
+  const lead = close[0].closeness;
+  const inReach = (cand) => cand.closeness >= lead - margin;
+  return rankCandidatesByInterest(articleText, article.section, close, { margin: Infinity })
+    .map((cand) => ({
+      ...cand,
+      value:
+        cand.closeness +
+        interestWeight * cand.interest -
+        NOTE_REST_WEIGHT * (usage.get(String(cand.poem._id)) || 0),
+    }))
+    .sort(
+      (a, b) =>
+        inReach(b) - inReach(a) || (inReach(a) ? b.value - a.value : b.closeness - a.closeness)
+    );
+}
+
 // The runners-up for an article: the next-best excerpt matches after the poem
 // that actually won. Powers the "show me another poem" reroll — a read-only,
 // on-demand view that never touches the persisted Pairing. `article` only
@@ -523,6 +633,14 @@ async function findAlternates(article, excludePoemId, count = 4) {
   if (!articleText) return [];
 
   const poems = await getPoemsWithExcerpts();
+
+  if (poems.some(hasNotes)) {
+    const others = poems.filter((poem) => String(poem._id) !== String(excludePoemId));
+    return rankByNotes(article, await embedStory(article), others, {
+      floor: ALTERNATE_FLOOR,
+    }).slice(0, count);
+  }
+
   const articleEmbedding = await embed(articleText);
 
   const ranked = rankPoemsByExcerpt(articleEmbedding, poems).filter(
@@ -540,12 +658,34 @@ async function findAlternates(article, excludePoemId, count = 4) {
   ).slice(0, count);
 }
 
+// How much each poem has been used lately: poemId -> uses, each faded by age.
+// Best-effort: if the lookup fails, matching carries on without the memory.
+async function recentUsage(now = Date.now()) {
+  const usage = new Map();
+  try {
+    // After six half-lives a use counts for under 2%, so older ones are skipped.
+    const since = new Date(now - 6 * REST_HALF_LIFE_DAYS * DAY_MS);
+    const recent = await Pairing.find({ createdAt: { $gte: since } })
+      .select("poem createdAt")
+      .lean();
+    for (const { poem, createdAt } of recent) {
+      const ageInDays = Math.max(0, now - createdAt.getTime()) / DAY_MS;
+      const weight = Math.pow(0.5, ageInDays / REST_HALF_LIFE_DAYS);
+      usage.set(String(poem), (usage.get(String(poem)) || 0) + weight);
+    }
+  } catch (error) {
+    console.error("Could not load recent poem usage:", error.message);
+  }
+  return usage;
+}
+
 // Mutates `articles` in place, attaching:
 //   - relatedPoem: { _id, title, text, excerpt, poet } of the best match, or
 //                  null. `text` is the full poem (kept for a "read full
 //                  poem" link); `excerpt` is the { text, startLine, endLine }
 //                  slice that actually won the match.
 //   - matchScore:  the cosine-similarity score behind that match, or null
+//   - closeness:   how well the poem's notes fit the story, or null without notes
 //   - slug / pairingId: identifiers of the persisted Pairing (so the client
 //                  can build permalink + share URLs), or null if nothing
 //                  matched / persistence was skipped
@@ -557,20 +697,23 @@ async function attachRelatedPoems(articles) {
   const poems = await getPoemsWithExcerpts();
   const poemsById = new Map(poems.map((p) => [String(p._id), p]));
 
-  // Tracks how many times each poem has been chosen in THIS batch, so the
-  // re-ranker can spread pairings across the corpus (see pickBestCandidate).
-  const usage = new Map();
+  // Starts from what readers have seen lately, then counts each new pairing made
+  // in this batch, so the re-ranker can spread pairings across the corpus.
+  const usage = await recentUsage();
   const bump = (id) => usage.set(String(id), (usage.get(String(id)) || 0) + 1);
 
-  // Attach a poem we already have loaded to an article and record the usage.
+  // Attach a poem we already have loaded to an article.
   // `excerpt` may be null for a legacy pairing persisted before excerpt-level
   // matching existed — the client falls back to showing the full poem then.
-  const attach = (article, poem, excerpt, score, whyMatch, slug, pairingId, feedback) => {
+  const attach = (article, poem, excerpt, score, whyMatch, slug, pairingId, feedback, closeness) => {
     article.relatedPoem = {
       _id: poem._id,
       title: poem.title,
       text: poem.text,
-      excerpt: excerpt || null,
+      // Only what the page shows: a fresh excerpt also carries its embedding.
+      excerpt: excerpt
+        ? { text: excerpt.text, startLine: excerpt.startLine, endLine: excerpt.endLine }
+        : null,
       poet: poem.poet,
     };
     article.matchScore = score;
@@ -578,8 +721,10 @@ async function attachRelatedPoems(articles) {
     article.slug = slug;
     article.pairingId = pairingId;
     article.feedback = feedback || { up: 0, down: 0 };
-    bump(poem._id);
+    article.closeness = closeness ?? null;
   };
+
+  const useNotes = poems.some(hasNotes);
 
   let batchIndex = 0;
 
@@ -590,6 +735,7 @@ async function attachRelatedPoems(articles) {
     article.pairingId = null;
     article.whyMatch = null;
     article.feedback = null;
+    article.closeness = null;
 
     const articleId = article.article_id || article.link;
 
@@ -601,13 +747,28 @@ async function attachRelatedPoems(articles) {
       let existing = null;
       try {
         existing = await Pairing.findOne({ articleId }).select(
-          "poem excerpt slug whyMatch matchScore feedback"
+          "poem excerpt slug whyMatch matchScore feedback closeness"
         );
       } catch (error) {
         console.error("Could not look up pairing:", error.message);
       }
       const storedPoem = existing && poemsById.get(String(existing.poem));
       if (storedPoem) {
+        // Pairings made before poems had notes carry no closeness, but the feed
+        // still has to be able to place them (see utils/feedOrder.js).
+        let closeness = existing.closeness;
+        if (!Number.isFinite(closeness) && hasNotes(storedPoem)) {
+          try {
+            const story = await embedStory(article);
+            closeness = closenessOf(
+              storedPoem,
+              closestNote(storedPoem, story.gist).similarity,
+              bestExcerpt(storedPoem, story.full).score
+            );
+          } catch (error) {
+            console.error("Could not place an earlier pairing:", error.message);
+          }
+        }
         attach(
           article,
           storedPoem,
@@ -616,7 +777,8 @@ async function attachRelatedPoems(articles) {
           existing.whyMatch || null,
           existing.slug,
           existing._id,
-          existing.feedback
+          existing.feedback,
+          closeness
         );
         batchIndex++;
         continue;
@@ -625,6 +787,36 @@ async function attachRelatedPoems(articles) {
 
     const articleText = buildArticleText(article);
     if (!articleText || poems.length === 0) {
+      continue;
+    }
+
+    if (useNotes) {
+      let best;
+      try {
+        best = rankByNotes(article, await embedStory(article), poems, { usage })[0];
+      } catch (error) {
+        console.error("Could not match article by notes:", error.message);
+        continue;
+      }
+      if (best) {
+        const { poem, excerpt, note } = best;
+        const score = Number(best.score.toFixed(3));
+        const closeness = Number(best.closeness.toFixed(3));
+        const pairing = await savePairing(article, poem, excerpt, score, note.line, closeness);
+        attach(
+          article,
+          poem,
+          excerpt,
+          score,
+          note.line,
+          pairing ? pairing.slug : null,
+          pairing ? pairing._id : null,
+          pairing ? pairing.feedback : null,
+          closeness
+        );
+        bump(poem._id);
+      }
+      batchIndex++;
       continue;
     }
 
@@ -692,6 +884,8 @@ async function attachRelatedPoems(articles) {
         pairing ? pairing._id : null,
         pairing ? pairing.feedback : null
       );
+      // Reused pairings aren't counted here: recentUsage already includes them.
+      bump(bestPoem._id);
     }
 
     batchIndex++;
@@ -706,6 +900,8 @@ module.exports = {
   getPoemsWithExcerpts,
   rankPoemsByExcerpt,
   rankCandidatesByInterest,
+  rankByNotes,
+  embedStory,
   buildPoemText,
   buildPoemExcerpts,
   buildExcerptText,
