@@ -18,7 +18,7 @@ const Poem = require("../models/Poem.model");
 const Pairing = require("../models/Pairing.model");
 const { TOPICS } = require("../utils/contentSafety");
 const { embed, cosineSimilarity } = require("../utils/embeddings");
-const { buildArticleText } = require("../utils/poemMatching");
+const { buildArticleText, getPoemsWithExcerpts } = require("../utils/poemMatching");
 const { buildGist, plain } = require("../utils/poemNotes");
 const file = require("../seeds/poem-notes.json");
 
@@ -66,6 +66,8 @@ async function main() {
   await mongoose.connect(live ? process.env.ATLAS_URI : LOCAL_URI);
   console.log(`${live ? "LIVE" : "local"} database, ${apply ? "applying" : "dry run"}`);
 
+  // Newly added poems have no passages yet, and the averages need them.
+  if (apply && !remove) await getPoemsWithExcerpts();
   const poems = await Poem.find()
     .select("+excerpts +notes +noteAverage +passageAverage")
     .populate("poet", "lastName");
@@ -99,8 +101,12 @@ async function main() {
       if (entry.neverFor) poem.neverFor = entry.neverFor;
       if (entry.onlyFor) poem.onlyFor = entry.onlyFor;
     }
-    await poem.save();
+    for (const key of ["noteAverage", "passageAverage"]) {
+      if (!remove && !Number.isFinite(poem[key])) throw new Error(`${poem.title}: no ${key}`);
+    }
   }
+  // Saved together at the end, so the site never matches on half the notes.
+  if (apply) await Promise.all(known.map((poem) => poem.save()));
 
   const count = known.reduce((sum, p) => sum + entries.get(keyOf(p.title, p.poet.lastName)).notes.length, 0);
   console.log(`${remove ? "Removed" : "Checked"} ${count} notes${apply && !remove ? " and saved them" : ""}.`);
