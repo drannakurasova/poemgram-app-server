@@ -10,7 +10,9 @@ router.get("/", (req, res, next) => {
 // timer, not on every request — so this is instant regardless of traffic.
 router.get("/poemgram", async (req, res, next) => {
   try {
-    res.json(orderForReaders(await getNews()));
+    // The page shows only the summary, so the full article text stays here.
+    const articles = orderForReaders(await getNews());
+    res.json(articles.map(({ content, ...article }) => article));
   } catch (error) {
     next(error);
   }
